@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import useMobileGuideAutoplay from "@/components/common/useMobileGuideAutoplay";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -43,17 +44,17 @@ const guides = [
       {
         icon: GraduationCap,
         label: "Bachelor’s",
-        value: "Class 12 may not qualify for direct entry.",
+        value: "Class 12 may not allow direct entry.",
       },
       {
         icon: BookOpen,
         label: "Master’s",
-        value: "Subject-specific prerequisites can determine eligibility.",
+        value: "Subject-specific entry requirements.",
       },
       {
         icon: Globe2,
         label: "Language",
-        value: "English-taught courses exist; German can broaden career options.",
+        value: "English courses; German boosts career options.",
       },
     ],
   },
@@ -71,17 +72,17 @@ const guides = [
       {
         icon: GraduationCap,
         label: "Public universities",
-        value: "Many charge no general tuition.",
+        value: "Often tuition-free.",
       },
       {
         icon: Calculator,
         label: "Blocked account",
-        value: "€11,904 financial proof for 2026.",
+        value: "€11,904 proof of funds (2026).",
       },
       {
         icon: Wallet,
         label: "Additional costs",
-        value: "Semester contributions, insurance, and setup expenses.",
+        value: "Semester fees, insurance and setup.",
       },
     ],
   },
@@ -99,17 +100,17 @@ const guides = [
       {
         icon: Wallet,
         label: "Monthly budget",
-        value: "Plan around €900–€1,200 as a starting estimate.",
+        value: "Around €900–€1,200 per month.",
       },
       {
         icon: Home,
         label: "Accommodation",
-        value: "Student residences and shared flats can help manage rent.",
+        value: "Student residences and shared flats.",
       },
       {
         icon: DollarSign,
         label: "Extra costs",
-        value: "Budget separately for deposits and settling-in expenses.",
+        value: "Deposits and initial setup costs.",
       },
     ],
   },
@@ -127,17 +128,17 @@ const guides = [
       {
         icon: Award,
         label: "DAAD",
-        value: "Funding for selected study and research pathways.",
+        value: "Selected study and research funding.",
       },
       {
         icon: Sparkles,
         label: "Erasmus Mundus",
-        value: "Scholarships for eligible international joint master's programmes.",
+        value: "Eligible joint master’s scholarships.",
       },
       {
         icon: GraduationCap,
         label: "Deutschlandstipendium",
-        value: "€300 per month for selected students at participating universities.",
+        value: "€300/month for selected students.",
       },
     ],
   },
@@ -155,17 +156,17 @@ const guides = [
       {
         icon: Clock,
         label: "18-month permit",
-        value: "Time to find qualified work after graduation.",
+        value: "Find qualified work after graduation.",
       },
       {
         icon: FileCheck2,
         label: "EU Blue Card",
-        value: "Requires a qualifying job offer and salary.",
+        value: "Qualifying job and salary required.",
       },
       {
         icon: BriefcaseBusiness,
         label: "Long-term stay",
-        value: "Eligible graduates may later qualify for settlement.",
+        value: "Settlement pathway for eligible graduates.",
       },
     ],
   },
@@ -275,14 +276,14 @@ function GuideVisual({ activeIndex, reduceMotion }) {
 
 function GuidePoints({ guide }) {
   return (
-    <div className="grid h-[140px] w-full shrink-0 grid-cols-3 gap-1.5 sm:h-[120px] sm:gap-2 lg:h-[125px]">
+    <div className="grid h-auto min-h-[140px] w-full shrink-0 grid-cols-3 gap-1.5 sm:h-[120px] sm:min-h-0 sm:gap-2 lg:h-[125px]">
       {guide.points.map((point, index) => {
         const PointIcon = point.icon;
 
         return (
           <div
             key={`${guide.id}-${index}`}
-            className="flex h-full min-h-0 min-w-0 flex-col items-center gap-1.5 overflow-y-auto overflow-x-hidden rounded-[11px] border border-[#DAE7FA] bg-white/85 px-1.5 py-2.5 text-center [scrollbar-width:thin] sm:px-2.5"
+            className="flex h-full min-h-0 min-w-0 flex-col items-center gap-1.5 overflow-visible sm:overflow-y-auto sm:overflow-x-hidden rounded-[11px] border border-[#DAE7FA] bg-white/85 px-1.5 py-2.5 text-center [scrollbar-width:thin] sm:px-2.5"
           >
             {/* ICON */}
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#1765F5]">
@@ -310,11 +311,9 @@ function GuidePoints({ guide }) {
    FIXED HEIGHT + STABLE CONTENT
 ========================================== */
 
-function ActiveGuideCard({
-  activeIndex,
+function ActiveGuideCard({activeIndex,
   onSelect,
-  reduceMotion,
-}) {
+  reduceMotion, paused, onTogglePlayback }) {
   const guide = guides[activeIndex];
   const TagIcon = guide.icon;
 
@@ -323,7 +322,7 @@ function ActiveGuideCard({
       id="germany-guide-panel"
       role="tabpanel"
       aria-labelledby={`germany-guide-tab-${activeIndex}`}
-      className="relative order-2 flex h-[410px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#CDDEFA] bg-gradient-to-br from-[#EDF5FF] via-white to-[#DDEAFF] p-3.5 shadow-[0_12px_35px_rgba(12,51,123,0.07)] min-[380px]:h-[550px] sm:h-[540px] sm:p-4 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[520px] lg:p-5"
+      className="relative order-2 flex h-auto min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#CDDEFA] bg-gradient-to-br from-[#EDF5FF] via-white to-[#DDEAFF] p-3.5 shadow-[0_12px_35px_rgba(12,51,123,0.07)] sm:h-[540px] sm:p-4 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[520px] lg:p-5"
     >
       {/* BACKGROUND DECORATIONS */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-[250px] w-[250px] rounded-full border border-[#1765F5]/10" />
@@ -341,6 +340,17 @@ function ActiveGuideCard({
           <GraduationCap size={14} />
           Germany Study Guides
         </span>
+        {!reduceMotion && (
+          <button
+            type="button"
+            onClick={onTogglePlayback}
+            aria-label={paused ? "Resume automatic guide slides" : "Pause automatic guide slides"}
+            className="shrink-0 rounded-lg px-2 py-1.5 text-[10px] font-bold text-[#1765F5] focus-visible:outline-2 focus-visible:outline-[#1765F5] sm:hidden"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
+
       </div>
 
       {/* FIXED IMAGE AREA */}
@@ -350,12 +360,12 @@ function ActiveGuideCard({
       />
 
       {/* CONTENT CONTAINER */}
-      <div className="relative z-10 mt-2 flex min-h-0 flex-1 flex-col">
+      <div className="relative z-10 mt-2 flex min-h-0 flex-none flex-col sm:flex-1">
 
         {/* SCROLLABLE DESCRIPTION AREA */}
         <div
           key={guide.id}
-          className="min-h-25 flex-1"
+          className="min-h-0 flex-none sm:min-h-25 sm:flex-1"
         >
           {/* TAG */}
           <div className="text-center">
@@ -428,6 +438,9 @@ function ActiveGuideCard({
 export default function OnlineDegreeSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
+  const { paused, togglePlayback, focusHandlers } = useMobileGuideAutoplay(
+    activeIndex, setActiveIndex, guides.length, reduceMotion
+  );
 
   /* KEYBOARD NAVIGATION */
   const handleKeyDown = (event) => {
@@ -457,7 +470,7 @@ export default function OnlineDegreeSection() {
 
   return (
     <section
-      aria-labelledby="germany-guide-section-title"
+{...focusHandlers}       aria-labelledby="germany-guide-section-title"
       className="relative w-full overflow-hidden bg-white py-5 sm:py-7"
     >
       <div className="mx-auto w-full max-w-[1250px] px-3 sm:px-5 lg:px-6">
@@ -492,7 +505,7 @@ export default function OnlineDegreeSection() {
           <div
             role="tablist"
             aria-label="Germany study guides"
-            className="order-1 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:grid-rows-5"
+            className="max-sm:[&>*:last-child:nth-child(odd)]:col-span-2 order-1 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:grid-rows-5"
           >
             {guides.map((guide, index) => (
               <div
@@ -512,7 +525,7 @@ export default function OnlineDegreeSection() {
 
           {/* FIXED HEIGHT CONTENT CARD */}
           <ActiveGuideCard
-            activeIndex={activeIndex}
+paused={paused} onTogglePlayback={togglePlayback}             activeIndex={activeIndex}
             onSelect={setActiveIndex}
             reduceMotion={reduceMotion}
           />

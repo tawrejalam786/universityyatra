@@ -77,7 +77,7 @@ function ArrowRight({ className = "" }) {
  */
 export default function GuidanceSection({
   id = "guidance",
-  primaryHref = "/contact",
+  primaryHref = "/contact-us",
   loginHref = "/login",
   showLogin = true,
   serviceHrefs = {},

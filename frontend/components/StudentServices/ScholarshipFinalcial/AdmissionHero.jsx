@@ -99,7 +99,7 @@ export default function AdmissionHero() {
 
               {/* Primary CTA */}
               <Link
-                href="/contact"
+                href="/contact-us"
                 className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#1765F5] px-3 py-3 text-[12.5px] font-bold text-white shadow-lg shadow-[#1765F5]/25 transition-all hover:bg-[#0C337B] hover:shadow-xl sm:flex-none sm:px-6 sm:py-3.5 sm:text-[14px]"
               >
 

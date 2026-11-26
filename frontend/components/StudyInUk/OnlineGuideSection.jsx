@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import useMobileGuideAutoplay from "@/components/common/useMobileGuideAutoplay";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -75,7 +76,7 @@ const guides = [
       },
       {
         icon: Calculator,
-        label: "Visa maintenance funds",
+        label: "Visa Funds",
         value:
           "£13,761 in London or £10,539 outside London.",
       },
@@ -108,7 +109,7 @@ const guides = [
         icon: Building2,
         label: "Accommodation",
         value:
-          "Halls, shared housing, and private studios offer different cost.",
+          "Halls, shared housing, and private studios different cost.",
       },
       {
         icon: Users,
@@ -176,7 +177,7 @@ const guides = [
         icon: Briefcase,
         label: "Long-term work",
         value:
-          "A qualifying job and sponsorship may enable a Skilled Worker visa.",
+          "job sponsorship may enable a Skilled Worker visa.",
       },
     ],
   },
@@ -336,11 +337,9 @@ function GuidePoints({ guide }) {
    FIXED HEIGHT + STABLE FOOTER
 ========================================== */
 
-function ActiveGuideCard({
-  activeIndex,
+function ActiveGuideCard({activeIndex,
   onSelect,
-  reduceMotion,
-}) {
+  reduceMotion, paused, onTogglePlayback }) {
   const guide = guides[activeIndex];
   const TagIcon = guide.icon;
 
@@ -377,6 +376,17 @@ function ActiveGuideCard({
           <GraduationCap size={14} />
           UK Study Guides
         </span>
+        {!reduceMotion && (
+          <button
+            type="button"
+            onClick={onTogglePlayback}
+            aria-label={paused ? "Resume automatic guide slides" : "Pause automatic guide slides"}
+            className="shrink-0 rounded-lg px-2 py-1.5 text-[10px] font-bold text-[#1765F5] focus-visible:outline-2 focus-visible:outline-[#1765F5] sm:hidden"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
+
       </div>
 
       {/* IMAGE - FIXED */}
@@ -461,6 +471,9 @@ function ActiveGuideCard({
 export default function OnlineGuideSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
+  const { paused, togglePlayback, focusHandlers } = useMobileGuideAutoplay(
+    activeIndex, setActiveIndex, guides.length, reduceMotion
+  );
 
   /* KEYBOARD NAVIGATION */
   const handleKeyDown = (event) => {
@@ -490,7 +503,7 @@ export default function OnlineGuideSection() {
 
   return (
     <section
-      aria-labelledby="uk-guide-section-title"
+{...focusHandlers}       aria-labelledby="uk-guide-section-title"
       className="relative w-full overflow-hidden bg-white py-8 sm:py-10"
     >
       <div className="mx-auto w-full max-w-[1300px] px-4 sm:px-6">
@@ -530,7 +543,7 @@ export default function OnlineGuideSection() {
           <div
             role="tablist"
             aria-label="UK study guides"
-            className="order-1 grid min-w-0 grid-cols-2 auto-rows-fr gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:grid-cols-1 lg:grid-rows-5 lg:auto-rows-auto"
+            className="max-sm:[&>*:last-child:nth-child(odd)]:col-span-2 order-1 grid min-w-0 grid-cols-2 auto-rows-fr gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:grid-cols-1 lg:grid-rows-5 lg:auto-rows-auto"
           >
             {guides.map((guide, index) => (
               <div
@@ -550,7 +563,7 @@ export default function OnlineGuideSection() {
 
           {/* RIGHT ACTIVE CARD */}
           <ActiveGuideCard
-            activeIndex={activeIndex}
+paused={paused} onTogglePlayback={togglePlayback}             activeIndex={activeIndex}
             onSelect={setActiveIndex}
             reduceMotion={reduceMotion}
           />

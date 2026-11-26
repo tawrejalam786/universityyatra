@@ -105,7 +105,7 @@ export default function GlobalEducationCTA() {
               {/* CTA BUTTON */}
               <div className="mt-5">
                 <Link
-                  href="/contact"
+                  href="/contact-us"
                   className="group/btn inline-flex min-h-[43px] w-full items-center justify-center gap-2.5 rounded-full bg-[#1765F5] px-5 py-2.5 text-[12px] font-bold text-white shadow-[0_6px_20px_rgba(23,101,245,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1047AC] hover:shadow-[0_10px_24px_rgba(23,101,245,0.35)] sm:w-auto sm:px-6 sm:text-[13px]"
                 >
                   <span>Book Free Counselling</span>

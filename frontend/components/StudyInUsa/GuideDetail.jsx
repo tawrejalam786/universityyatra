@@ -292,7 +292,7 @@ export default function GuideDetail({ guideData, guideSlug }) {
                     <span>Chat on WhatsApp</span>
                   </a>
                   <Link
-                    href="/contact"
+                    href="/contact-us"
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1765F5] bg-[#1765F5] px-5 py-3 text-[13px] font-bold text-white shadow-sm transition hover:bg-[#0C337B]"
                   >
                     <span>Book Free Consultation</span>

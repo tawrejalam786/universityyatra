@@ -12,6 +12,7 @@ import {
   Plane,
   Wallet,
   MessageSquare,
+  BriefcaseBusiness,
 } from "lucide-react";
 
 import "swiper/css";
@@ -47,6 +48,35 @@ const TESTIMONIALS = [
         quote:
           "Even after my admission, UY has continued to support me with French classes and guidance on planning my life after moving abroad.",
         icon: Plane,
+      },
+    ],
+  },
+   {
+    id: 2,
+    name: "Unnati Parekh",
+    university: "Algoma University",
+    image: "/images/testimonials/unnati.webp",
+    stories: [
+     {
+        number: "01",
+        title: "Securing a $15,000 Scholarship",
+        quote:
+          "Studying in Canada was always my dream. Receiving a $15,000 scholarship made quality international education more affordable and brought me closer to achieving my goals.",
+        icon: GraduationCap,
+      },
+      {
+        number: "02",
+        title: "Securing a ₹35 Lakh Education Loan",
+        quote:
+          "Financing my education abroad was one of my biggest concerns. Securing a ₹35 lakh education loan gave me the financial confidence to pursue my studies in Canada.",
+        icon: Wallet,
+      },
+      {
+        number: "03",
+        title: "Health Canada Co-op Opportunity",
+        quote:
+          "My co-op opportunity with Health Canada in Ontario marked an exciting milestone in my journey, allowing me to gain valuable professional experience and build my career in Canada.",
+        icon: BriefcaseBusiness,
       },
     ],
   },

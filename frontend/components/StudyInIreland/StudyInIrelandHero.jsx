@@ -103,7 +103,7 @@ export default function StudyInIrelandHero() {
             className="w-full sm:w-auto"
           >
             <Link
-              href="/contact"
+              href="/contact-us"
               className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#1765F5] bg-[#1765F5] px-5 py-3 text-[12px] font-bold text-white shadow-[0_8px_24px_rgba(23,101,245,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0C337B] hover:bg-[#0C337B] sm:w-auto sm:px-6 sm:py-3.5 sm:text-[13px] md:text-[14px]"
             >
               <span>Book a Free Consultation</span>

@@ -113,7 +113,7 @@ const countries = [
     flag: "nz",
     featuredCity: "Auckland",
     cities: ["Auckland", "Wellington", "Christchurch", "Dunedin"],
-    href: "/contact",
+    href: "/contact-us",
   },
   {
     name: "Singapore",
@@ -122,7 +122,7 @@ const countries = [
     flag: "sg",
     featuredCity: "Singapore",
     cities: ["Clementi", "Queenstown", "Jurong", "Bras Basah"],
-    href: "/contact",
+    href: "/contact-us",
   },
   {
     name: "Japan",
@@ -131,7 +131,7 @@ const countries = [
     flag: "jp",
     featuredCity: "Tokyo",
     cities: ["Tokyo", "Osaka", "Kyoto", "Fukuoka"],
-    href: "/contact",
+    href: "/contact-us",
   },
 ];
 

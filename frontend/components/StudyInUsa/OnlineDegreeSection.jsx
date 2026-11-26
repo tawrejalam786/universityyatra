@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import useMobileGuideAutoplay from "@/components/common/useMobileGuideAutoplay";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -192,7 +193,7 @@ function GuideTab({ guide, index, active, onActivate, onKeyDown }) {
    RIGHT ACTIVE GUIDE CARD
 ========================================== */
 
-function ActiveGuideCard({ activeIndex, onSelect, reduceMotion }) {
+function ActiveGuideCard({activeIndex, onSelect, reduceMotion, paused, onTogglePlayback }) {
   const guide = guides[activeIndex];
   const TagIcon = guide.icon;
 
@@ -228,6 +229,17 @@ function ActiveGuideCard({ activeIndex, onSelect, reduceMotion }) {
           <GraduationCap size={14} />
           USA Study Guides
         </span>
+        {!reduceMotion && (
+          <button
+            type="button"
+            onClick={onTogglePlayback}
+            aria-label={paused ? "Resume automatic guide slides" : "Pause automatic guide slides"}
+            className="shrink-0 rounded-lg px-2 py-1.5 text-[10px] font-bold text-[#1765F5] focus-visible:outline-2 focus-visible:outline-[#1765F5] sm:hidden"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
+
       </div>
 
       {/* IMAGE STACK: all images stay mounted so switching is instant */}
@@ -361,6 +373,9 @@ function ActiveGuideCard({ activeIndex, onSelect, reduceMotion }) {
 export default function SupportSystem() {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
+  const { paused, togglePlayback, focusHandlers } = useMobileGuideAutoplay(
+    activeIndex, setActiveIndex, guides.length, reduceMotion
+  );
 
   /* KEYBOARD NAVIGATION */
   const handleKeyDown = (e) => {
@@ -386,7 +401,7 @@ export default function SupportSystem() {
 
   return (
     <section
-      aria-labelledby="usa-guide-section-title"
+{...focusHandlers}       aria-labelledby="usa-guide-section-title"
       className="relative w-full overflow-hidden bg-white py-8 sm:py-10"
     >
       {/* 1200px CONTAINER */}
@@ -426,7 +441,7 @@ export default function SupportSystem() {
           <div
             role="tablist"
             aria-label="USA study guides"
-            className="order-1 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:flex lg:flex-col"
+            className="max-sm:[&>*:last-child:nth-child(odd)]:col-span-2 order-1 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:flex lg:flex-col"
           >
             {guides.map((guide, index) => (
               <GuideTab
@@ -442,7 +457,7 @@ export default function SupportSystem() {
 
           {/* ACTIVE CARD */}
           <ActiveGuideCard
-            activeIndex={activeIndex}
+paused={paused} onTogglePlayback={togglePlayback}             activeIndex={activeIndex}
             onSelect={setActiveIndex}
             reduceMotion={reduceMotion}
           />

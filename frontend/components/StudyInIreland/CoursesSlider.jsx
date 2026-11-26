@@ -1502,7 +1502,7 @@ function CourseCard({ item }) {
 
         {/* EXPLORE COURSE → CONTACT US */}
         <Link
-          href="/contact"
+          href="/contact-us"
           aria-label={`Enquire about ${item.course}`}
           className="relative z-10 mt-3 flex min-h-[40px] w-full items-center justify-between gap-3 rounded-[10px] border border-[#E8EDF4] bg-[#F4F7FA] px-3.5 py-2.5 text-left text-[12px] font-bold text-[#0C337B] transition-all duration-300 hover:border-[var(--card-color)] hover:bg-[var(--card-color)] hover:text-white group-hover:border-[var(--card-color)] group-hover:bg-[var(--card-color)] group-hover:text-white"
         >

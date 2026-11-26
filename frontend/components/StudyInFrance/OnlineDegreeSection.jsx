@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import useMobileGuideAutoplay from "@/components/common/useMobileGuideAutoplay";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -43,7 +44,7 @@ const guides = [
       {
         icon: GraduationCap,
         label: "LMD Framework",
-        value: "Licence (3y), Master (2y), Doctorat",
+        value: "Licence (3y), Master (2y)",
       },
       {
         icon: BookOpen,
@@ -101,13 +102,13 @@ const guides = [
       {
         icon: Wallet,
         label: "Plan for",
-        value: "Food, transport, utilities, CAF housing aid",
+        value: "Living costs & CAF housing aid.",
       },
       {
         icon: Globe2,
         label: "Culture",
         value:
-          "Art, cuisine, history, regional diversity",
+          "Art, cuisine, heritage & diversity.",
       },
     ],
   },
@@ -303,11 +304,9 @@ function GuidePoints({ guide }) {
    FIXED HEIGHT - NO LAYOUT SHIFT
 ========================================== */
 
-function ActiveGuideCard({
-  activeIndex,
+function ActiveGuideCard({activeIndex,
   onSelect,
-  reduceMotion,
-}) {
+  reduceMotion, paused, onTogglePlayback }) {
   const guide = guides[activeIndex];
   const TagIcon = guide.icon;
 
@@ -316,7 +315,7 @@ function ActiveGuideCard({
       id="france-guide-panel"
       role="tabpanel"
       aria-labelledby={`france-guide-tab-${activeIndex}`}
-      className="relative order-2 flex h-[560px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#CDDEFA] bg-gradient-to-br from-[#EDF5FF] via-white to-[#DDEAFF] p-3.5 shadow-[0_12px_35px_rgba(12,51,123,0.07)] sm:h-[570px] sm:p-4 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[540px] lg:p-5"
+      className="relative order-2 flex h-[568px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#CDDEFA] bg-gradient-to-br from-[#EDF5FF] via-white to-[#DDEAFF] p-3.5 shadow-[0_12px_35px_rgba(12,51,123,0.07)] sm:h-[570px] sm:p-4 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[540px] lg:p-5"
     >
       {/* BACKGROUND DECORATIONS */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-[250px] w-[250px] rounded-full border border-[#1765F5]/10" />
@@ -334,6 +333,17 @@ function ActiveGuideCard({
           <GraduationCap size={14} />
           France Study Guides
         </span>
+        {!reduceMotion && (
+          <button
+            type="button"
+            onClick={onTogglePlayback}
+            aria-label={paused ? "Resume automatic guide slides" : "Pause automatic guide slides"}
+            className="shrink-0 rounded-lg px-2 py-1.5 text-[10px] font-bold text-[#1765F5] focus-visible:outline-2 focus-visible:outline-[#1765F5] sm:hidden"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
+
       </div>
 
       {/* FIXED IMAGE AREA */}
@@ -427,6 +437,9 @@ function ActiveGuideCard({
 export default function OnlineDegreeSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
+  const { paused, togglePlayback, focusHandlers } = useMobileGuideAutoplay(
+    activeIndex, setActiveIndex, guides.length, reduceMotion
+  );
 
   /* KEYBOARD NAVIGATION */
   const handleKeyDown = (event) => {
@@ -456,7 +469,7 @@ export default function OnlineDegreeSection() {
 
   return (
     <section
-      aria-labelledby="france-guide-section-title"
+{...focusHandlers}       aria-labelledby="france-guide-section-title"
       className="relative w-full overflow-hidden bg-white py-5 sm:py-7"
     >
       <div className="mx-auto w-full max-w-[1250px] px-3 sm:px-5 lg:px-6">
@@ -491,7 +504,7 @@ export default function OnlineDegreeSection() {
           <div
             role="tablist"
             aria-label="France study guides"
-            className="order-1 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:grid-rows-5"
+            className="max-sm:[&>*:last-child:nth-child(odd)]:col-span-2 order-1 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:grid-rows-5"
           >
             {guides.map((guide, index) => (
               <div key={guide.id} className="min-h-0 min-w-0">
@@ -508,7 +521,7 @@ export default function OnlineDegreeSection() {
 
           {/* RIGHT ACTIVE CARD */}
           <ActiveGuideCard
-            activeIndex={activeIndex}
+paused={paused} onTogglePlayback={togglePlayback}             activeIndex={activeIndex}
             onSelect={setActiveIndex}
             reduceMotion={reduceMotion}
           />

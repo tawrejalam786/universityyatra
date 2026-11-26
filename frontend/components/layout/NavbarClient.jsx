@@ -103,7 +103,7 @@ const NAV_ITEMS = [
   { label: "About", href: "/about-us" },
 
   // { label: "Blog", href: "/blog" },
-  // { label: "Contact", href: "/contact" },
+  // { label: "Contact", href: "/contact-us" },
 ];
 
 const GROUP_ICONS = {

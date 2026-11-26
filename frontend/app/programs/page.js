@@ -54,7 +54,7 @@ export default function ProgramsPage() {
 
         <div className="mt-16 text-center">
           <Link
-            href="/contact"
+            href="/contact-us"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1765F5] px-8 py-4 text-base font-bold text-white transition-all hover:bg-[#075094]"
           >
             Get Personalized Program Guidance

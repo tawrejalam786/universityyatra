@@ -4,7 +4,7 @@ export default function sitemap() {
   const pages = [
     "",
     "/about-us",
-    "/contact",
+    "/contact-us",
     "/career-counselling",
     "/education-loan",
     "/destinations",

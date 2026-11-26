@@ -404,7 +404,7 @@ function SocialMediaLinks({ socialLinks, whatsappHref }) {
 
 export default function UniversityFooter({
   siteUrl = "https://universityyatra.com",
-  logoSrc = "/images/logo/university-yatra-logo-f.png",
+  logoSrc = "/images/logo/university-yatra-logo-footer.png",
   skylineSrc = "/images/footer/global-skyline.png",
   phone = "+91 92868 44550",
   email = "info@universityyatra.com",
@@ -451,7 +451,7 @@ export default function UniversityFooter({
         // { label: "FAQs", href: hrefFor("/faqs/") },
         {
           label: "Contact Us",
-          href: contactHref || hrefFor("/contact/"),
+          href: contactHref || hrefFor("/contact-us"),
         },
         // { label: "Blog", href: hrefFor("/blog") },
       ],
@@ -470,7 +470,7 @@ export default function UniversityFooter({
         },
         {
           label: "Student Services",
-          href: hrefFor("/contact/"),
+          href: hrefFor("/contact-us"),
         },
         // {
         //   label: "Loan & Scholarship",
@@ -557,7 +557,7 @@ export default function UniversityFooter({
       <a
         href={hrefFor("/")}
         aria-label="University Yatra Home"
-        className="inline-block w-fit rounded-xl bg-white px-3.5 py-2 shadow-sm transition hover:bg-white hover:shadow-md"
+        className="inline-block w-fit px-3.5 py-2 transition"
       >
         <Image
           src={logoSrc}
@@ -607,7 +607,7 @@ export default function UniversityFooter({
 
         {/* CONTACT BUTTON */}
         <a
-          href={contactHref || hrefFor("/contact/")}
+          href={contactHref || hrefFor("/contact-us")}
           className="inline-flex items-center gap-2 rounded-xl bg-[#1765F5] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#5D93F8] hover:shadow-md"
         >
           <span>Speak with our team</span>

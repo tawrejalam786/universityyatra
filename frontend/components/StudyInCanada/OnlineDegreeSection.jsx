@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import useMobileGuideAutoplay from "@/components/common/useMobileGuideAutoplay";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -53,7 +54,7 @@ const guides = [
       {
         icon: Calendar,
         label: "Main intakes",
-        value: "September, January, and selected May programs",
+        value: "September, January, May",
       },
     ],
   },
@@ -72,7 +73,7 @@ const guides = [
         icon: Home,
         label: "Living-funds threshold",
         value:
-          "CAD 23,448 for a single applicant outside Quebec applying from September 1, 2026.",
+          "CAD 23,448 for a single applicant.",
       },
       {
         icon: Wallet,
@@ -101,13 +102,13 @@ const guides = [
       {
         icon: Wallet,
         label: "Plan for",
-        value: "Food, transport, utilities, and winter clothing",
+        value: "Food, transport, utilities",
       },
       {
         icon: Globe2,
         label: "Culture",
         value:
-          "Campus life, multicultural communities, and regional differences",
+          "Campus life, Diversity, Experiences",
       },
     ],
   },
@@ -120,7 +121,7 @@ const guides = [
     icon: Award,
     image: "/images/study-canada/education-graduation.png",
     description:
-      "Canadian scholarships can reward academic performance, leadership, financial need, or research potential.",
+      "Canadian scholarships can reward academic performance, leadership, financial need.",
     points: [
       {
         icon: Award,
@@ -307,6 +308,8 @@ function ActiveGuideCard({
   activeIndex,
   onSelect,
   reduceMotion,
+  paused,
+  onTogglePlayback,
 }) {
   const guide = guides[activeIndex];
   const TagIcon = guide.icon;
@@ -316,7 +319,7 @@ function ActiveGuideCard({
       id="canada-guide-panel"
       role="tabpanel"
       aria-labelledby={`canada-guide-tab-${activeIndex}`}
-      className="relative order-2 flex h-[530px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#CDDEFA] bg-gradient-to-br from-[#EDF5FF] via-white to-[#DDEAFF] p-3.5 shadow-[0_12px_35px_rgba(12,51,123,0.07)] sm:h-[570px] sm:p-4 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[540px] lg:p-5"
+      className="relative order-2 flex h-[540px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#CDDEFA] bg-gradient-to-br from-[#EDF5FF] via-white to-[#DDEAFF] p-3.5 shadow-[0_12px_35px_rgba(12,51,123,0.07)] sm:h-[570px] sm:p-4 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[540px] lg:p-5"
     >
       {/* BACKGROUND DECORATIONS */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-[250px] w-[250px] rounded-full border border-[#1765F5]/10" />
@@ -334,6 +337,16 @@ function ActiveGuideCard({
           <GraduationCap size={14} />
           Canada Study Guides
         </span>
+        {!reduceMotion && (
+          <button
+            type="button"
+            onClick={onTogglePlayback}
+            aria-label={paused ? "Resume automatic guide slides" : "Pause automatic guide slides"}
+            className="shrink-0 rounded-lg px-2 py-1.5 text-[10px] font-bold text-[#1765F5] focus-visible:outline-2 focus-visible:outline-[#1765F5] sm:hidden"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
       </div>
 
       {/* FIXED IMAGE AREA */}
@@ -427,6 +440,9 @@ function ActiveGuideCard({
 export default function SupportSystem() {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
+  const { paused, togglePlayback, focusHandlers } = useMobileGuideAutoplay(
+    activeIndex, setActiveIndex, guides.length, reduceMotion
+  );
 
   /* KEYBOARD NAVIGATION */
   const handleKeyDown = (event) => {
@@ -457,6 +473,7 @@ export default function SupportSystem() {
   return (
     <section
       aria-labelledby="canada-guide-section-title"
+      {...focusHandlers}
       className="relative w-full overflow-hidden bg-white py-5 sm:py-7"
     >
       <div className="mx-auto w-full max-w-[1250px] px-3 sm:px-5 lg:px-6">
@@ -491,10 +508,10 @@ export default function SupportSystem() {
           <div
             role="tablist"
             aria-label="Canada study guides"
-            className="order-1 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:grid-rows-5"
+            className="max-sm:[&>*:last-child:nth-child(odd)]:col-span-2 order-1 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:grid-rows-5"
           >
             {guides.map((guide, index) => (
-              <div key={guide.id} className="min-h-0 min-w-0">
+              <div key={guide.id} className={`min-h-0 min-w-0 ${index === guides.length - 1 ? "col-span-2 sm:col-span-1" : ""}`}>
                 <GuideTab
                   guide={guide}
                   index={index}
@@ -511,6 +528,8 @@ export default function SupportSystem() {
             activeIndex={activeIndex}
             onSelect={setActiveIndex}
             reduceMotion={reduceMotion}
+            paused={paused}
+            onTogglePlayback={togglePlayback}
           />
 
           {/* COUNSELLING CTA */}

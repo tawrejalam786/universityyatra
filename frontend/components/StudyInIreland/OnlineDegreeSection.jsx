@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import useMobileGuideAutoplay from "@/components/common/useMobileGuideAutoplay";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -49,12 +50,12 @@ const guides = [
       {
         icon: BriefcaseBusiness,
         label: "Industry",
-        value: "Explore technology, pharmaceuticals and financial services.",
+        value: "Explore tech, pharma and finance.",
       },
       {
         icon: GraduationCap,
         label: "Post-study",
-        value: "Eligible graduates may qualify for up to 24 months under Stamp 1G.",
+        value: "Up to 24 months on Stamp 1G, if eligible.",
       },
     ],
   },
@@ -80,12 +81,12 @@ const guides = [
       {
         icon: DollarSign,
         label: "Visa",
-        value: "€60 single-entry or €100 multiple-entry, where applicable.",
+        value: "€60 single-entry / €100 multiple-entry, if applicable.",
       },
       {
         icon: Wallet,
         label: "Registration",
-        value: "€300 for an Irish Residence Permit, subject to applicable rules.",
+        value: "€300 for Irish Residence Permit, if applicable.",
       },
     ],
   },
@@ -106,17 +107,17 @@ const guides = [
       {
         icon: Wallet,
         label: "Living costs",
-        value: "€10,000 is the annual immigration financial-evidence benchmark.",
+        value: "€10,000 annual proof of funds.",
       },
       {
         icon: Home,
         label: "Accommodation",
-        value: "Dublin can be expensive, so compare housing early.",
+        value: "Compare Dublin housing costs early.",
       },
       {
         icon: Globe2,
         label: "Culture",
-        value: "Expect independent learning, social clubs and a diverse student community.",
+        value: "Independent learning, social clubs and diverse communities.",
       },
     ],
   },
@@ -133,23 +134,23 @@ const guides = [
     description:
       "Explore government, university and research funding options that may help reduce the cost of studying in Ireland.",
 
-    points: [
-      {
-        icon: Award,
-        label: "Government scholarship",
-        value: "The 2026 GOI-IES offered €10,000 plus a one-year fee waiver.",
-      },
-      {
-        icon: Sparkles,
-        label: "University awards",
-        value: "Many are programme-specific or merit-based.",
-      },
-      {
-        icon: GraduationCap,
-        label: "Funding strategy",
-        value: "Check eligibility, deadlines and living-cost coverage early.",
-      },
-    ],
+points: [
+  {
+    icon: Award,
+    label: "Government scholarship",
+    value: "€10,000 + 1-year fee waiver (2026).",
+  },
+  {
+    icon: Sparkles,
+    label: "University awards",
+    value: "Merit or course-based awards.",
+  },
+  {
+    icon: GraduationCap,
+    label: "Funding strategy",
+    value: "Check eligibility and deadlines.",
+  },
+],
   },
 
   {
@@ -165,22 +166,22 @@ const guides = [
       "Ireland offers eligible graduates a route from university into professional employment through its Third Level Graduate Programme.",
 
     points: [
-      {
-        icon: Clock,
-        label: "Stamp 1G",
-        value: "Up to 12 months for eligible Level 8 graduates.",
-      },
-      {
-        icon: GraduationCap,
-        label: "Master's graduates",
-        value: "Eligible Level 9+ graduates may receive up to 24 months.",
-      },
-      {
-        icon: BriefcaseBusiness,
-        label: "Next step",
-        value: "A qualifying job and employment permit may be needed to stay longer.",
-      },
-    ],
+  {
+    icon: Clock,
+    label: "Stamp 1G",
+    value: "Up to 12 months for eligible Level 8 graduates.",
+  },
+  {
+    icon: GraduationCap,
+    label: "Master's graduates",
+    value: "Up to 24 months for eligible Level 9+ graduates.",
+  },
+  {
+    icon: BriefcaseBusiness,
+    label: "Next step",
+    value: "Qualifying job and work permit may be required.",
+  },
+],
   },
 ];
 
@@ -227,7 +228,7 @@ function GuideTab({ guide, index, active, onActivate, onKeyDown }) {
    FIXED CARD - IMAGE/TEXT/POINTS STAY IN PLACE
 ========================================== */
 
-function ActiveGuideCard({ activeIndex, onSelect, reduceMotion }) {
+function ActiveGuideCard({activeIndex, onSelect, reduceMotion, paused, onTogglePlayback }) {
   const guide = guides[activeIndex];
   const TagIcon = guide.icon;
   return (
@@ -245,6 +246,17 @@ function ActiveGuideCard({ activeIndex, onSelect, reduceMotion }) {
         <span className="inline-flex items-center gap-2 rounded-full border border-[#C9DCFA] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#1765F5]">
           <GraduationCap size={14} /> Ireland Study Guides
         </span>
+        {!reduceMotion && (
+          <button
+            type="button"
+            onClick={onTogglePlayback}
+            aria-label={paused ? "Resume automatic guide slides" : "Pause automatic guide slides"}
+            className="shrink-0 rounded-lg px-2 py-1.5 text-[10px] font-bold text-[#1765F5] focus-visible:outline-2 focus-visible:outline-[#1765F5] sm:hidden"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
+
       </div>
 
       {/* Every image stays mounted; the image box never changes height. */}
@@ -305,6 +317,9 @@ function ActiveGuideCard({ activeIndex, onSelect, reduceMotion }) {
 export default function OnlineDegreeSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
+  const { paused, togglePlayback, focusHandlers } = useMobileGuideAutoplay(
+    activeIndex, setActiveIndex, guides.length, reduceMotion
+  );
   const handleKeyDown = (event) => {
     const steps = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
     const step = steps[event.key];
@@ -316,7 +331,7 @@ export default function OnlineDegreeSection() {
   };
 
   return (
-    <section aria-labelledby="ireland-guide-section-title" className="relative w-full overflow-hidden bg-white py-5 sm:py-7">
+    <section {...focusHandlers} aria-labelledby="ireland-guide-section-title" className="relative w-full overflow-hidden bg-white py-5 sm:py-7">
       <div className="mx-auto w-full max-w-[1320px] px-3 sm:px-5 lg:px-6">
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.45 }} className="mx-auto mb-4 max-w-[720px] text-center">
           <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1765F5] sm:text-[11px]">WHAT STUDYING IN IRELAND MEANS</p>
@@ -324,14 +339,14 @@ export default function OnlineDegreeSection() {
         </motion.div>
 
         <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-5 lg:gap-y-3">
-          <div role="tablist" aria-label="Ireland study guides" className="order-1 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:grid-rows-5">
+          <div role="tablist" aria-label="Ireland study guides" className="max-sm:[&>*:last-child:nth-child(odd)]:col-span-2 order-1 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:order-none lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:grid-rows-5">
             {guides.map((guide, index) => (
               <div key={guide.id} className="min-h-0 min-w-0">
                 <GuideTab guide={guide} index={index} active={activeIndex === index} onActivate={setActiveIndex} onKeyDown={handleKeyDown} />
               </div>
             ))}
           </div>
-          <ActiveGuideCard activeIndex={activeIndex} onSelect={setActiveIndex} reduceMotion={reduceMotion} />
+          <ActiveGuideCard paused={paused} onTogglePlayback={togglePlayback} activeIndex={activeIndex} onSelect={setActiveIndex} reduceMotion={reduceMotion} />
 
           <div className="relative order-3 flex min-w-0 flex-col items-start justify-between gap-2.5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0C337B] to-[#1765F5] p-3.5 text-white sm:flex-row sm:items-center lg:order-none lg:col-start-1 lg:row-start-2">
             <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10 blur-2xl" />

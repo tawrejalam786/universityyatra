@@ -40,7 +40,7 @@ export default function Home() {
               <HowUniversityYatraHelps />
               {/* <ExploreByDestination /> */}
               {/* <GuidanceSection
-                primaryHref="/contact"
+                primaryHref="/contact-us"
                 showLogin={false}
               /> */}
               <StudentStories />
