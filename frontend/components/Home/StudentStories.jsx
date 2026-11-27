@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Keyboard } from "swiper/modules";
@@ -13,6 +13,8 @@ import {
   Wallet,
   MessageSquare,
   BriefcaseBusiness,
+  Pause,
+  Play,
 } from "lucide-react";
 
 import "swiper/css";
@@ -244,10 +246,97 @@ function StudentPortrait({ student }) {
 }
 
 /* ==========================================
+   MOBILE / TABLET: ORBIT LAYOUT
+========================================== */
+
+// Har point itni der dikhega (milliseconds)
+const STEP_DURATION = 3000;
+
+// 01 = top, 02 = bottom right, 03 = bottom left
+const ORBIT_NODES = [
+  { position: "left-[112px] top-0", border: "border-[#B45309]" },
+  { position: "left-[207px] top-[165px]", border: "border-[#B91C1C]" },
+  { position: "left-[17px] top-[165px]", border: "border-[#15803D]" },
+];
+
+function MobileOrbit({ student, step, onStepChange, isActive }) {
+  const [failedImage, setFailedImage] = useState(null);
+  const showImage = Boolean(student.image) && failedImage !== student.image;
+  const initials = student.name
+    .split(" ")
+    .map((word) => word.charAt(0))
+    .slice(0, 2)
+    .join("");
+
+  return (
+    <div className="mx-auto w-full max-w-[420px]">
+      {/* ORBIT */}
+      <div className="relative mx-auto h-[236px] w-[280px]">
+        <div aria-hidden="true" className="absolute left-[30px] top-[28px] h-[220px] w-[220px] rounded-full border-2 border-dashed border-[#5D93F8]" />
+
+        <div className="absolute left-[60px] top-[58px] h-[160px] w-[160px] overflow-hidden rounded-full bg-[#6D28D9]">
+          {showImage ? (
+            <Image
+              src={student.image}
+              alt={`${student.name} - University Yatra student`}
+              fill
+              sizes="160px"
+              className="object-cover object-center"
+              onError={() => setFailedImage(student.image)}
+            />
+          ) : (
+            <span className="grid h-full w-full place-items-center text-[46px] font-extrabold text-white">
+              {initials}
+            </span>
+          )}
+        </div>
+
+        {student.stories.slice(0, ORBIT_NODES.length).map((story, index) => (
+          <button
+            key={story.number}
+            type="button"
+            tabIndex={isActive ? 0 : -1}
+            onClick={() => onStepChange(index)}
+            aria-label={`${story.number}: ${story.title}`}
+            aria-pressed={step === index}
+            className={`absolute z-10 grid h-14 w-14 place-items-center rounded-full border-[3px] text-[17px] font-extrabold transition-all duration-300 ${ORBIT_NODES[index].position} ${ORBIT_NODES[index].border} ${step === index ? "scale-110 bg-[#0C337B] text-white" : "bg-white text-[#0C337B]"}`}
+          >
+            {story.number}
+          </button>
+        ))}
+      </div>
+
+      <h3 className="mt-5 text-center text-[22px] font-extrabold tracking-[-0.035em] text-[#0C337B]">
+        {student.name}
+      </h3>
+      <p className="text-center text-[12px] text-[#415574]">{student.university}</p>
+
+      {/* STORY CARD: teeno ek hi jagah stacked hain, isliye height jump nahi hoti */}
+      <div className="mt-3 grid">
+        {student.stories.map((story, index) => (
+          <article
+            key={story.number}
+            aria-hidden={step !== index}
+            className={`rounded-[22px] border border-[#DCE7FC] bg-white px-5 py-4 text-center transition-all duration-500 [grid-area:1/1] ${step === index ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0"}`}
+          >
+            <h4 className="text-[16px] font-extrabold leading-[1.3] text-[#0C337B]">
+              {story.title}
+            </h4>
+            <p className="mt-2 text-[13px] leading-[1.6] text-[#415574]">
+              “{story.quote}”
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================
    SINGLE TESTIMONIAL SLIDE
 ========================================== */
 
-function TestimonialSlide({ student }) {
+function TestimonialSlide({ student, step, onStepChange, isActive }) {
   const [admission, loan, departure] = student.stories;
 
   return (
@@ -284,16 +373,12 @@ function TestimonialSlide({ student }) {
 
       {/* MOBILE / TABLET LAYOUT */}
       <div className="lg:hidden">
-        <StudentPortrait student={student} />
-
-        <div className="mx-auto mt-5 grid max-w-[720px] gap-3 sm:grid-cols-2">
-          <StoryCard story={admission} />
-          <StoryCard story={loan} />
-
-          <div className="sm:col-span-2">
-            <StoryCard story={departure} />
-          </div>
-        </div>
+        <MobileOrbit
+          student={student}
+          step={step}
+          onStepChange={onStepChange}
+          isActive={isActive}
+        />
       </div>
     </div>
   );
@@ -309,12 +394,64 @@ export default function StudentTestimonials({
   const [swiper, setSwiper] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const [step, setStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef(null);
+
   const hasMultiple = testimonials.length > 1;
+
+  // Auto-slide sirf lg (1024px) se chhoti screen par.
+  // "Reduce motion" on ho to shuru mein paused rahega.
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1023.98px)");
+    const update = () => setIsMobile(query.matches);
+    update();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsPaused(true);
+    }
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  // Section screen par dikhe tabhi chale
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.35 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // 01 → 02 → 03 → agla student → ... → wapas pehla
+  useEffect(() => {
+    if (!isMobile || !isInView || isPaused || !swiper) return;
+
+    const timer = setTimeout(() => {
+      const total = testimonials[activeIndex]?.stories.length ?? 0;
+
+      if (step < total - 1) {
+        setStep(step + 1);
+        return;
+      }
+
+      setStep(0);
+      if (hasMultiple) {
+        swiper.slideTo((activeIndex + 1) % testimonials.length);
+      }
+    }, STEP_DURATION);
+
+    return () => clearTimeout(timer);
+  }, [isMobile, isInView, isPaused, swiper, step, activeIndex, hasMultiple, testimonials]);
 
   if (!testimonials.length) return null;
 
   return (
-    <section aria-labelledby="student-testimonials-title" className="relative w-full overflow-hidden bg-[#E8F2F8] py-8 sm:py-10 lg:py-11">
+    <section ref={sectionRef} aria-labelledby="student-testimonials-title" className="relative w-full overflow-hidden bg-[#E8F2F8] py-8 sm:py-10 lg:py-11">
 
       {/* ORIGINAL 1120px CONTAINER FOR HEADING ALIGNMENT */}
       <div className="mx-auto w-full max-w-[1300px] px-4 sm:px-6 lg:px-8">
@@ -355,15 +492,31 @@ export default function StudentTestimonials({
           keyboard={{ enabled: hasMultiple }}
           allowTouchMove={hasMultiple}
           onSwiper={setSwiper}
-          onSlideChange={(instance) => setActiveIndex(instance.activeIndex)}
+          onSlideChange={(instance) => {
+            setActiveIndex(instance.activeIndex);
+            setStep(0);
+          }}
           className="!w-full"
         >
-          {testimonials.map((student) => (
+          {testimonials.map((student, index) => (
             <SwiperSlide key={student.id}>
-              <TestimonialSlide student={student} />
+              <TestimonialSlide
+                student={student}
+                step={activeIndex === index ? step : 0}
+                onStepChange={setStep}
+                isActive={activeIndex === index}
+              />
             </SwiperSlide>
           ))}
         </Swiper>
+
+        {/* PAUSE / PLAY - SIRF MOBILE / TABLET */}
+        <div className="mt-4 flex justify-center lg:hidden">
+          <button type="button" onClick={() => setIsPaused((value) => !value)} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#A2C1FB] bg-white px-4 text-[12px] font-bold text-[#0C337B]">
+            {isPaused ? <Play size={14} /> : <Pause size={14} />}
+            {isPaused ? "Play" : "Pause"}
+          </button>
+        </div>
 
         {/* NAVIGATION - ONLY FOR MULTIPLE STUDENTS */}
         {hasMultiple && (

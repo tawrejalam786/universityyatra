@@ -37,7 +37,7 @@ export default function AdmissionGuide() {
       milestones={MILESTONES}
       heading="USA Admission"
       description="From university shortlisting to your final F-1 visa stamp, explore the complete application roadmap."
-      helpText="Need help with your 2025–26 application?"
+      helpText="Need help with your 2027–28 application?"
       buttonLabel="Free Plan"
     />
   );

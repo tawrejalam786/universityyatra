@@ -448,11 +448,11 @@ export default function UniversityFooter({
       links: [
         { label: "Home", href: hrefFor("/") },
         { label: "About Us", href: hrefFor("/about-us/") },
-        // { label: "FAQs", href: hrefFor("/faqs/") },
         {
           label: "Contact Us",
           href: contactHref || hrefFor("/contact-us"),
         },
+        { label: "Career Counselling", href: hrefFor("/career-counselling") },
         // { label: "Blog", href: hrefFor("/blog") },
       ],
     },
@@ -466,16 +466,16 @@ export default function UniversityFooter({
         },
         {
           label: "Study Abroad",
-          // href: hrefFor("/study-abroad/"),
+          href: hrefFor("/study-abroad/"),
         },
         {
-          label: "Student Services",
-          href: hrefFor("/contact-us"),
+          label: "Education Loan",
+          href: hrefFor("/education-loan/"),
         },
-        // {
-        //   label: "Loan & Scholarship",
-        //   href: hrefFor("/loan-and-scholarship-assistance/"),
-        // },
+        {
+          label: "Admission Support",
+          href: hrefFor("/admission-application-support/"),
+        },
         // {
         //   label: "MBBS Abroad",
         //   href: hrefFor("/mbbs-abroad/"),
@@ -488,7 +488,7 @@ export default function UniversityFooter({
       links: [
         { label: "USA", href: hrefFor("/study-in-usa/") },
         {
-          label: "UK",
+          label: "United Kingdom",
           href: hrefFor("/study-in-uk/"),
         },
         {
@@ -500,8 +500,8 @@ export default function UniversityFooter({
           href: hrefFor("/study-in-germany/"),
         },
         {
-          label: "Australia",
-          href: hrefFor("/study-in-australia/"),
+          label: "Explore Countries",
+          href: hrefFor("/study-abroad/"),
         },
       ],
     },

@@ -4,6 +4,7 @@ import AnimationProvider from "@/components/providers/AnimationProvider";
 import ContentCopyProtection from "@/components/providers/ContentCopyProtection";
 import FloatingButtons from "@/components/layout/FloatingButtons";
 import Preloader from "@/components/layout/Preloader";
+import TimedEnquiryPopup from "@/components/common/TimedEnquiryPopup";
 import Script from "next/script";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -83,6 +84,7 @@ export default function RootLayout({ children }) {
         <AnimationProvider>
           {children}
           <FloatingButtons />
+          <TimedEnquiryPopup />
         </AnimationProvider>
       </body>
     </html>

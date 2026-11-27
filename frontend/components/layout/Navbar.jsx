@@ -8,6 +8,9 @@ import { AUSTRALIA_GUIDES as AUSTRALIA_NAV_GUIDES } from "@/data/australia-guide
 import NavbarClient from "./NavbarClient";
 import { GUIDE_DETAILS_DATABASE } from "@/data/usa-guides";
 import { CANADA_GUIDES } from "@/data/canada-guides";
+import { guides as NEW_ZEALAND_GUIDES } from "@/data/new-zealand-content";
+
+const newZealandSlugs = ["study-in-new-zealand", "cost-of-studying", "living-and-culture", "scholarships", "post-study-work-visa"];
 
 // Navigation uses the same imported guide data as each country route.
 const GUIDE_DATABASES = {
@@ -20,6 +23,7 @@ const GUIDE_DATABASES = {
   "study-in-australia": AUSTRALIA_NAV_GUIDES,
   "study-in-usa": GUIDE_DETAILS_DATABASE,
   "study-in-canada": CANADA_GUIDES,
+  "study-in-new-zealand": Object.fromEntries(NEW_ZEALAND_GUIDES.map((guide, index) => [newZealandSlugs[index], { ...guide, shortTitle: guide.title, heroImage: "/images/countries/auckland-new-zealand.webp" }])),
 };
 
 function guidesFromData(database) {
@@ -47,6 +51,7 @@ const COUNTRIES = [
   { folder: "study-in-france", name: "France", code: "fr" },
   { folder: "study-in-uae", name: "UAE", code: "ae" },
   { folder: "study-in-russia", name: "Russia", code: "ru" },
+  { folder: "study-in-new-zealand", name: "New Zealand", code: "nz" },
 ];
 
 const GROUPS = [
