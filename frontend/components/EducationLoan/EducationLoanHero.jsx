@@ -80,12 +80,12 @@ export default function AdmissionHero() {
             </p>
 
             {/* CTA Buttons */}
-            <div className="mt-7 flex w-full flex-nowrap items-center gap-2.5 sm:w-auto sm:gap-4">
+            <div className="mt-7 flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
 
               {/* Primary CTA */}
               <Link
                 href="/contact-us"
-                className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#1765F5] px-3 py-3 text-[12.5px] font-bold text-white shadow-lg shadow-[#1765F5]/25 transition-all hover:bg-[#0C337B] hover:shadow-xl sm:flex-none sm:px-6 sm:py-3.5 sm:text-[14px]"
+                className="inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-xl bg-[#1765F5] px-3 py-3 text-center text-[12.5px] font-bold text-white shadow-lg shadow-[#1765F5]/25 transition-all hover:bg-[#0C337B] hover:shadow-xl sm:w-auto sm:whitespace-nowrap sm:px-6 sm:py-3.5 sm:text-[14px]"
               >
                 <span className="sm:hidden">Free Consultation</span>
                 <span className="hidden sm:inline">
@@ -101,7 +101,7 @@ export default function AdmissionHero() {
               {/* Secondary CTA */}
               <Link
                 href="#evaluation"
-                className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-[#1765F5]/25 bg-white px-3 py-[10px] text-[12.5px] font-bold text-[#0C337B] transition-all hover:border-[#1765F5] hover:bg-[#F0F6FF] sm:flex-none sm:px-6 sm:py-[12px] sm:text-[14px]"
+                className="inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-xl border-2 border-[#1765F5]/25 bg-white px-3 py-[10px] text-center text-[12.5px] font-bold text-[#0C337B] transition-all hover:border-[#1765F5] hover:bg-[#F0F6FF] sm:w-auto sm:whitespace-nowrap sm:px-6 sm:py-[12px] sm:text-[14px]"
               >
                 <MessageCircle
                   size={18}

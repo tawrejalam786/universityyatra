@@ -103,7 +103,7 @@ export default function CounsellingFAQ() {
       <div className="mx-auto w-full max-w-[1340px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-stretch gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-6">
           {/* LEFT - HEADING PANEL */}
-          <div className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0C337B] to-[#1765F5] p-6 text-white sm:p-8">
+          <div className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-[24px] bg-gradient-to-br from-[#5D93F8] to-[#1765F5] p-6 text-white sm:p-8">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-white/10 blur-2xl"

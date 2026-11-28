@@ -183,13 +183,13 @@ function StudyAbroadMegaMenu({ countries }) {
               })}
             </ul>
 
-            {/* <Link
+            <Link
               href="/study-abroad"
-              className="mt-2 inline-flex items-center gap-1 px-3 py-2 text-xs font-bold text-[#1765F5] hover:text-[#1047AC]"
+              className="mt-2 inline-flex items-center justify-between gap-2 rounded-xl border border-[#A2C1FB] bg-white px-3 py-2.5 text-sm font-bold text-[#1765F5] transition-colors hover:bg-[#E8F0FE] focus-visible:outline-2 focus-visible:outline-[#1765F5]"
             >
-              View All Countries{" "}
-              <ArrowRight aria-hidden="true" className="size-3.5" />
-            </Link> */}
+              Other Countries
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
           </div>
 
           {/* ---------- MIDDLE: CONTENT COLUMNS ---------- */}
@@ -293,6 +293,7 @@ function StudyAbroadMegaMenu({ countries }) {
 
 export default function NavbarClient({ active = "Home", countries = [] }) {
   const [open, setOpen] = useState(false);
+  const featuredCountries = countries.slice(0, 8);
 
   return (
     <header className="fixed inset-x-0 top-2 z-50 px-3 min-[390px]:px-4 sm:top-4 sm:px-6">
@@ -359,7 +360,7 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
 
                 {/* DESKTOP DROPDOWN / MEGA MENU */}
                 {isMega ? (
-                  <StudyAbroadMegaMenu countries={countries} />
+                  <StudyAbroadMegaMenu countries={featuredCountries} />
                 ) : (
                   item.children && (
                     <div className="invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 opacity-0 transition-all duration-200 ease-in-out group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
@@ -453,14 +454,25 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
 
                     <ul className="mb-2 ml-3 border-l-2 border-[#A2C1FB] pl-3">
 
-                      {item.children.map((child) => (
+                      {(item.label === "Study Abroad"
+                        ? [
+                            ...featuredCountries.map((country) => ({
+                              label: `Study in ${country.name}`,
+                              href: `/${country.slug}`,
+                            })),
+                            { label: "Other Countries", href: "/study-abroad" },
+                          ]
+                        : item.children).map((child) => (
                         <li key={child.label}>
                           <Link
                             href={child.href}
                             onClick={() => setOpen(false)}
-                            className="block rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-[#EDF5FF] hover:text-[#0C337B]"
+                            className={child.href === "/study-abroad"
+                              ? "mt-2 flex items-center justify-between rounded-lg border border-[#A2C1FB] bg-[#E8F0FE] px-3 py-2.5 text-sm font-bold text-[#1765F5] hover:bg-[#D7E7FF]"
+                              : "block rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-[#EDF5FF] hover:text-[#1765F5]"}
                           >
                             {child.label}
+                            {child.href === "/study-abroad" && <ArrowRight aria-hidden="true" className="size-4" />}
                           </Link>
                         </li>
                       ))}

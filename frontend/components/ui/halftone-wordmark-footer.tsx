@@ -150,10 +150,23 @@ export function hwfFitSize(measured: number, width: number) {
 const HWF_CSS = `
 .hwf-root {
   position: relative; width: 100%; overflow: hidden; isolation: isolate;
-  background: var(--hwf-bg); color: var(--hwf-ink); -webkit-font-smoothing: antialiased;
+  background: var(--hwf-bg);
+  padding-bottom: clamp(120px, 14vw, 170px);
+  color: var(--hwf-ink); -webkit-font-smoothing: antialiased;
   font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
 }
-.hwf-root canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; max-width: none; }
+.hwf-root .hwf-canvas { position: absolute; inset: auto 0 0; width: 100%; height: clamp(120px, 13vw, 190px); display: block; max-width: none; }
+.hwf-root[data-preset="university"] {
+  background: #1765F5;
+  background: linear-gradient(180deg, #1765F5 0%, #1765F5 62%, #1047AC 100%);
+}
+.hwf-wordmark-fallback {
+  position: absolute; inset: auto 12px 18px; display: block; z-index: 0;
+  color: var(--hwf-ink); font-size: clamp(38px, 8.1vw, 132px); font-weight: 800;
+  line-height: 1; letter-spacing: -.065em; text-align: center; white-space: nowrap;
+  opacity: .85; pointer-events: none;
+}
+.hwf-canvas-ready .hwf-wordmark-fallback { opacity: 0; }
 .hwf-top {
   position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(var(--hwf-cols, 4), minmax(0, 1fr));
   gap: clamp(20px, 3vw, 40px); padding: clamp(28px, 4vw, 46px) clamp(20px, 3.5vw, 48px) 0;
@@ -202,6 +215,15 @@ const HWF_CSS = `
   .hwf-top { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
   .hwf-rule { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
+@media (max-width: 767px) {
+  .hwf-root { padding-bottom: clamp(185px, 50vw, 255px); }
+  .hwf-root .hwf-canvas { height: clamp(160px, 43vw, 220px); }
+  .hwf-wordmark-fallback {
+    inset: auto 16px 28px; white-space: normal;
+    font-size: clamp(34px, 10vw, 54px); line-height: .98; letter-spacing: -.06em;
+  }
+  .hwf-wordmark-fallback span { display: block; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hwf-col a, .hwf-up, .hwf-policy-link { transition: none; }
 }
@@ -233,17 +255,20 @@ export default function HalftoneWordmarkFooter({
   const rootRef = React.useRef(null as HTMLElement | null)
   const canvasRef = React.useRef(null as HTMLCanvasElement | null)
   const opts = React.useRef({ colors, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight, wordmark })
-  opts.current = { colors, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight, wordmark }
-  const key = [wordmark, dotGap, crop, grain, fontFamily, fontWeight, colors.background, colors.ink, colors.warm].join("|")
+  const { background, ink: inkColor, warm: warmColor } = colors
 
   React.useEffect(() => {
+    opts.current = {
+      colors: { background, ink: inkColor, warm: warmColor },
+      dotGap, radius, crop, grain, interactive, fontFamily, fontWeight, wordmark,
+    }
     const root = rootRef.current
     const canvas = canvasRef.current
     if (!root || !canvas) return
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
     let w = 0
     let h = 0
     let dpr = 1
@@ -252,6 +277,7 @@ export default function HalftoneWordmarkFooter({
     let raf = 0
     let visible = true
     let awake = true
+    let hasMask = false
     let ring = { x: 0, y: 0, t: -1 }
     // Flat arrays: x, y, vx, vy, hx, hy, r per dot.
     let dots = new Float32Array(0)
@@ -262,12 +288,13 @@ export default function HalftoneWordmarkFooter({
 
     const layout = () => {
       const o = opts.current
-      const rect = root.getBoundingClientRect()
+      const rect = canvas.getBoundingClientRect()
       w = Math.max(1, Math.round(rect.width))
       h = Math.max(1, Math.round(rect.height))
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
+      hasMask = false
 
       // Set the word once, at a size that fills the width, on a 1x mask.
       const mask = document.createElement("canvas")
@@ -278,17 +305,38 @@ export default function HalftoneWordmarkFooter({
       const face = o.fontWeight + " 100px " + o.fontFamily
       m.font = face
       const word = o.wordmark || " "
-      const fit = hwfFitSize(m.measureText(word).width, w * 1.02)
+      const mobile = window.matchMedia("(max-width: 767px)").matches
+      const lines = mobile ? word.trim().split(/\s+/) : [word]
+      const widest = Math.max(...lines.map((line) => m.measureText(line).width))
+      const fit = mobile
+        ? Math.min(hwfFitSize(widest, w * 0.9), h * 0.38)
+        : hwfFitSize(widest, w * 1.02)
       m.font = o.fontWeight + " " + fit + "px " + o.fontFamily
-      const box = m.measureText(word)
-      const cap = box.actualBoundingBoxAscent || fit * 0.72
-      const c = Math.max(0, Math.min(0.6, o.crop))
       m.fillStyle = "#000"
       m.textBaseline = "alphabetic"
-      m.fillText(word, (w - box.width) / 2, h + cap * c)
-      const img = m.getImageData(0, 0, w, h).data
+      if (mobile) {
+        lines.forEach((line, index) => {
+          const width = m.measureText(line).width
+          const baseline = h * (0.43 + index * 0.42)
+          m.fillText(line, (w - width) / 2, baseline)
+        })
+      } else {
+        const box = m.measureText(word)
+        const cap = box.actualBoundingBoxAscent || fit * 0.72
+        const c = Math.max(0, Math.min(0.6, o.crop))
+        m.fillText(word, (w - box.width) / 2, h + cap * c)
+      }
+      let img: Uint8ClampedArray
+      try {
+        img = m.getImageData(0, 0, w, h).data
+      } catch {
+        dots = new Float32Array(0)
+        count = 0
+        return
+      }
+      hasMask = true
 
-      const gap = Math.max(3, o.dotGap)
+      const gap = Math.max(3, mobile ? Math.min(o.dotGap, 4) : o.dotGap)
       const cols = Math.ceil(w / gap)
       const rows = Math.ceil(h / gap)
       const tmp = []
@@ -333,8 +381,7 @@ export default function HalftoneWordmarkFooter({
     const draw = (now: number) => {
       const o = opts.current
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.fillStyle = o.colors.background
-      ctx.fillRect(0, 0, w, h)
+      ctx.clearRect(0, 0, w, h)
 
       const r = o.interactive && !reduced ? Math.max(0, o.radius) : 0
       const ringAge = ring.t < 0 ? 1e9 : now - ring.t
@@ -423,8 +470,9 @@ export default function HalftoneWordmarkFooter({
     const onMove = (e: PointerEv) => {
       if (!opts.current.interactive) return
       const p = toLocal(e)
-      px = p[0]
-      py = p[1]
+      const insideWordmark = p[0] >= 0 && p[0] <= w && p[1] >= 0 && p[1] <= h
+      px = insideWordmark ? p[0] : -1e5
+      py = insideWordmark ? p[1] : -1e5
       wake()
     }
     const onLeave = () => {
@@ -436,47 +484,53 @@ export default function HalftoneWordmarkFooter({
       if (!opts.current.interactive || reduced) return
       if ((e.target as HTMLElement).closest("a,button")) return
       const p = toLocal(e)
+      if (p[0] < 0 || p[0] > w || p[1] < 0 || p[1] > h) return
       ring = { x: p[0], y: p[1], t: performance.now() }
       wake()
     }
 
     layout()
     draw(performance.now())
+    root.classList.toggle("hwf-canvas-ready", hasMask)
     wake()
 
     root.addEventListener("pointermove", onMove)
     root.addEventListener("pointerleave", onLeave)
     root.addEventListener("pointerdown", onDown)
-    const ro = new ResizeObserver(() => {
+    const onResize = () => {
       layout()
+      root.classList.toggle("hwf-canvas-ready", hasMask)
       wake()
-    })
-    ro.observe(root)
-    const io = new IntersectionObserver((entries) => {
+    }
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null
+    if (ro) ro.observe(root)
+    else window.addEventListener("resize", onResize)
+    const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((entries) => {
       visible = entries[0] ? entries[0].isIntersecting : true
       if (visible) wake()
-    })
-    io.observe(root)
+    }) : null
+    io?.observe(root)
     // A web font that lands late re-sets the word in its real face.
     let alive = true
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         if (!alive) return
-        layout()
-        wake()
+        onResize()
       })
     }
 
     return () => {
       alive = false
       cancelAnimationFrame(raf)
-      ro.disconnect()
-      io.disconnect()
+      ro?.disconnect()
+      io?.disconnect()
+      window.removeEventListener("resize", onResize)
+      root.classList.remove("hwf-canvas-ready")
       root.removeEventListener("pointermove", onMove)
       root.removeEventListener("pointerleave", onLeave)
       root.removeEventListener("pointerdown", onDown)
     }
-  }, [key])
+  }, [wordmark, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight, background, inkColor, warmColor])
 
   const toTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" })
@@ -486,10 +540,10 @@ export default function HalftoneWordmarkFooter({
     <footer
       ref={rootRef}
       className={"hwf-root " + className}
+      data-preset={preset}
       style={
         {
           minHeight: height === "auto" ? "420px" : height,
-          paddingBottom: "clamp(120px, 14vw, 170px)",
           "--hwf-bg": colors.background,
           "--hwf-ink": colors.ink,
           "--hwf-mono": monoFamily,
@@ -498,7 +552,10 @@ export default function HalftoneWordmarkFooter({
       }
     >
       <style>{HWF_CSS}</style>
-      <canvas ref={canvasRef} aria-hidden="true" />
+      <canvas ref={canvasRef} className="hwf-canvas" aria-hidden="true" />
+      <span className="hwf-wordmark-fallback" aria-hidden="true">
+        {wordmark.split(/\s+/).map((part, index) => <span key={`${part}-${index}`}>{part}{index < wordmark.split(/\s+/).length - 1 ? " " : ""}</span>)}
+      </span>
       <span className="hwf-sr">{wordmark}</span>
       <div className="hwf-top">
         <div className="hwf-brand">

@@ -15,7 +15,7 @@ export default function GlobalEducationCTA() {
         <div className="group relative isolate w-full rounded-[22px] shadow-[0_16px_42px_rgba(12,51,123,0.18)] sm:rounded-[26px]">
 
           {/* BACKGROUND LAYER - CLIPPED SEPARATELY */}
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[22px] border border-[#5D93F8]/25 bg-[#0C337B] sm:rounded-[26px]">
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[22px] border border-[#5D93F8]/25 bg-gradient-to-br from-[#1765F5] to-[#1047AC] sm:rounded-[26px]">
 
             {/* SUBTLE BLUE CIRCLES */}
             <div

@@ -348,7 +348,7 @@ export default function OnlineDegreeSection() {
           </div>
           <ActiveGuideCard paused={paused} onTogglePlayback={togglePlayback} activeIndex={activeIndex} onSelect={setActiveIndex} reduceMotion={reduceMotion} />
 
-          <div className="relative order-3 flex min-w-0 flex-col items-start justify-between gap-2.5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0C337B] to-[#1765F5] p-3.5 text-white sm:flex-row sm:items-center lg:order-none lg:col-start-1 lg:row-start-2">
+          <div className="relative order-3 flex min-w-0 flex-col items-start justify-between gap-2.5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#1765F5] to-[#5D93F8] p-3.5 text-white sm:flex-row sm:items-center lg:order-none lg:col-start-1 lg:row-start-2">
             <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
             <div className="relative min-w-0">
               <h3 className="text-[14px] font-bold">Your Ireland Dream Starts Here!</h3>

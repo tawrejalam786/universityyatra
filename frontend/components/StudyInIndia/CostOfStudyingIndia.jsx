@@ -58,98 +58,114 @@ const cardThemes = {
 
 export default function CostOfStudyingIndia() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-[#031126] py-14 sm:py-16 lg:py-20">
+<section className="relative isolate w-full overflow-hidden bg-[#1765F5] py-14 sm:py-16 lg:py-20">
 
-      {/* DARK NAVY BACKGROUND */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_10%,#09254B_0%,#06182F_42%,#020B1C_100%)]" />
+  {/* TOP LEFT GLOW */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute -left-[110px] -top-[150px] -z-10 h-[280px] w-[280px] rounded-full bg-white/15 blur-[75px]"
+  />
 
-      {/* TOP LEFT BLUE GLOW */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-[110px] -top-[150px] -z-10 h-[280px] w-[280px] rounded-full bg-[#0864C0]/20 blur-[75px]" />
+  {/* TOP RIGHT GLOW */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute -right-[180px] -top-[170px] -z-10 h-[450px] w-[450px] rounded-full bg-[#0C337B]/25 blur-[110px]"
+  />
 
-      {/* TOP RIGHT BLUE GLOW */}
-      <div aria-hidden="true" className="pointer-events-none absolute -right-[180px] -top-[170px] -z-10 h-[450px] w-[450px] rounded-full bg-[#07458C]/15 blur-[110px]" />
+  {/* RIGHT OUTLINE */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute -right-[230px] top-[34%] -z-10 h-[420px] w-[420px] rounded-full border border-white/20 sm:-right-[200px] sm:h-[480px] sm:w-[480px]"
+  />
 
-      {/* RIGHT OUTLINE */}
-      <div aria-hidden="true" className="pointer-events-none absolute -right-[230px] top-[34%] -z-10 h-[420px] w-[420px] rounded-full border border-[#0967C5]/35 sm:-right-[200px] sm:h-[480px] sm:w-[480px]" />
+  {/* LEFT OUTLINE */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute -left-[240px] top-[45%] -z-10 h-[400px] w-[400px] rounded-full border border-white/20 sm:-left-[210px] sm:h-[460px] sm:w-[460px]"
+  />
 
-      {/* LEFT OUTLINE */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-[240px] top-[45%] -z-10 h-[400px] w-[400px] rounded-full border border-[#0967C5]/35 sm:-left-[210px] sm:h-[460px] sm:w-[460px]" />
+  {/* LEFT DOT PATTERN */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute -left-2 top-[42%] -z-10 hidden h-[120px] w-[145px] opacity-25 md:block"
+    style={{
+      backgroundImage:
+        "radial-gradient(circle, #FFFFFF 1.5px, transparent 1.5px)",
+      backgroundSize: "23px 23px",
+    }}
+  />
 
-      {/* LEFT DOT PATTERN */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-2 top-[42%] -z-10 hidden h-[120px] w-[145px] opacity-45 md:block"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, #1376CF 1.5px, transparent 1.5px)",
-          backgroundSize: "23px 23px",
-        }}
-      />
+  {/* CENTER SOFT GLOW */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute left-1/2 top-[45%] -z-10 h-[380px] w-[380px] -translate-x-1/2 rounded-full bg-white/10 blur-[120px]"
+  />
 
-      {/* CENTER SOFT GLOW */}
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[45%] -z-10 h-[380px] w-[380px] -translate-x-1/2 rounded-full bg-[#0B3770]/15 blur-[120px]" />
+  {/* MAIN CONTENT */}
+  <div className="relative z-10 mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
 
-      {/* MAIN CONTENT */}
-      <div className="relative z-10 mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
+    {/* HEADING */}
+    <div className="mx-auto mb-12 max-w-[760px] text-center">
 
-        {/* HEADING */}
-        <div className="mx-auto mb-12 max-w-[760px] text-center">
+      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-2 backdrop-blur-md">
+        <CircleDollarSign
+          size={15}
+          className="text-white"
+          strokeWidth={2}
+        />
 
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#18B8B5]/30 bg-[#18B8B5]/10 px-4 py-2">
-            <CircleDollarSign size={15} className="text-[#085af9]" strokeWidth={2} />
+        <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-white">
+          Study Cost
+        </span>
+      </div>
 
-            <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#085af9]">
-              Study Cost
-            </span>
-          </div>
+      <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-0.035em] text-white sm:text-[40px] md:text-[48px]">
+        Cost Of Studying{" "}
+        <span className="text-[#FFD76A]">in India</span>
+      </h2>
 
-          <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-0.035em] text-white sm:text-[40px] md:text-[48px]">
-            Cost Of Studying{" "}
-            <span className="text-[#085af9]">in India</span>
-          </h2>
+      <p className="mx-auto mt-5 max-w-[680px] text-[14px] leading-[1.75] text-white/90 sm:text-[15px] md:text-[16px]">
+        India offers an excellent balance between affordability and academic quality. Tuition fees vary depending on the institution type (public or private), program level, and specialization. Students also benefit from low living costs, affordable accommodation options, and access to campus facilities. Overall, India remains one of the most cost-effective destinations for quality higher education with strong academic and professional outcomes.
+      </p>
 
-          <p className="mx-auto mt-5 max-w-[680px] text-[14px] leading-[1.75] text-[#A9BAC8] sm:text-[15px] md:text-[16px]">
-            India offers an excellent balance between affordability and academic quality. Tuition fees vary depending on the institution type (public or private), program level, and specialization. Students also benefit from low living costs, affordable accommodation options, and access to campus facilities. Overall, India remains one of the most cost-effective destinations for quality higher education with strong academic and professional outcomes.
-          </p>
+    </div>
 
-        </div>
+    {/* STACKED COLORFUL CARDS */}
+    <div className="mx-auto max-w-[900px]">
+      <div className="relative flex flex-col items-center">
 
-        {/* STACKED COLORFUL CARDS */}
-        <div className="mx-auto max-w-[900px]">
-          <div className="relative flex flex-col items-center">
+        <CostStackCard
+          title="Diploma / Certificate Programs"
+          subtitle="Tuition Fees · Average per annum"
+          color="purple"
+          rotate="-rotate-2"
+          icon={Award}
+          items={[tuitionFees[0]]}
+        />
 
-            <CostStackCard
-              title="Diploma / Certificate Programs"
-              subtitle="Tuition Fees · Average per annum"
-              color="purple"
-              rotate="-rotate-2"
-              icon={Award}
-              items={[tuitionFees[0]]}
-            />
+        <CostStackCard
+          title="Bachelor’s"
+          subtitle="Tuition Fees · Average per annum"
+          color="pink"
+          rotate="rotate-1"
+          icon={GraduationCap}
+          items={[tuitionFees[1]]}
+        />
 
-            <CostStackCard
-              title="Bachelor’s"
-              subtitle="Tuition Fees · Average per annum"
-              color="pink"
-              rotate="rotate-1"
-              icon={GraduationCap}
-              items={[tuitionFees[1]]}
-            />
-
-            <CostStackCard
-              title="Master’s"
-              subtitle="Tuition Fees · Average per annum"
-              color="yellow"
-              rotate="-rotate-1"
-              icon={BookOpen}
-              items={[tuitionFees[2]]}
-            />
-
-          </div>
-        </div>
+        <CostStackCard
+          title="Master’s"
+          subtitle="Tuition Fees · Average per annum"
+          color="yellow"
+          rotate="-rotate-1"
+          icon={BookOpen}
+          items={[tuitionFees[2]]}
+        />
 
       </div>
-    </section>
+    </div>
+
+  </div>
+</section>
   );
 }
 

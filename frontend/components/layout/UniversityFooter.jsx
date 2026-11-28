@@ -303,7 +303,7 @@ export function UniversityClocks({
           </h2>
 
           <p className="mx-auto mt-2 max-w-[620px] text-[12px] font-medium leading-[1.6] text-[#526B8C] sm:text-[14px]">
-            Live local times across the world's premier education hubs.
+            Live local times across the world&apos;s premier education hubs.
           </p>
 
         </div>
@@ -652,7 +652,7 @@ export default function UniversityFooter({
         backToTop={true}
         preset="university"
         palette={{
-          background: "#0C337B",
+          background: "#1765F5",
           ink: "#E8F0FE",
           warm: "#1765F5",
         }}

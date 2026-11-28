@@ -6,7 +6,7 @@ export default function GlobalEducationCTA() {
   return (
     <section className="w-full overflow-hidden bg-white py-10 sm:py-12 md:py-14 lg:py-16">
       <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-5 lg:px-6">
-        <div className="relative overflow-hidden rounded-[26px] border border-[#0F766E]/15 bg-[#063B72] px-5 py-8 shadow-[0_18px_50px_rgba(6,59,114,0.16)] sm:px-7 sm:py-10 md:px-10 md:py-11 lg:px-12 lg:py-12">
+        <div className="relative overflow-hidden rounded-[26px] border border-[#0F766E]/15 bg-gradient-to-br from-[#1765F5] to-[#1047AC] px-5 py-8 shadow-[0_18px_50px_rgba(6,59,114,0.16)] sm:px-7 sm:py-10 md:px-10 md:py-11 lg:px-12 lg:py-12">
 
           {/* BACKGROUND DECORATION */}
           <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-[300px] w-[300px] rounded-full border border-white/10" />

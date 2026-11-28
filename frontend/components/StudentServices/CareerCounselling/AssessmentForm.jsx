@@ -89,7 +89,7 @@ export default function AssessmentForm() {
   return (
     <section
       id="assessment"
-      className="relative overflow-hidden bg-gradient-to-br from-[#0C337B] via-[#0A2B5E] to-[#061B3B] py-8 sm:py-10"
+      className="relative overflow-hidden bg-gradient-to-br from-[#1765F5]  to-[#1047AC] py-8 sm:py-10"
     >
       {/* Background pattern */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-10">
@@ -101,13 +101,13 @@ export default function AssessmentForm() {
         <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           {/* LEFT */}
           <div className="text-white">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1765F5]">
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ffff]">
               Your future, your way
             </p>
 
             <h2 className="text-[24px] font-extrabold leading-[1.15] tracking-[-0.03em] sm:text-[30px] lg:text-[34px]">
               Make your next move with{" "}
-              <span className="text-[#1765F5]">clarity and confidence.</span>
+              <span className="text-[#0C337B]">clarity and confidence.</span>
             </h2>
 
             <p className="mt-3 max-w-[520px] text-[13px] leading-[1.7] text-white/80 sm:text-[14px]">

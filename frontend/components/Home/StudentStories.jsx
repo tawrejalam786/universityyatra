@@ -299,7 +299,7 @@ function MobileOrbit({ student, step, onStepChange, isActive }) {
             onClick={() => onStepChange(index)}
             aria-label={`${story.number}: ${story.title}`}
             aria-pressed={step === index}
-            className={`absolute z-10 grid h-14 w-14 place-items-center rounded-full border-[3px] text-[17px] font-extrabold transition-all duration-300 ${ORBIT_NODES[index].position} ${ORBIT_NODES[index].border} ${step === index ? "scale-110 bg-[#0C337B] text-white" : "bg-white text-[#0C337B]"}`}
+            className={`absolute z-10 grid mt-2 h-13 w-13 place-items-center rounded-full border-[3px] text-[17px] font-extrabold transition-all duration-300 ${ORBIT_NODES[index].position} ${ORBIT_NODES[index].border} ${step === index ? "scale-110 bg-[#0C337B] text-white" : "bg-white text-[#0C337B]"}`}
           >
             {story.number}
           </button>

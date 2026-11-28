@@ -569,7 +569,7 @@ paused={paused} onTogglePlayback={togglePlayback}             activeIndex={activ
           />
 
           {/* COUNSELLING CTA */}
-          <div className="relative order-3 flex min-w-0 flex-col items-start justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0C337B] to-[#1765F5] p-4 text-white sm:flex-row sm:items-center lg:order-none lg:col-start-1 lg:row-start-2">
+          <div className="relative order-3 flex min-w-0 flex-col items-start justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#1765F5] to-[#5D93F8] p-4 text-white sm:flex-row sm:items-center lg:order-none lg:col-start-1 lg:row-start-2">
 
             {/* DECORATION */}
             <div

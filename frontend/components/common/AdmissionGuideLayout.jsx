@@ -24,7 +24,7 @@ export default function AdmissionGuideLayout({ milestones, heading, description,
   return (
     <section
       id="admission-guide"
-      className="relative isolate w-full overflow-hidden bg-[#06162F] py-4 sm:py-5"
+      className="relative isolate w-full overflow-hidden bg-[#1047AC] py-4 sm:py-5"
     >
       <div className="mx-auto w-full max-w-[1140px] px-3 sm:px-5">
         {/* SECTION HEADER */}
