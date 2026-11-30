@@ -15,9 +15,36 @@ import StudentStories from "@/components/Home/StudentStories";
 import PlanNextChapter from "@/components/Home/PlanNextChapter";
 import CoursesSection from "@/components/Home/CoursesSection";
 
+export const metadata = {
+  title: "University Yatra | Study Abroad, Universities & Student Guidance",
+  description:
+    "Explore study abroad destinations, universities, courses, scholarships and education loans with University Yatra. Get guidance for your next step.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "University Yatra | Study Abroad, Universities & Student Guidance",
+    description:
+      "Explore study abroad destinations, universities, courses, scholarships and education loans with University Yatra.",
+    url: "/",
+    siteName: "University Yatra",
+    type: "website",
+  },
+};
+
+const websiteStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "University Yatra",
+  alternateName: "UY",
+  url: "https://universityyatra.com/",
+};
+
 export default function Home() {
   return (
        <>
+           <script
+             type="application/ld+json"
+             dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }}
+           />
            <Navbar active="Home" />
             <main>  
               <Hero />

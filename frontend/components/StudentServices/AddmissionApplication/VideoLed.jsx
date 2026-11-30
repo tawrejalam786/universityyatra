@@ -1,27 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Play, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
-/* ==========================================
-   CONFIG: change video, poster and links here
-========================================== */
-
-const VIDEO = {
-  src: "/videos/your-journey.mp4",
-  poster: "/images/journey/poster.webp",
-  label: "Your journey with University Yatra",
-};
-
-// Four stages taken from the paragraph.
-// "start" = second of the video where that stage begins (null = just play from the start).
 const STAGES = [
-  { label: "First counselling session", start: null },
-  { label: "University admission", start: null },
-  { label: "Visa processing", start: null },
-  { label: "Moving abroad", start: null },
+  { label: "First counselling session", image: "/images/section-journeys/admission-journey.webp", alt: "Student receiving academic guidance in a university library" },
+  { label: "University admission", image: "/images/section-journeys/admission-university.webp", alt: "Student celebrating a university admission with documents" },
+  { label: "Visa processing", image: "/images/section-journeys/admission-visa.webp", alt: "Passports and travel documents prepared for visa processing" },
+  { label: "Moving abroad", image: "/images/section-journeys/admission-moving-abroad.webp", alt: "Traveler with luggage at an airport check-in area" },
 ];
 
 const PRIMARY_HREF = "#assessment";
@@ -34,24 +23,7 @@ const WHATSAPP_HREF =
 
 export default function JourneyVideo() {
   const reduceMotion = useReducedMotion();
-  const videoRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
-
-  const handlePlay = (startAt = null) => {
-    const video = videoRef.current;
-
-    if (!video) return;
-
-    setPlaying(true);
-
-    if (typeof startAt === "number") {
-      video.currentTime = startAt;
-    }
-
-    video.play().catch(() => {
-      // browser blocked playback: the native controls are shown, so the user can press play
-    });
-  };
+  const [activeStage, setActiveStage] = useState(0);
 
   const fade = (delay = 0, y = 16) => ({
     initial: reduceMotion ? false : { opacity: 0, y },
@@ -77,8 +49,7 @@ export default function JourneyVideo() {
       />
 
       <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        {/* mobile : heading, video, CTAs
-            desktop: text + CTAs on the left, video on the right */}
+        {/* Mobile: heading, image, CTAs; desktop: text left, image right */}
         <div className="grid items-center gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_auto] lg:gap-x-10 lg:gap-y-0">
           {/* ===== HEADING ===== */}
           <motion.div
@@ -99,61 +70,34 @@ export default function JourneyVideo() {
 
             <p className="mx-auto mt-2.5 max-w-[620px] text-[13px] leading-[1.7] text-[#526B8C] sm:text-[14px] lg:mx-0">
               From your first counselling session to university admission, visa
-              processing and moving abroad, watch how we guide you through each
+              processing and moving abroad, explore how we guide you through each
               stage of the process.
             </p>
           </motion.div>
 
-          {/* ===== VIDEO ===== */}
+          {/* ===== JOURNEY IMAGE ===== */}
           <motion.div
             {...fade(0.1, 22)}
             className="relative order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
           >
-            {/* offset shape behind the video */}
+            {/* offset shape behind the image */}
             <span
               aria-hidden="true"
               className="absolute -bottom-2.5 -right-2.5 -z-10 h-[92%] w-[92%] rounded-[28px] bg-[#C9DCFA]"
             />
 
             <div className="relative aspect-video w-full overflow-hidden rounded-[24px] bg-[#0C337B] shadow-[0_22px_50px_-18px_rgba(12,51,123,0.6)] lg:rounded-[28px]">
-              <video
-                ref={videoRef}
-                poster={VIDEO.poster}
-                preload="metadata"
-                playsInline
-                controls={playing}
-                onPlay={() => setPlaying(true)}
-                onEnded={() => setPlaying(false)}
-                aria-label={VIDEO.label}
-                className="absolute inset-0 h-full w-full object-cover"
-              >
-                <source src={VIDEO.src} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-
-              {/* PLAY OVERLAY (hidden once the video starts) */}
-              {!playing && (
-                <button
-                  type="button"
-                  onClick={() => handlePlay()}
-                  aria-label={`Play video: ${VIDEO.label}`}
-                  className="group absolute inset-0 flex items-center justify-center bg-gradient-to-t from-[#0C337B]/60 via-[#0C337B]/10 to-transparent focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white/70"
-                >
-                  <span className="relative flex h-[68px] w-[68px] items-center justify-center sm:h-[78px] sm:w-[78px]">
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-white/60 motion-safe:animate-ping"
-                    />
-                    <span className="relative flex h-full w-full items-center justify-center rounded-full bg-white text-[#1765F5] shadow-[0_14px_34px_rgba(12,51,123,0.45)] transition-transform duration-300 group-hover:scale-110">
-                      <Play size={28} strokeWidth={2.4} className="ml-1 fill-current" />
-                    </span>
-                  </span>
-
-                  <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-extrabold tracking-[0.04em] text-[#0C337B] shadow-sm sm:bottom-4 sm:left-4 sm:text-[12px]">
-                    {VIDEO.label}
-                  </span>
-                </button>
-              )}
+              <Image
+                src={STAGES[activeStage].image}
+                alt={STAGES[activeStage].alt}
+                fill
+                sizes="(max-width: 1023px) 100vw, 55vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0C337B]/85 to-transparent px-4 pb-4 pt-12 text-white sm:px-6 sm:pb-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">Step {activeStage + 1} of {STAGES.length}</p>
+                <p aria-live="polite" className="mt-1 text-lg font-bold sm:text-xl">{STAGES[activeStage].label}</p>
+              </div>
             </div>
           </motion.div>
 
@@ -162,14 +106,15 @@ export default function JourneyVideo() {
             {...fade(0.2)}
             className="order-3 flex flex-col items-center gap-4 lg:col-start-1 lg:row-start-2 lg:items-start lg:self-start lg:pt-5"
           >
-            {/* stage chips: click to jump to that part of the video */}
+            {/* Select a journey stage */}
             <ol className="m-0 flex list-none flex-wrap justify-center gap-1.5 p-0 lg:justify-start">
               {STAGES.map((stage, i) => (
                 <li key={stage.label}>
                   <button
                     type="button"
-                    onClick={() => handlePlay(stage.start)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#C9DCFA] bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0C337B] transition-colors hover:border-[#1765F5] hover:bg-[#EDF5FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1765F5]/50 sm:text-[12px]"
+                    onClick={() => setActiveStage(i)}
+                    aria-pressed={activeStage === i}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1765F5]/50 sm:text-[12px] ${activeStage === i ? "border-[#1765F5] bg-[#EDF5FF] text-[#0C337B]" : "border-[#C9DCFA] bg-white text-[#0C337B] hover:border-[#1765F5] hover:bg-[#EDF5FF]"}`}
                   >
                     <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1765F5] text-[10px] font-extrabold text-white">
                       {i + 1}

@@ -7,6 +7,7 @@ import Navbar from '@/components/layout/Navbar';
 import UniversityFooter from '@/components/layout/UniversityFooter';
 
 export const metadata = {
+  alternates: { canonical: "/study-abroad" },
   title: "Study Abroad | Top Countries & Universities | University Yatra",
 
   description:

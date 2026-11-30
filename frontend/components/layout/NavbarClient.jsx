@@ -24,7 +24,7 @@ const NAV_ITEMS = [
   // { label: "Study India", href: "/study-in-india" },
   {
     label: "Study In India",
-    href: "#",
+    href: "/study-in-india",
     children: [
       { label: "Online Degree Programs", href: "/study-in-india" },
       // { label: "Regular Degree Programs", href: "/regular-degree",},
@@ -33,7 +33,7 @@ const NAV_ITEMS = [
 
   {
     label: "Study Abroad",
-    href: "#",
+    href: "/study-abroad",
     // Desktop par mega menu dikhta hai, mobile par yehi children accordion mein dikhte hain.
     children: [
       { label: "Study in Canada", href: "/study-in-canada" },
@@ -56,7 +56,7 @@ const NAV_ITEMS = [
 
   {
     label: "Student Services",
-    href: "#",
+    href: "/services",
     children: [
       {
         label: "Free Career Counselling & Profile Assessment",
@@ -87,7 +87,7 @@ const NAV_ITEMS = [
 
   {
     label: "Loan & Scholarship",
-    href: "#",
+    href: "/education-loan",
     children: [
       {
         label: "Education Loan Assistance",

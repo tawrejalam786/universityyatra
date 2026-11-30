@@ -7,6 +7,7 @@ import ContactMap from '@/components/Contact/ContactMap';
 import ContactFAQ from '@/components/Contact/ContactFAQ';
 
 export const metadata = {
+  alternates: { canonical: "/contact-us" },
   title: "Contact Us | University Yatra",
   description: "Get in touch with University Yatra for guidance on universities, degree programs, study abroad options, admissions, counselling, and student support.",
   keywords: "contact University Yatra, education counselling, university guidance, study abroad counselling, admission support, student counselling, university contact",

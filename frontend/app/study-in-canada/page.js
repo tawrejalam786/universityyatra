@@ -15,6 +15,7 @@ import GlobalEducationCTA from "@/components/common/GlobalEducationCTA";
 
 
 export const metadata = {
+  alternates: { canonical: "/study-in-canada" },
   title: 'Study in Canada | Top Universities & Admission Guide - University Yatra',
   description: 'Explore flexible online and on-campus degree programs from top NAAC A+ accredited Canadian universities. Complete Bachelor\'s, Master\'s, and Diploma programs while you work.',
   keywords: 'study in canada, online degree canada, Canadian universities, distance learning canada, online MBA canada, bachelor degree online Canada',

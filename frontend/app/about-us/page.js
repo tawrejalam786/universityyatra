@@ -11,6 +11,7 @@ import UniversityNetworkSection from '@/components/About/UniversityNetworkSectio
 import GlobalEducationCTA from '@/components/common/GlobalEducationCTA';
 
 export const metadata = {
+  alternates: { canonical: "/about-us" },
   title: "About Us | University Yatra",
   description: "Learn about University Yatra, our mission, approach, and how we help students explore universities, degree programs, and study opportunities with clear guidance and informed decision-making.",
   keywords: "University Yatra, about University Yatra, education guidance, university counselling, study abroad guidance, online degree guidance, university comparison, student counselling",

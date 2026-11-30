@@ -11,6 +11,7 @@ import USAFAQ from "@/components/StudyInUsa/USAFAQ";
 import GlobalEducationCTA from "@/components/common/GlobalEducationCTA";
 
 export const metadata = {
+  alternates: { canonical: "/study-in-usa" },
   title: "Study in USA | Top Universities & Admission Guide - University Yatra",
   description: "Explore study opportunities in the USA with University Yatra. Compare universities, degree programs, admission requirements, study destinations, and choose the right pathway for your academic goals.",
   keywords: "study in USA, US universities, study abroad USA, bachelors in USA, masters in USA, USA admission guide, study in United States, University Yatra",

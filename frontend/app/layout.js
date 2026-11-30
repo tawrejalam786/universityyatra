@@ -21,9 +21,15 @@ const caveat = Caveat({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://universityyatra.com"),
   title: "University Yatra – Making Global Education Easy",
   description:
-    "Explore top universities, discover the best courses, and get expert advice — all in one place.",
+    "Explore study abroad destinations, universities, courses, scholarships and education loans with University Yatra. Get guidance for your next step.",
+  openGraph: {
+    siteName: "University Yatra",
+    locale: "en_IN",
+    type: "website",
+  },
   icons: {
     icon: [
       { url: '/favicon.ico' },

@@ -11,6 +11,7 @@ import AssessmentForm from "@/components/EducationLoan/AssessmentForm";
 
 
 export const metadata = {
+  alternates: { canonical: "/education-loan" },
   title: "Education Loans | University Yatra",
   description:
     "Explore education loans up to ₹1.5 Crore+ with University Yatra. Get guidance from 30+ trusted banks and lenders for studying abroad, loan eligibility, applications, and disbursal support.",

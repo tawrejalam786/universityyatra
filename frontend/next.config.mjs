@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      { source: '/contact', destination: '/contact-us', permanent: true },
+    ];
+  },
   // Disable React Compiler for production builds (memory intensive)
   reactCompiler: false,
   
