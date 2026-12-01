@@ -1,8 +1,23 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
+    const studyAbroadCountries = [
+      'usa', 'canada', 'uk', 'germany', 'australia',
+      'ireland', 'france', 'uae', 'russia', 'new-zealand',
+      'new-japan', 'new-singapore',
+    ];
     return [
       { source: '/contact', destination: '/contact-us', permanent: true },
+      ...studyAbroadCountries.map((country) => ({
+        source: `/study-in-${country}`,
+        destination: `/study-abroad/study-in-${country}`,
+        permanent: true,
+      })),
+      ...studyAbroadCountries.map((country) => ({
+        source: `/study-in-${country}/:guide`,
+        destination: `/study-abroad/study-in-${country}/:guide`,
+        permanent: true,
+      })),
     ];
   },
   // Disable React Compiler for production builds (memory intensive)

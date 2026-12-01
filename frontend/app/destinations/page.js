@@ -8,14 +8,14 @@ export const metadata = {
 
 export default function DestinationsPage() {
   const destinations = [
-    { name: "Study in Australia", href: "/study-in-australia", flag: "🇦🇺" },
-    { name: "Study in Canada", href: "/study-in-canada", flag: "🇨🇦" },
-    { name: "Study in USA", href: "/study-in-usa", flag: "🇺🇸" },
-    { name: "Study in UK", href: "/study-in-uk", flag: "🇬🇧" },
-    { name: "Study in Germany", href: "/study-in-germany", flag: "🇩🇪" },
-    { name: "Study in Ireland", href: "/study-in-ireland", flag: "🇮🇪" },
-    { name: "Study in Russia", href: "/study-in-russia", flag: "🇷🇺" },
-    { name: "Study in UAE", href: "/study-in-uae", flag: "🇦🇪" },
+    { name: "Study in Australia", href: "/study-abroad/study-in-australia", flag: "🇦🇺" },
+    { name: "Study in Canada", href: "/study-abroad/study-in-canada", flag: "🇨🇦" },
+    { name: "Study in USA", href: "/study-abroad/study-in-usa", flag: "🇺🇸" },
+    { name: "Study in UK", href: "/study-abroad/study-in-uk", flag: "🇬🇧" },
+    { name: "Study in Germany", href: "/study-abroad/study-in-germany", flag: "🇩🇪" },
+    { name: "Study in Ireland", href: "/study-abroad/study-in-ireland", flag: "🇮🇪" },
+    { name: "Study in Russia", href: "/study-abroad/study-in-russia", flag: "🇷🇺" },
+    { name: "Study in UAE", href: "/study-abroad/study-in-uae", flag: "🇦🇪" },
     { name: "Study in India", href: "/study-in-india", flag: "🇮🇳" },
   ];
 

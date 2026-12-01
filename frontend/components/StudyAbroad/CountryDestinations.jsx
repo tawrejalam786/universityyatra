@@ -24,7 +24,7 @@ const countries = [
 function CountryCard({ country, mobile = false }) {
   return (
     <Link
-      href={`/${country.slug}`}
+      href={`/study-abroad/${country.slug}`}
       aria-label={`Explore study options in ${country.name}`}
       className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E2EAF6] bg-white shadow-[0_8px_24px_rgba(12,51,123,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#A2C1FB] hover:shadow-[0_16px_30px_rgba(12,51,123,0.13)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765F5]"
     >

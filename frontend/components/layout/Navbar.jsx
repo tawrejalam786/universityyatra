@@ -80,7 +80,7 @@ function buildCountries() {
       title: g.title,
       items: guides
         .filter((x) => classify(x.slug, c.folder) === g.id)
-        .map((x) => ({ href: `/${c.folder}/${x.slug}`, label: x.label })),
+        .map((x) => ({ href: `/study-abroad/${c.folder}/${x.slug}`, label: x.label })),
     })).filter((g) => g.items.length > 0);
 
     // Promo image: country ki main guide ka heroImage, nahi to pehli guide ka

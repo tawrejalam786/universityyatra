@@ -115,7 +115,11 @@ export default function EnquiryPopup({
       cancelAnimationFrame(frame);
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
-      previousFocus?.focus?.();
+      if (previousFocus?.isConnected) {
+        previousFocus.focus?.();
+      } else {
+        document.querySelector('[aria-controls="mobile-menu"]')?.focus?.();
+      }
     };
   }, [isOpen, onClose]);
 

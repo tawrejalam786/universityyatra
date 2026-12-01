@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { OPEN_ENQUIRY_POPUP_EVENT } from "@/lib/enquiryPopupEvent";
 import {
   ChevronDown,
   ChevronRight,
@@ -24,31 +25,31 @@ const NAV_ITEMS = [
   // { label: "Study India", href: "/study-in-india" },
   {
     label: "Study In India",
-    href: "/study-in-india",
+    href: "#",
     children: [
-      { label: "Online Degree Programs", href: "/study-in-india" },
+      { label: "Online Degree Programs", href: "/study-in-india/online-degree-programs" },
+      { label: "Foreign University Campuses", href: "/study-in-india/foreign-university-campuses",},
       // { label: "Regular Degree Programs", href: "/regular-degree",},
     ],
   },
 
   {
     label: "Study Abroad",
-    href: "/study-abroad",
+    href: "#",
     // Desktop par mega menu dikhta hai, mobile par yehi children accordion mein dikhte hain.
     children: [
-      { label: "Study in Canada", href: "/study-in-canada" },
-      { label: "Study in the USA", href: "/study-in-usa" },
-      // { label: "Study in Europe", href: "/study-in-europe" },
-      { label: "Study in UK", href: "/study-in-uk" },
-      { label: "Study in Ireland", href: "/study-in-ireland" },
-      { label: "Study in Germany", href: "/study-in-germany" },
-      { label: "Study in UAE", href: "/study-in-uae" },
-      { label: "Study in Russia", href: "/study-in-russia" },
-      { label: "Study in Australia", href: "/study-in-australia" },
-      { label: "Study in France", href: "/study-in-france" },
-      // { label: "Study in New Zealand", href: "/study-in-new-zealand" },
-      // { label: "Study in New Singapore", href: "/study-in-new-singapore",},
-      // { label: "Study in New Japan", href: "/study-in-new-japan",},
+      { label: "Study in Canada", href: "/study-abroad/study-in-canada" },
+      { label: "Study in the USA", href: "/study-abroad/study-in-usa" },
+      { label: "Study in UK", href: "/study-abroad/study-in-uk" },
+      { label: "Study in Ireland", href: "/study-abroad/study-in-ireland" },
+      { label: "Study in Germany", href: "/study-abroad/study-in-germany" },
+      { label: "Study in UAE", href: "/study-abroad/study-in-uae" },
+      { label: "Study in Russia", href: "/study-abroad/study-in-russia" },
+      { label: "Study in Australia", href: "/study-abroad/study-in-australia" },
+      { label: "Study in France", href: "/study-abroad/study-in-france" },
+      { label: "Study in New Zealand", href: "/study-abroad/study-in-new-zealand" },
+      // { label: "Study in New Singapore", href: "/study-abroad/study-in-new-singapore",},
+      // { label: "Study in New Japan", href: "/study-abroad/study-in-new-japan",},
       // { label: "Mbbs Abroad", href: "/mbbs-abroad" },
       // { label: "PhD Programs Abroad", href: "/phd-programs-abroad",},
     ],
@@ -56,7 +57,7 @@ const NAV_ITEMS = [
 
   {
     label: "Student Services",
-    href: "/services",
+    href: "#",
     children: [
       {
         label: "Free Career Counselling & Profile Assessment",
@@ -87,7 +88,7 @@ const NAV_ITEMS = [
 
   {
     label: "Loan & Scholarship",
-    href: "/education-loan",
+    href: "#",
     children: [
       {
         label: "Education Loan Assistance",
@@ -142,7 +143,7 @@ function StudyAbroadMegaMenu({ countries }) {
   const active = countries.find((c) => c.slug === activeSlug) ?? countries[0];
   if (!active) return null;
 
-  const activeHref = `/${active.slug}`;
+  const activeHref = `/study-abroad/${active.slug}`;
   const columns = active.columns;
 
   return (
@@ -160,7 +161,7 @@ function StudyAbroadMegaMenu({ countries }) {
                 return (
                   <li key={c.slug}>
                     <Link
-                      href={`/${c.slug}`}
+                      href={`/study-abroad/${c.slug}`}
                       onMouseEnter={() => setActiveSlug(c.slug)}
                       onFocus={() => setActiveSlug(c.slug)}
                       className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[#1765F5] ${
@@ -398,12 +399,14 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
         <div className="flex shrink-0 items-center gap-2">
 
           {/* GET FREE COUNSELLING */}
-          <Link
-            href="/career-counselling"
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => window.dispatchEvent(new Event(OPEN_ENQUIRY_POPUP_EVENT))}
             className="hidden h-11 items-center rounded-full bg-[#1765F5] px-6 text-sm font-bold text-white shadow-[0_4px_16px_rgba(23,101,245,0.25)] transition-all duration-300 hover:bg-[#1047AC] hover:shadow-[0_6px_20px_rgba(23,101,245,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765F5] sm:inline-flex"
           >
             Get Free Counselling
-          </Link>
+          </button>
 
           {/* MOBILE / TABLET MENU BUTTON */}
           <button
@@ -458,7 +461,7 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
                         ? [
                             ...featuredCountries.map((country) => ({
                               label: `Study in ${country.name}`,
-                              href: `/${country.slug}`,
+                              href: `/study-abroad/${country.slug}`,
                             })),
                             { label: "Other Countries", href: "/study-abroad" },
                           ]
@@ -497,12 +500,17 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
 
           {/* MOBILE GET FREE COUNSELLING BUTTON */}
           <div className="mt-3 grid gap-2">
-            <Link
-              href="/career-counselling"
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => {
+                setOpen(false);
+                window.dispatchEvent(new Event(OPEN_ENQUIRY_POPUP_EVENT));
+              }}
               className="flex h-12 items-center justify-center rounded-full bg-[#1765f5] font-bold text-white transition hover:bg-[#173B78] active:scale-95 sm:hidden"
             >
               Get Free Counselling
-            </Link>
+            </button>
           </div>
 
         </div>

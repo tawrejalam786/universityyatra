@@ -28,11 +28,11 @@ export default function AboutHero() {
           </motion.div>
 
           {/* Main Heading with White Outline */}
-          <motion.h1 id="about-hero-heading" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="mt-3 text-center text-[23px] font-extrabold leading-[1.15] tracking-[-0.03em] sm:text-[26px] lg:text-[38px] [text-shadow:_1px_1px_2px_rgb(255_255_255_/_0.8),_-1px_-1px_2px_rgb(255_255_255_/_0.8),_1px_-1px_2px_rgb(255_255_255_/_0.8),_-1px_1px_2px_rgb(255_255_255_/_0.8)]">
+          {/* <motion.h1 id="about-hero-heading" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="mt-3 text-center text-[23px] font-extrabold leading-[1.15] tracking-[-0.03em] sm:text-[26px] lg:text-[38px] [text-shadow:_1px_1px_2px_rgb(255_255_255_/_0.8),_-1px_-1px_2px_rgb(255_255_255_/_0.8),_1px_-1px_2px_rgb(255_255_255_/_0.8),_-1px_1px_2px_rgb(255_255_255_/_0.8)]">
             <span className="text-[#0C337B]">Global Education,</span>
             <br />
             <span className="text-[#1765F5]">Thoughtfully Navigated</span>
-          </motion.h1>
+          </motion.h1> */}
 
           {/* Description with White Outline */}
           {/* <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="mt-2.5 max-w-[580px] text-center text-[11px] leading-[1.65] text-[#526B8C] sm:text-[12px] lg:text-[13px] [text-shadow:_1px_1px_1px_rgb(255_255_255_/_0.9),_-1px_-1px_1px_rgb(255_255_255_/_0.9)]">

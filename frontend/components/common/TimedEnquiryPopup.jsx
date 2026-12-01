@@ -1,11 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import EnquiryPopup from "./EnquiryPopup";
+import { OPEN_ENQUIRY_POPUP_EVENT } from "@/lib/enquiryPopupEvent";
 
 export default function TimedEnquiryPopup() {
   const [isOpen, setIsOpen] = useState(false);
-  const closePopup = useCallback(() => setIsOpen(false), []);
+  const [openCount, setOpenCount] = useState(0);
+  const timerRef = useRef(null);
+
+  const openPopup = useCallback(() => {
+    window.clearTimeout(timerRef.current);
+    timerRef.current = null;
+    setOpenCount((count) => count + 1);
+    setIsOpen(true);
+  }, []);
+
+  const closePopup = useCallback(() => {
+    window.clearTimeout(timerRef.current);
+    timerRef.current = null;
+    setIsOpen(false);
+  }, []);
 
   const submitEnquiry = async (data) => {
     const response = await fetch("/api/enquiry", {
@@ -17,11 +32,13 @@ export default function TimedEnquiryPopup() {
   };
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsOpen(true), 9000);
-    return () => window.clearTimeout(timer);
-  }, []);
+    timerRef.current = window.setTimeout(openPopup, 9000);
+    window.addEventListener(OPEN_ENQUIRY_POPUP_EVENT, openPopup);
+    return () => {
+      window.clearTimeout(timerRef.current);
+      window.removeEventListener(OPEN_ENQUIRY_POPUP_EVENT, openPopup);
+    };
+  }, [openPopup]);
 
-  return <EnquiryPopup isOpen={isOpen} onClose={closePopup} onSubmit={submitEnquiry} />;
+  return <EnquiryPopup key={openCount} isOpen={isOpen} onClose={closePopup} onSubmit={submitEnquiry} />;
 }
-
-// Manual usage: <EnquiryPopup isOpen={isOpen} onClose={() => setIsOpen(false)} />

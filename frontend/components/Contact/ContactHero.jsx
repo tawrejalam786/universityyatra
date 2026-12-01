@@ -14,7 +14,7 @@ export default function ContactHero() {
       
       <div className="relative w-full overflow-hidden">
         <Image
-          src="/images/contact/contact-banner.webp"
+          src="/images/contact/university_yatra_contact_us.webp"
           alt="University Yatra Contact Us Banner"
           width={1600}
           height={600}

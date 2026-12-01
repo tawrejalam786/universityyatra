@@ -23,7 +23,7 @@ const countries = [
     flag: "us",
     featuredCity: "New York",
     cities: ["New York", "Boston", "Los Angeles", "San Francisco"],
-    href: "/study-in-usa",
+    href: "/study-abroad/study-in-usa",
   },
   {
     name: "Canada",
@@ -32,7 +32,7 @@ const countries = [
     flag: "ca",
     featuredCity: "Toronto",
     cities: ["Toronto", "Vancouver", "Montreal", "Ottawa"],
-    href: "/study-in-canada",
+    href: "/study-abroad/study-in-canada",
   },
   // {
   //   name: "Europe",
@@ -41,7 +41,7 @@ const countries = [
   //   flag: "eu",
   //   featuredCity: "Amsterdam",
   //   cities: ["Amsterdam", "Barcelona", "Milan", "Prague"],
-  //   href: "/study-in-france",
+  //   href: "/study-abroad/study-in-france",
   // },
   {
     name: "UK",
@@ -50,7 +50,7 @@ const countries = [
     flag: "gb",
     featuredCity: "London",
     cities: ["London", "Manchester", "Edinburgh", "Birmingham"],
-    href: "/study-in-uk",
+    href: "/study-abroad/study-in-uk",
   },
   {
     name: "Ireland",
@@ -59,7 +59,7 @@ const countries = [
     flag: "ie",
     featuredCity: "Dublin",
     cities: ["Dublin", "Cork", "Galway", "Limerick"],
-    href: "/study-in-ireland",
+    href: "/study-abroad/study-in-ireland",
   },
   {
     name: "UAE",
@@ -68,7 +68,7 @@ const countries = [
     flag: "ae",
     featuredCity: "Dubai",
     cities: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman"],
-    href: "/study-in-uae",
+    href: "/study-abroad/study-in-uae",
   },
   {
     name: "Germany",
@@ -77,7 +77,7 @@ const countries = [
     flag: "de",
     featuredCity: "Berlin",
     cities: ["Berlin", "Munich", "Hamburg", "Frankfurt"],
-    href: "/study-in-germany",
+    href: "/study-abroad/study-in-germany",
   },
   {
     name: "France",
@@ -86,7 +86,7 @@ const countries = [
     flag: "fr",
     featuredCity: "Paris",
     cities: ["Paris", "Lyon", "Toulouse", "Bordeaux"],
-    href: "/study-in-france",
+    href: "/study-abroad/study-in-france",
   },
   {
     name: "Russia",
@@ -95,7 +95,7 @@ const countries = [
     flag: "ru",
     featuredCity: "Moscow",
     cities: ["Moscow", "Saint Petersburg", "Kazan", "Novosibirsk"],
-    href: "/study-in-russia",
+    href: "/study-abroad/study-in-russia",
   },
   {
     name: "Australia",
@@ -104,7 +104,7 @@ const countries = [
     flag: "au",
     featuredCity: "Sydney",
     cities: ["Sydney", "Melbourne", "Brisbane", "Perth"],
-    href: "/study-in-australia",
+    href: "/study-abroad/study-in-australia",
   },
   {
     name: "New Zealand",

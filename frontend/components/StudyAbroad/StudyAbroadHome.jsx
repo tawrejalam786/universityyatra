@@ -22,7 +22,7 @@ export default function StudyAbroadHero() {
         "
       >
         <Image
-          src="/images/hero/study-abroad.webp"
+          src="/images/hero/study-abroads.webp"
           alt="3D clay world globe with iconic international landmarks and an airplane representing global study destinations"
           fill
           priority

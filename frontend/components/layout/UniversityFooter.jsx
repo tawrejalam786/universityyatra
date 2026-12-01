@@ -486,18 +486,18 @@ export default function UniversityFooter({
     {
       title: "Destinations",
       links: [
-        { label: "USA", href: hrefFor("/study-in-usa/") },
+        { label: "USA", href: hrefFor("/study-abroad/study-in-usa/") },
         {
           label: "United Kingdom",
-          href: hrefFor("/study-in-uk/"),
+          href: hrefFor("/study-abroad/study-in-uk/"),
         },
         {
           label: "Canada",
-          href: hrefFor("/study-in-canada/"),
+          href: hrefFor("/study-abroad/study-in-canada/"),
         },
         {
           label: "Germany",
-          href: hrefFor("/study-in-germany/"),
+          href: hrefFor("/study-abroad/study-in-germany/"),
         },
         {
           label: "Explore Countries",

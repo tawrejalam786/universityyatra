@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { helpItems } from "../StudyInUsa/helpItems";
+import { helpItems } from "../StudyAbroad/StudyInUsa/helpItems";
 
 const RADIUS = 38;
 

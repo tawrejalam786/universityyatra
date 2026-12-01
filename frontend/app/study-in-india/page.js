@@ -1,14 +1,14 @@
 import Navbar from '@/components/layout/Navbar';
 import UniversityFooter from '@/components/layout/UniversityFooter';
-import StudyIndiaHero from '@/components/StudyInIndia/StudyInIndiaHero';
-import OnlineDegreeSection from "@/components/StudyInIndia/OnlineDegreeSection";
-import WhatItGetsYou from "@/components/StudyInIndia/WhatItGetsYou";
-import CoursesSlider from "@/components/StudyInIndia/CoursesSlider";
-import HowUniversityYatraHelps from "@/components/StudyInIndia/HowUniversityYatraHelps";
-import UniversityCarousel from "@/components/StudyInIndia/UniversityCarousel";
-import DegreeComparison from "@/components/StudyInIndia/DegreeComparison";
-import CostOfStudyingIndia from "@/components/StudyInIndia/CostOfStudyingIndia";
-import Testimonials from "@/components/StudyInIndia/Testimonials";
+import StudyIndiaHero from '@/components/StudyInIndia/OnlineDegreePrograms/StudyInIndiaHero';
+import OnlineDegreeSection from "@/components/StudyInIndia/OnlineDegreePrograms/OnlineDegreeSection";
+import WhatItGetsYou from "@/components/StudyInIndia/OnlineDegreePrograms/WhatItGetsYou";
+import CoursesSlider from "@/components/StudyInIndia/OnlineDegreePrograms/CoursesSlider";
+import HowUniversityYatraHelps from "@/components/StudyInIndia/OnlineDegreePrograms/HowUniversityYatraHelps";
+import UniversityCarousel from "@/components/StudyInIndia/OnlineDegreePrograms/UniversityCarousel";
+import DegreeComparison from "@/components/StudyInIndia/OnlineDegreePrograms/DegreeComparison";
+import CostOfStudyingIndia from "@/components/StudyInIndia/OnlineDegreePrograms/CostOfStudyingIndia";
+import Testimonials from "@/components/StudyInIndia/OnlineDegreePrograms/Testimonials";
 import GlobalEducationCTA from "@/components/common/GlobalEducationCTA";
 
 
