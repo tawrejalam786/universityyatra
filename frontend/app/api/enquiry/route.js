@@ -4,8 +4,21 @@ import { GOOGLE_FORM_SERVICES } from "@/lib/googleFormServices";
 export async function POST(request) {
   const url = process.env.GOOGLE_FORM_URL || process.env.NEXT_PUBLIC_GOOGLE_FORM_URL;
   if (!url) return NextResponse.json({ error: "Enquiry service is unavailable." }, { status: 503 });
-  const { name, phone, email, service, message } = await request.json();
-  if (!name?.trim() || !/^[6-9]\d{9}$/.test(phone || "") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || "") || !GOOGLE_FORM_SERVICES.includes(service)) {
+  if (Number(request.headers.get("content-length")) > 16_384) {
+    return NextResponse.json({ error: "Enquiry is too large." }, { status: 413 });
+  }
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid enquiry data." }, { status: 400 });
+  }
+  const { name, phone, email, service, message = "" } = data && typeof data === "object" ? data : {};
+  if (typeof name !== "string" || !name.trim() || name.length > 120 ||
+      typeof phone !== "string" || !/^[6-9]\d{9}$/.test(phone) ||
+      typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      typeof service !== "string" || !GOOGLE_FORM_SERVICES.includes(service) ||
+      typeof message !== "string" || message.length > 4000) {
     return NextResponse.json({ error: "Please check the required fields." }, { status: 400 });
   }
   const fields = new URLSearchParams({
@@ -13,10 +26,10 @@ export async function POST(request) {
     [process.env.NEXT_PUBLIC_FORM_FIELD_PHONE || "entry.3"]: phone.trim(),
     [process.env.NEXT_PUBLIC_FORM_FIELD_EMAIL || "entry.2"]: email.trim(),
     [process.env.NEXT_PUBLIC_FORM_FIELD_SUBJECT || "entry.4"]: service.trim(),
-    [process.env.NEXT_PUBLIC_FORM_FIELD_MESSAGE || "entry.5"]: (message || "").trim(),
+    [process.env.NEXT_PUBLIC_FORM_FIELD_MESSAGE || "entry.5"]: message.trim(),
   });
   try {
-    const response = await fetch(url, { method: "POST", body: fields, redirect: "follow", cache: "no-store" });
+    const response = await fetch(url, { method: "POST", body: fields, redirect: "follow", cache: "no-store", signal: AbortSignal.timeout(10_000) });
     if (!response.ok) throw new Error("Upstream submission failed");
     return NextResponse.json({ success: true });
   } catch {

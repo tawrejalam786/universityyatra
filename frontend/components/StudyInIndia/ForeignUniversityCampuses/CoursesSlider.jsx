@@ -26,48 +26,61 @@ const tabs = [
 ========================================= */
 
 const programRows = [
-  ["bachelors", "UNSW Bengaluru", "BSc Computer Science", "3 years", "INR 14,93,280", "August 2027, offers from 1 Dec 2026", "Indian citizens, NRIs, OCIs"],
-  ["bachelors", "UNSW Bengaluru", "Bachelor of Business", "3 years", "INR 14,93,280", "August 2027", "Indian citizens, NRIs, OCIs"],
-  ["bachelors", "UNSW Bengaluru", "BSc Data Science and Decisions", "3 years", "INR 14,93,280", "August 2027", "Indian citizens, NRIs, OCIs"],
-  ["bachelors", "University of Liverpool, Bengaluru", "BA Business Management", "3 years", "About INR 11,50,000 (indicative)", "July–September 2027", "Indian and international students"],
-  ["bachelors", "University of Liverpool, Bengaluru", "BSc Biomedical Sciences", "3 years", "About INR 11,50,000 (indicative)", "July–September 2027", "Indian and international students"],
-  ["bachelors", "University of Bristol, Mumbai", "BSc Data Science", "3 years", "INR 15,00,000 (Indian); 17,00,000 (international)", "Round 1 closed 30 Nov 2026; ask about later rounds", "Indian and international students"],
-  ["bachelors", "University of York, Mumbai", "BA Business and Management", "3 years", "About INR 12,50,000", "Applications open; Round 1 closed 15 Nov 2026", "Indian and international students"],
-  ["bachelors", "University of York, Mumbai", "BSc Computer Science", "3 years", "About INR 12,50,000", "Applications open; Round 1 closed 15 Nov 2026", "Indian and international students"],
-  ["bachelors", "University of Aberdeen, Mumbai", "BSc Computing Science", "4 years", "INR 12,00,000 (Indian); 13,20,000 (international)", "2027 applications open", "Indian and international students"],
-  ["bachelors", "University of Aberdeen, Mumbai", "BSc Data Science", "4 years", "INR 12,00,000 (Indian); 13,20,000 (international)", "2027 applications open", "Indian and international students"],
-  ["bachelors", "Illinois Institute of Technology, Mumbai", "BS Computer Science", "4 years", "INR 14,00,000", "Rolling admissions; scholarship priority 21 Dec 2026", "Ask us"],
-  ["bachelors", "Illinois Institute of Technology, Mumbai", "BS Business Administration", "4 years", "INR 12,00,000", "Rolling admissions; scholarship priority 21 Dec 2026", "Ask us"],
-  ["bachelors", "University of Western Australia, Mumbai", "Bachelor of Advanced Computer Science (AI)", "4 years", "Confirm at counselling", "2027–28 intake; dates to be confirmed", "Ask us"],
-  ["bachelors", "University of Western Australia, Mumbai", "Bachelor of Business (Global Business)", "Confirm", "Confirm at counselling", "2027–28 intake; dates to be confirmed", "Ask us"],
-  ["masters", "UNSW Bengaluru", "Master of Cyber Security", "1 year", "INR 19,91,040", "August 2027", "Indian citizens, NRIs, OCIs"],
-  ["masters", "University of Liverpool, Bengaluru", "MSc Computer Science", "1 year", "About INR 15,00,000 (indicative)", "July–September 2027", "Indian and international students"],
-  ["masters", "University of Liverpool, Bengaluru", "MSc Accounting and Finance", "1 year", "About INR 15,00,000 (indicative)", "July–September 2027", "Indian and international students"],
-  ["masters", "University of Bristol, Mumbai", "MSc Finance and Investment", "1 year", "INR 22,00,000", "Round 1 closed 30 Nov 2026; ask about later rounds", "Indian and international students"],
-  ["masters", "University of Bristol, Mumbai", "MSc Financial Technology with Data Science", "1 year", "INR 22,00,000", "Round 1 closed 30 Nov 2026; ask about later rounds", "Indian and international students"],
-  ["masters", "University of York, Mumbai", "MSc Management", "1 year", "About INR 15,00,000", "Applications open; Round 1 closed 15 Nov 2026", "Indian and international students"],
-  ["masters", "University of York, Mumbai", "MSc Finance", "1 year", "About INR 16,00,000", "Applications open; Round 1 closed 15 Nov 2026", "Indian and international students"],
-  ["masters", "University of Aberdeen, Mumbai", "MBA", "1 year", "INR 17,00,000", "2027 applications open", "Indian and international students"],
-  ["masters", "University of Aberdeen, Mumbai", "MSc Artificial Intelligence", "1 year", "INR 14,00,000", "2027 applications open", "Indian and international students"],
-  ["masters", "Illinois Institute of Technology, Mumbai", "MBA", "2 years", "INR 12,00,000", "Rolling admissions; scholarship priority 21 Dec 2026", "Ask us"],
-  ["masters", "Illinois Institute of Technology, Mumbai", "MAS Artificial Intelligence", "2 years", "INR 10,00,000", "Rolling admissions; scholarship priority 21 Dec 2026", "Ask us"],
-  ["masters", "University of Western Australia, Mumbai and Chennai", "MBA", "Confirm", "Confirm at counselling", "2027–28 intake; dates to be confirmed", "Ask us"],
-  ["masters", "University of Western Australia, Mumbai and Chennai", "Master of Information Technology", "Confirm", "Confirm at counselling", "2027–28 intake; dates to be confirmed", "Ask us"],
-  ["masters", "Deakin University, GIFT City", "Master of Business Analytics", "18 months", "AUD 39,600 total", "July 2027", "Ask us"],
-  ["masters", "Deakin University, GIFT City", "Master of Cyber Security (Professional)", "18 months", "AUD 39,600 total", "July 2027", "Ask us"],
-  ["masters", "Deakin University, GIFT City", "Master of Applied Artificial Intelligence (Professional)", "18 months", "AUD 39,600 total", "July 2027 (new program)", "Ask us"],
-  ["masters", "University of Wollongong, GIFT City", "Master of Financial Technology", "1.5 years", "INR 18,97,200 total", "July–August 2027", "Ask us"],
-  ["masters", "University of Wollongong, GIFT City", "Master of Financial Technology (Extension)", "2 years", "INR 25,29,600 total", "July–August 2027", "Ask us"],
+  ["bachelors", "UNSW Bengaluru", "BSc Computer Science", "3 years", "14,93,280", "August", "Indian citizens, NRIs, OCIs"],
+  ["bachelors", "UNSW Bengaluru", "Bachelor of Business", "3 years", "14,93,280", "August", "Indian citizens, NRIs, OCIs"],
+  ["bachelors", "UNSW Bengaluru", "BSc Data Science and Decisions", "3 years", "14,93,280", "August", "Indian citizens, NRIs, OCIs"],
+  ["bachelors", "University of Liverpool, Bengaluru", "BA Business Management", "3 years", "11,50,000", "July, August, September", "Indian and international students"],
+  ["bachelors", "University of Liverpool, Bengaluru", "BSc Biomedical Sciences", "3 years", "11,50,000", "July, August, September", "Indian and international students"],
+  ["bachelors", "University of Bristol, Mumbai", "BSc Data Science", "3 years", "15,00,000", "Sep ", "Indian and international students"],
+  ["bachelors", "University of York, Mumbai", "BA Business and Management", "3 years", "12,50,000", "Sep ", "Indian and international students"],
+  ["bachelors", "University of York, Mumbai", "BSc Computer Science", "3 years", "12,50,000", "Sep ", "Indian and international students"],
+  ["bachelors", "University of Aberdeen, Mumbai", "BSc Computing Science", "4 years", "12,00,000", "Sep ", "Indian and international students"],
+  ["bachelors", "University of Aberdeen, Mumbai", "BSc Data Science", "4 years", "12,00,000", "Sep ", "Indian and international students"],
+  ["bachelors", "Illinois Institute of Technology, Mumbai", "BS Computer Science", "4 years", "14,00,000", "Multiple intakes", "Ask us"],
+  ["bachelors", "Illinois Institute of Technology, Mumbai", "BS Business Administration", "4 years", "12,00,000", "Multiple intakes", "Ask us"],
+  ["bachelors", "University of Western Australia, Mumbai", "Bachelor of Advanced Computer Science (AI)", "4 years", "INR 1,793,000", "Sep", "Ask us"],
+  ["bachelors", "University of Western Australia, Mumbai", "Bachelor of Business (Global Business)", "Confirm", "INR 1,452,200", "Sep", "Ask us"],
+  ["masters", "UNSW Bengaluru", "Master of Cyber Security", "1 year", "19,91,040", "August", "Indian citizens, NRIs, OCIs"],
+  ["masters", "University of Liverpool, Bengaluru", "MSc Computer Science", "1 year", "15,00,000", "July, August, September", "Indian and international students"],
+  ["masters", "University of Liverpool, Bengaluru", "MSc Accounting and Finance", "1 year", "15,00,000", "July, August, September", "Indian and international students"],
+  ["masters", "University of Bristol, Mumbai", "MSc Finance and Investment", "1 year", "22,00,000", "Sep", "Indian and international students"],
+  ["masters", "University of Bristol, Mumbai", "MSc Financial Technology with Data Science", "1 year", "22,00,000", "Sep", "Indian and international students"],
+  ["masters", "University of York, Mumbai", "MSc Management", "1 year", "15,00,000", "Sep ", "Indian and international students"],
+  ["masters", "University of York, Mumbai", "MSc Finance", "1 year", "16,00,000", "Sep ", "Indian and international students"],
+  ["masters", "University of Aberdeen, Mumbai", "MBA", "1 year", "17,00,000", "Sep ", "Indian and international students"],
+  ["masters", "University of Aberdeen, Mumbai", "MSc Artificial Intelligence", "1 year", "14,00,000", "Sep", "Indian and international students"],
+  ["masters", "Illinois Institute of Technology, Mumbai", "MBA", "2 years", "12,00,000", "Multiple intakes", "Ask us"],
+  ["masters", "Illinois Institute of Technology, Mumbai", "MAS Artificial Intelligence", "2 years", "10,00,000", "Multiple intakes", "Ask us"],
+  ["masters", "University of Western Australia, Mumbai and Chennai", "MBA", "Confirm", "INR 1,925,000", "Nov", "Ask us"],
+  ["masters", "University of Western Australia, Mumbai and Chennai", "Master of Information Technology", "Confirm", "INR 1,925,000", "Oct", "Ask us"],
+  ["masters", "Deakin University, GIFT City", "Master of Business Analytics", "18 months", "AUD 19,800", "July", "Ask us"],
+  ["masters", "Deakin University, GIFT City", "Master of Cyber Security (Professional)", "18 months", "AUD 19,800", "July", "Ask us"],
+  ["masters", "Deakin University, GIFT City", "Master of Applied Artificial Intelligence (Professional)", "18 months", "AUD 19,800", "July", "Ask us"],
+  ["masters", "University of Wollongong, GIFT City", "Master of Financial Technology", "1.5 years", "18,97,200 total", "July, August", "Ask us"],
+  ["masters", "University of Wollongong, GIFT City", "Master of Financial Technology (Extension)", "2 years", "25,29,600 total", "July, August", "Ask us"],
 ];
 
-const courseCards = programRows.map(([category, universityName, course, duration, totalFee, intake, eligibility], index) => ({
-  id: index + 1, course, cardTitle: course, category, universityName, duration, totalFee,
-  location: intake, paymentOptions: eligibility, mode: "In person", color: "#1765F5",
-  image: /business|management|mba|finance|accounting/i.test(course)
-    ? "/images/courses/canada/business-administration-bs.webp"
-    : /cyber/i.test(course) ? "/images/courses/canada/cybersecurity-ms.webp"
-    : /data/i.test(course) ? "/images/courses/canada/data-analytics-ms.webp"
-    : "/images/courses/canada/computer-science-bs.webp",
+const courseImages = [
+  "computer-science-bs", "business-administration-bs", "data-science-ai-phd",
+  "international-business-administration-bs", "biomedical-engineering-bs", "data-science-ms",
+  "bach-business-administration-bs", "computer-science-mathematics-bs", "applied-computing-ms",
+  "data-analytics-ms", "Computer-Science", "business-administration-supply-bs",
+  "computer-artificial-science-ms", "finance-business-administration-bs", "cybersecurity-ms",
+  "computer-science-ms", "master-accounting-ms", "finance-ms",
+  "business-analytics-ms", "global-management-ms", "economics-masters",
+  "mba", "data-science-bs", "mba-international-business-ms",
+  "computer-science-analytics-phd", "project-management-ms", "computer-engineering-ms",
+  "dba-business-analytics-phd", "cyber-studies-phd", "information-computer-science-phd",
+  "finance-bs", "business-administration-finance-phd",
+];
+
+const courseCards = programRows.map(([category, universityName, course, duration, fee, intake], index) => ({
+  id: index + 1, course, cardTitle: course, category, universityName, duration,
+  totalFee: /^\d/.test(fee) ? `INR ${fee}` : fee,
+  location: intake, mode: "Regular", color: "#1765F5",
+  image: courseImages[index] === "data-science-bs"
+    ? "/images/courses/ireland/data-science-bs.webp"
+    : `/images/courses/canada/${courseImages[index]}.webp`,
 }));
 
 /* =========================================
@@ -389,7 +402,7 @@ function CourseCard({ item }) {
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-xs text-[#40556A]">{item.paymentOptions}</p>
+
 
         {/* EXPLORE COURSE BUTTON */}
         <Link

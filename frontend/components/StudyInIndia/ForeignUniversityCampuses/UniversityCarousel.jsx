@@ -20,19 +20,19 @@ import {
 
 /* ---------- INDIA (NAAC badge, own colours) ---------- */
 const indiaCarousel = {
-  eyebrow: "Foreign University Campuses in Our Network",
+  eyebrow: "Universities Campus",
   ariaLabel: "Foreign university campuses in India",
   theme: { accent: "#085AF9", dark: "#063B72", bg: "#F4F7FA", hover: "#18B8B5", glow: "#18B8B5" },
   items: [
-    { name: "UNSW Bengaluru", image: "/images/universities/australia/unsw-sydney.webp", badge: "UGC Approval", subtitle: "Bengaluru · Business, Computer Science, Data Science, Cyber Security" },
-    { name: "University of Liverpool, Bengaluru", image: "/images/hero/study-in-india.webp", badge: "UGC Approval", subtitle: "Bengaluru · Business Management, Biomedical Sciences, Computer Science, Accounting and Finance" },
-    { name: "University of Bristol, Mumbai Enterprise Campus", image: "/images/universities/uk/university-of-bristol.webp", badge: "UGC Approval", subtitle: "Mumbai · Data Science, Finance and Investment, FinTech with Data Science" },
-    { name: "University of York, Mumbai", image: "/images/hero/study-in-india.webp", badge: "Approved by UGC", subtitle: "Mumbai · Business and Management, Computer Science, Management, Finance" },
-    { name: "University of Aberdeen, Mumbai", image: "/images/hero/study-in-india.webp", badge: "Approved by UGC", subtitle: "Mumbai · Computing Science, Data Science, MBA, MSc AI" },
-    { name: "Illinois Institute of Technology, Mumbai", image: "/images/hero/study-in-india.webp", badge: "UGCApproval", subtitle: "Mumbai · Computer Science, AI, Business, MBA" },
-    { name: "University of Western Australia, Mumbai and Chennai", image: "/images/universities/australia/university-of-western-australia.webp", badge: "UGC Approval", subtitle: "Mumbai, Chennai · Computer Science, Business, MBA, IT" },
-    { name: "Deakin University, GIFT City Campus", image: "/images/universities/australia/deakin-university.webp", badge: "IFSC framework", subtitle: "Gandhinagar · Business Analytics, Cyber Security, Applied AI" },
-    { name: "University of Wollongong India, GIFT City", image: "/images/universities/australia/university-of-wollongong.webp", badge: "IFSCA approval", subtitle: "Gandhinagar · FinTech" },
+    { name: "UNSW Bengaluru", image: "/images/universities/foreign-campuses-india/unsw-bengaluru.webp", badge: "UGC Approval", subtitle: "Bengaluru · Business, Computer Science, Data Science, Cyber Security" },
+    { name: "University of Liverpool, Bengaluru", image: "/images/universities/foreign-campuses-india/liverpool-bengaluru.webp", badge: "UGC Approval", subtitle: "Bengaluru · Business Management, Biomedical Sciences, Computer Science, Accounting and Finance" },
+    { name: "University of Bristol, Mumbai Enterprise Campus", image: "/images/universities/foreign-campuses-india/bristol-mumbai.webp", badge: "UGC Approval", subtitle: "Mumbai · Data Science, Finance and Investment, FinTech with Data Science" },
+    { name: "University of York, Mumbai", image: "/images/universities/foreign-campuses-india/york-mumbai.webp", badge: "Approved by UGC", subtitle: "Mumbai · Business and Management, Computer Science, Management, Finance" },
+    { name: "University of Aberdeen, Mumbai", image: "/images/universities/foreign-campuses-india/aberdeen-mumbai.webp", badge: "Approved by UGC", subtitle: "Mumbai · Computing Science, Data Science, MBA, MSc AI" },
+    { name: "Illinois Institute of Technology, Mumbai", image: "/images/universities/foreign-campuses-india/illinois-tech-mumbai.webp", badge: "UGCApproval", subtitle: "Mumbai · Computer Science, AI, Business, MBA" },
+    { name: "University of Western Australia, Mumbai and Chennai", image: "/images/universities/foreign-campuses-india/western-australia-india.webp", badge: "UGC Approval", subtitle: "Mumbai, Chennai · Computer Science, Business, MBA, IT" },
+    { name: "Deakin University, GIFT City Campus", image: "/images/universities/foreign-campuses-india/deakin-gift-city.webp", badge: "IFSC framework", subtitle: "Gandhinagar · Business Analytics, Cyber Security, Applied AI" },
+    { name: "University of Wollongong India, GIFT City", image: "/images/universities/foreign-campuses-india/wollongong-gift-city.webp", badge: "IFSCA approval", subtitle: "Gandhinagar · FinTech" },
   ],
 };
 
