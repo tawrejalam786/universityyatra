@@ -61,16 +61,16 @@ const NAV_ITEMS = [
     children: [
       {
         label: "Free Career Counselling & Profile Assessment",
-        href: "/career-counselling",
+        href: "/student-services/career-counselling",
       },
       {
         label: "Admission & Application Support",
-        href: "/admission-application-support",
+        href: "/student-services/admission-application-support",
       },
-      // {
-      //   label: "Test Prep & Language Training",
-      //   href: "/test-prep-language-training",
-      // },
+      {
+        label: "Test Prep & Language Training",
+        href: "/student-services/test-prep-language-training",
+      },
       // {
       //   label: "SOP, LOR and Documentation Support",
       //   href: "/sop-lor-and-documentation-support",
