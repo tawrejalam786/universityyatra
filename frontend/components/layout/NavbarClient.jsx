@@ -29,7 +29,7 @@ const NAV_ITEMS = [
     children: [
       { label: "Online Degree Programs", href: "/study-in-india/online-degree-programs" },
       { label: "Foreign University Campuses", href: "/study-in-india/foreign-university-campuses",},
-      // { label: "Regular Degree Programs", href: "/regular-degree",},
+      { label: "Regular Degree Programs", href: "/study-in-india/indian-universities" },
     ],
   },
 
