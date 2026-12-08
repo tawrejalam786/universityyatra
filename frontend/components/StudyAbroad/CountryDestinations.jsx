@@ -17,6 +17,7 @@ const countries = [
   { name: "Ireland", slug: "study-in-ireland", image: "/images/countries/dublin-ireland.webp" },
   { name: "UAE", slug: "study-in-uae", image: "/images/countries/dubai-uae.webp" },
   { name: "New Zealand", slug: "study-in-new-zealand", image: "/images/countries/auckland-new-zealand.webp" },
+  { name: "Netherlands", slug: "study-in-netherlands", image: "/images/countries/amsterdam-europe.webp" },
   { name: "France", slug: "study-in-france", image: "/images/countries/paris-france.webp" },
   { name: "Russia", slug: "study-in-russia", image: "/images/countries/moscow-russia.webp" },
 ];
