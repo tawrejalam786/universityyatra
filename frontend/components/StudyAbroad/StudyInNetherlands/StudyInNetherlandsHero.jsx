@@ -29,10 +29,10 @@ export default function StudyInNetherlandsHero() {
       <div className="absolute inset-0 -z-30 overflow-hidden">
         <Image
           src="/images/hero/study-in-netherlands.webp"
+          unoptimized
           alt="Amsterdam, the Netherlands"
           fill
           priority
-          sizes="100vw"
           className="object-cover object-center"
         />
       </div>
