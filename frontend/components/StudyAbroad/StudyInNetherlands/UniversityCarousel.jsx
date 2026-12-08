@@ -155,6 +155,7 @@ function CardImage({ item, dark }) {
       {item.image && !failed ? (
         <Image
           src={item.image}
+          unoptimized
           alt={item.name}
           fill
           loading="eager"
