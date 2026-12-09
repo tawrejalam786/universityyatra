@@ -202,7 +202,7 @@ export default function EnquiryPopup({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: reduceMotion ? 0 : 0.25 }}
-            className="relative w-full max-w-[420px] overflow-hidden rounded-[24px] bg-[#E8F0FE] shadow-[0_30px_70px_rgba(6,22,47,0.4)] outline-none md:max-w-[820px] md:rounded-[28px]"
+            className="relative w-full max-w-[420px] overflow-hidden rounded-[24px] bg-[#E8F0FE] shadow-[0_30px_70px_rgba(6,22,47,0.4)] outline-none md:max-w-[700px] md:rounded-[24px] 2xl:max-w-[820px] 2xl:rounded-[28px]"
           >
             <button
               type="button"
@@ -213,10 +213,10 @@ export default function EnquiryPopup({
               <X size={20} aria-hidden="true" />
             </button>
 
-            <div className="flex max-h-[calc(100vh-24px)] flex-col overflow-y-auto overscroll-contain supports-[height:100dvh]:max-h-[calc(100dvh-24px)] md:flex-row">
+            <div className="flex max-h-[calc(100vh-24px)] flex-col overflow-y-auto overscroll-contain supports-[height:100dvh]:max-h-[calc(100dvh-24px)] md:max-h-[90vh] md:flex-row 2xl:max-h-[calc(100dvh-24px)]">
               {/* IMAGE */}
 
-              <div className="relative shrink-0 md:w-[340px]">
+              <div className="relative shrink-0 md:w-[275px] 2xl:w-[340px]">
                 <div className="relative h-[170px] w-full overflow-hidden rounded-b-[22px] bg-[#1765F5] [@media(max-height:700px)]:h-[110px] md:absolute md:inset-0 md:!h-full md:rounded-none md:rounded-r-[28px]">
                   {imageFailed ? (
                     <div className="flex h-full flex-col items-center justify-center gap-2 text-white">
@@ -239,11 +239,11 @@ export default function EnquiryPopup({
 
               {/* FORM */}
 
-              <div className="flex min-w-0 flex-1 flex-col px-4 pb-4 pt-3 md:px-6 md:py-5">
+              <div className="flex min-w-0 flex-1 flex-col px-4 pb-4 pt-3 md:px-5 md:py-4 2xl:px-6 2xl:py-5">
                 <div className="w-full">
                   <h2
                     id="enquiry-title"
-                    className="text-[21px] font-extrabold leading-tight tracking-[-0.02em] text-[#0C337B] md:pr-10 md:text-[27px]"
+                    className="text-[21px] font-extrabold leading-tight tracking-[-0.02em] text-[#0C337B] md:pr-10 md:text-[24px] 2xl:text-[27px]"
                   >
                     Get Free Counselling
                   </h2>
@@ -265,8 +265,8 @@ export default function EnquiryPopup({
                       </button>
                     </div>
                   ) : (
-                    <form noValidate onSubmit={handleSubmit} className="mt-3 space-y-2.5 md:space-y-3">
-                      <div className="grid grid-cols-2 items-start gap-2.5 md:gap-3">
+                    <form noValidate onSubmit={handleSubmit} className="mt-3 space-y-2.5 2xl:space-y-3">
+                      <div className="grid grid-cols-2 items-start gap-2.5 2xl:gap-3">
                         <Field id="enquiry-name" label="Full Name" error={errors.name}>
                           <input
                             {...inputProps("name")}
@@ -274,7 +274,7 @@ export default function EnquiryPopup({
                             autoComplete="name"
                             placeholder="Your name"
                             required
-                            className={`${fieldClass(errors.name)} h-11 rounded-full px-3.5 md:px-[18px] md:h-[46px]`}
+                            className={`${fieldClass(errors.name)} h-11 rounded-full px-3.5 md:h-10 md:px-4 2xl:h-[46px] 2xl:px-[18px]`}
                           />
                         </Field>
 
@@ -287,7 +287,7 @@ export default function EnquiryPopup({
                             autoComplete="tel"
                             placeholder="Phone number"
                             required
-                            className={`${fieldClass(errors.phone)} h-11 rounded-full px-3.5 md:px-[18px] md:h-[46px]`}
+                            className={`${fieldClass(errors.phone)} h-11 rounded-full px-3.5 md:h-10 md:px-4 2xl:h-[46px] 2xl:px-[18px]`}
                           />
                         </Field>
                       </div>
@@ -299,7 +299,7 @@ export default function EnquiryPopup({
                           autoComplete="email"
                           placeholder="Enter your email address"
                           required
-                          className={`${fieldClass(errors.email)} h-11 rounded-full px-[18px] md:h-[46px]`}
+                          className={`${fieldClass(errors.email)} h-11 rounded-full px-[18px] md:h-10 2xl:h-[46px]`}
                         />
                       </Field>
 
@@ -307,7 +307,7 @@ export default function EnquiryPopup({
                         <select
                           {...inputProps("service")}
                           required
-                          className={`${fieldClass(errors.service)} h-11 rounded-full px-[18px] md:h-[46px]`}
+                          className={`${fieldClass(errors.service)} h-11 rounded-full px-[18px] md:h-10 2xl:h-[46px]`}
                         >
                           <option value="">Select a service</option>
                           {GOOGLE_FORM_SERVICES.map((service) => <option key={service} value={service}>{service}</option>)}
@@ -319,7 +319,7 @@ export default function EnquiryPopup({
                           {...inputProps("message")}
                           placeholder="Write your question here"
                           maxLength={1000}
-                          className={`${fieldClass(false)} block h-[64px] resize-none rounded-[20px] px-[18px] py-2.5 md:h-[84px] md:py-3`}
+                          className={`${fieldClass(false)} block h-[64px] resize-none rounded-[20px] px-[18px] py-2.5 2xl:h-[84px] 2xl:py-3`}
                         />
                       </Field>
 
@@ -332,7 +332,7 @@ export default function EnquiryPopup({
                       <button
                         type="submit"
                         disabled={status === "loading"}
-                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0C337B] text-[15px] font-extrabold text-white transition hover:bg-[#1047AC] focus-visible:ring-2 focus-visible:ring-[#1765F5] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 md:h-[50px]"
+                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0C337B] text-[15px] font-extrabold text-white transition hover:bg-[#1047AC] focus-visible:ring-2 focus-visible:ring-[#1765F5] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 md:h-11 2xl:h-[50px]"
                       >
                         {status === "loading" && (
                           <Loader2 size={18} className="animate-spin" aria-hidden="true" />

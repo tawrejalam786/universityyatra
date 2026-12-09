@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Globe2, CheckCircle2 } from "lucide-react";
 
-export default function GlobalEducationCTA({ foreignCampuses = false }) {
+export default function GlobalEducationCTA({ foreignCampuses = false, sopLorSupport = false }) {
 
   return (
     <section className="relative w-full overflow-visible bg-white px-0 pb-7 pt-12 sm:pb-9 sm:pt-14 lg:pb-9 lg:pt-16">
@@ -59,7 +59,7 @@ export default function GlobalEducationCTA({ foreignCampuses = false }) {
 
               {/* HEADING */}
               <h2 className="max-w-[650px] text-[25px] font-extrabold leading-[1.12] tracking-[-0.035em] text-white sm:text-[30px] md:text-[34px] lg:text-[35px]">
-                {foreignCampuses ? <>Ready to Plan Your <span className="text-[#78ACFF]">2027 Degree in India?</span></> : <>Taking Your Education <span className="text-[#78ACFF]">Global</span></>}
+                {sopLorSupport ? <>Ready to Tell <span className="text-[#78ACFF]">Your Story?</span></> : foreignCampuses ? <>Ready to Plan Your <span className="text-[#78ACFF]">2027 Degree in India?</span></> : <>Taking Your Education <span className="text-[#78ACFF]">Global</span></>}
               </h2>
 
               {/* DECORATIVE LINE */}
@@ -72,7 +72,7 @@ export default function GlobalEducationCTA({ foreignCampuses = false }) {
 
               {/* DESCRIPTION */}
               <p className="mt-3.5 max-w-[630px] text-[12px] leading-[1.7] text-white/85 sm:text-[13px] lg:text-[13px]">
-                {foreignCampuses ? "Book a Free Counselling Session · Check My Eligibility · Chat on WhatsApp (9217368750)." : <>Whether you&apos;re exploring a university, degree, or new
+                {sopLorSupport ? "Get personal guidance for your SOP, LOR, research proposal or application essays. We help you express your real story clearly and honestly." : foreignCampuses ? "Book a Free Counselling Session · Check My Eligibility · Chat on WhatsApp (9217368750)." : <>Whether you&apos;re exploring a university, degree, or new
                 study destination, having the right information makes the
                 decision easier. Get clarity on your options, understand
                 what fits your goals, and take your next step with{" "}
@@ -103,10 +103,10 @@ export default function GlobalEducationCTA({ foreignCampuses = false }) {
               {/* CTA BUTTON */}
               <div className="mt-5">
                 <Link
-                  href="/contact-us"
+                  href={sopLorSupport ? "#consult" : "/contact-us"}
                   className="group/btn inline-flex min-h-[43px] w-full items-center justify-center gap-2.5 rounded-full bg-[#1765F5] px-5 py-2.5 text-[12px] font-bold text-white shadow-[0_6px_20px_rgba(23,101,245,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1047AC] hover:shadow-[0_10px_24px_rgba(23,101,245,0.35)] sm:w-auto sm:px-6 sm:text-[13px]"
                 >
-                  <span>{foreignCampuses ? "Book a Free Counselling Session" : "Book Free Counselling"}</span>
+                  <span>{sopLorSupport ? "Get SOP & LOR Support" : foreignCampuses ? "Book a Free Counselling Session" : "Book Free Counselling"}</span>
 
                   <ArrowRight
                     size={16}

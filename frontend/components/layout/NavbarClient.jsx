@@ -71,10 +71,10 @@ const NAV_ITEMS = [
         label: "Test Prep & Language Training",
         href: "/student-services/test-prep-language-training",
       },
-      // {
-      //   label: "SOP, LOR and Documentation Support",
-      //   href: "/sop-lor-and-documentation-support",
-      // },
+      {
+        label: "SOP, LOR & Research Proposal Support",
+        href: "/student-services/sop-lor-research-proposal-support",
+      },
       // {
       //   label: "Travel & Forex Assistance",
       //   href: "/travel-forex-assistance",
