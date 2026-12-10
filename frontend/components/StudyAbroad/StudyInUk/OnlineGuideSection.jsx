@@ -238,7 +238,7 @@ function GuideTab({
             Guide {guide.id}
           </span>
 
-          <span className={`block text-[11px] font-bold leading-[1.3] sm:text-[12px] lg:text-[13px] lg:leading-[1.35] ${active ? "text-[#1765F5]" : "text-[#0C337B]"}`}>
+          <span className={`block text-[11px] font-bold leading-[1.3] sm:text-[12px] lg:text-[15px] lg:leading-[1.35] ${active ? "text-[#1765F5]" : "text-[#0C337B]"}`}>
             <span className="lg:hidden">
               {guide.shortTitle}
             </span>
@@ -271,7 +271,7 @@ function GuideVisual({
   reduceMotion,
 }) {
   return (
-    <div className="relative z-10 mx-auto mt-2 h-[115px] w-full max-w-[320px] shrink-0 sm:h-[130px] lg:h-[140px]">
+    <div className="relative z-10 mx-auto mt-2 h-[115px] w-full max-w-[320px] shrink-0 sm:h-[130px] lg:h-[155px]">
 
       {guides.map((guide, index) => {
         const isActive = index === activeIndex;
@@ -301,7 +301,7 @@ function GuideVisual({
 
 function GuidePoints({ guide }) {
   return (
-    <div className="grid h-[155px] w-full shrink-0 grid-cols-3 gap-1.5 min-[380px]:h-[145px] sm:h-[135px] sm:gap-2">
+    <div className="grid h-[155px] w-full shrink-0 grid-cols-3 gap-1.5 min-[380px]:h-[145px] sm:h-[135px] sm:gap-2 lg:h-[155px]">
       {guide.points.map((point, index) => {
         const PointIcon = point.icon;
 
@@ -317,12 +317,12 @@ function GuidePoints({ guide }) {
             </span>
 
             {/* LABEL */}
-            <span className="block w-full text-[10px] font-bold leading-[1.35] text-[#0C337B] [overflow-wrap:anywhere]">
+            <span className="block w-full text-[10px] font-bold leading-[1.35] text-[#0C337B] [overflow-wrap:anywhere] lg:text-[13px]">
               {point.label}
             </span>
 
             {/* VALUE */}
-            <span className="block w-full text-[10px] leading-[1.45] text-[#526B8C] [overflow-wrap:anywhere] sm:text-[11px]">
+            <span className="block w-full text-[10px] leading-[1.45] text-[#526B8C] [overflow-wrap:anywhere] sm:text-[11px] lg:text-[13px]">
               {point.value}
             </span>
           </div>
@@ -348,7 +348,7 @@ function ActiveGuideCard({activeIndex,
       id="uk-guide-panel"
       role="tabpanel"
       aria-labelledby={`uk-guide-tab-${activeIndex}`}
-      className="relative order-2 flex h-[430px] min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#CDDEFA] bg-gradient-to-br from-[#EDF5FF] via-white to-[#DDEAFF] p-3.5 shadow-[0_12px_35px_rgba(12,51,123,0.07)] min-[380px]:h-[560px] sm:h-[550px] sm:p-4 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[560px] lg:p-5"
+      className="relative order-2 flex h-[430px] min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#CDDEFA] bg-gradient-to-br from-[#EDF5FF] via-white to-[#DDEAFF] p-3.5 shadow-[0_12px_35px_rgba(12,51,123,0.07)] min-[380px]:h-[560px] sm:h-[550px] sm:p-4 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[600px] lg:p-5"
     >
 
       {/* BACKGROUND DECORATIONS */}
@@ -372,7 +372,7 @@ function ActiveGuideCard({activeIndex,
 
       {/* TOP BADGE - FIXED */}
       <div className="relative z-10 flex shrink-0 items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#C9DCFA] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#1765F5]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#C9DCFA] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.06em] lg:text-[12px] text-[#1765F5]">
           <GraduationCap size={14} />
           UK Study Guides
         </span>
@@ -406,7 +406,7 @@ function ActiveGuideCard({activeIndex,
           <div className="text-center">
 
             {/* TAG */}
-            <span className="inline-flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#1765F5]">
+            <span className="inline-flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] lg:text-[12px] text-[#1765F5]">
               <TagIcon size={13} className="shrink-0" />
               {guide.tag}
             </span>
@@ -417,7 +417,7 @@ function ActiveGuideCard({activeIndex,
             </h3>
 
             {/* DESCRIPTION */}
-            <p className="mx-auto mt-2 max-w-[440px] text-[12px] leading-[1.65] text-[#526B8C]">
+            <p className="mx-auto mt-2 max-w-[440px] text-[12px] leading-[1.65] lg:text-[15px] text-[#526B8C]">
               {guide.description}
             </p>
           </div>
@@ -432,7 +432,7 @@ function ActiveGuideCard({activeIndex,
           {/* READ MORE */}
           <Link
             href={`/study-abroad/study-in-uk/${guide.slug}`}
-            className="group mt-3 inline-flex h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-[11px] bg-[#1765F5] px-3 text-center text-[11px] font-bold text-white shadow-[0_6px_18px_rgba(23,101,245,0.2)] transition-[background-color,box-shadow] duration-300 hover:bg-[#0C337B] hover:shadow-[0_10px_25px_rgba(12,51,123,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765F5] sm:text-[12px]"
+            className="group mt-3 inline-flex h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-[11px] bg-[#1765F5] px-3 text-center text-[11px] font-bold text-white shadow-[0_6px_18px_rgba(23,101,245,0.2)] transition-[background-color,box-shadow] duration-300 hover:bg-[#0C337B] hover:shadow-[0_10px_25px_rgba(12,51,123,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765F5] sm:text-[12px] lg:text-[14px]"
           >
             Read More About {guide.shortTitle}
 
@@ -530,14 +530,14 @@ export default function OnlineGuideSection() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-2 max-w-[600px] text-[12px] leading-[1.6] text-[#526B8C] sm:text-[13px]">
+          <p className="mx-auto mt-2 max-w-[600px] text-[12px] leading-[1.6] text-[#526B8C] sm:text-[13px] lg:text-[15px]">
             Guides to UK education, costs, scholarships and post-study work,
             all in one place.
           </p>
         </motion.div>
 
         {/* TABS + CARD + CTA */}
-        <div className="grid min-w-0 gap-4 lg:h-[560px] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-6">
+        <div className="grid min-w-0 gap-4 lg:h-[600px] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-6">
 
           {/* LEFT TABS */}
           <div
@@ -583,7 +583,7 @@ paused={paused} onTogglePlayback={togglePlayback}             activeIndex={activ
                 Your UK Dream Starts Here!
               </h3>
 
-              <p className="mt-0.5 text-[11px] leading-[1.5] text-white/75">
+              <p className="mt-0.5 text-[11px] leading-[1.5] lg:text-[13px] text-white/75">
                 Get Expert Guidance.
               </p>
             </div>
@@ -591,7 +591,7 @@ paused={paused} onTogglePlayback={togglePlayback}             activeIndex={activ
             {/* CTA BUTTON */}
             <Link
               href="/career-counselling"
-              className="group relative inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-[#0C337B] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EDF5FF]"
+              className="group relative inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-[#0C337B] lg:text-[14px] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EDF5FF]"
             >
               Book Free Counselling
 

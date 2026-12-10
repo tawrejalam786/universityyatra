@@ -48,6 +48,9 @@ const nextConfig = {
   },
   
   images: {
+    // Vercel returns OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED for uncached
+    // image variants. Serve public assets directly instead of using /_next/image.
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],

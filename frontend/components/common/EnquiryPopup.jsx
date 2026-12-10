@@ -39,7 +39,7 @@ const fieldClass = (hasError) =>
 function Field({ id, label, error, children }) {
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="mb-1.5 block pl-1.5 text-[13px] font-bold text-[#102440]">
+      <label htmlFor={id} className="mb-0.5 block pl-1 text-[12px] font-bold text-[#102440]">
         {label}
       </label>
       {children}
@@ -183,7 +183,7 @@ export default function EnquiryPopup({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#06162F]/70 p-3 backdrop-blur-sm"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#06162F]/70 p-2.5 backdrop-blur-sm sm:p-3"
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -202,22 +202,22 @@ export default function EnquiryPopup({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: reduceMotion ? 0 : 0.25 }}
-            className="relative w-full max-w-[420px] overflow-hidden rounded-[24px] bg-[#E8F0FE] shadow-[0_30px_70px_rgba(6,22,47,0.4)] outline-none md:max-w-[700px] md:rounded-[24px] 2xl:max-w-[820px] 2xl:rounded-[28px]"
+            className="relative w-full max-w-[380px] overflow-hidden rounded-[22px] bg-[#E8F0FE] shadow-[0_30px_70px_rgba(6,22,47,0.4)] outline-none md:max-w-[640px] md:rounded-[24px] 2xl:max-w-[700px]"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close popup"
-              className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0C337B] shadow-md transition hover:bg-[#A2C1FB] focus-visible:ring-2 focus-visible:ring-[#1765F5] md:right-3.5 md:top-3.5"
+              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0C337B] shadow-md transition hover:bg-[#A2C1FB] focus-visible:ring-2 focus-visible:ring-[#1765F5] md:right-3 md:top-3"
             >
-              <X size={20} aria-hidden="true" />
+              <X size={18} aria-hidden="true" />
             </button>
 
-            <div className="flex max-h-[calc(100vh-24px)] flex-col overflow-y-auto overscroll-contain supports-[height:100dvh]:max-h-[calc(100dvh-24px)] md:max-h-[90vh] md:flex-row 2xl:max-h-[calc(100dvh-24px)]">
+            <div className="flex max-h-[calc(100vh-20px)] flex-col overflow-y-auto overscroll-contain supports-[height:100dvh]:max-h-[calc(100dvh-20px)] md:max-h-[88vh] md:flex-row">
               {/* IMAGE */}
 
-              <div className="relative shrink-0 md:w-[275px] 2xl:w-[340px]">
-                <div className="relative h-[170px] w-full overflow-hidden rounded-b-[22px] bg-[#1765F5] [@media(max-height:700px)]:h-[110px] md:absolute md:inset-0 md:!h-full md:rounded-none md:rounded-r-[28px]">
+              <div className="relative shrink-0 p-2.5 pb-0 md:w-[230px] md:p-3 md:pr-0 2xl:w-[250px]">
+                <div className="relative h-[185px] w-full overflow-hidden rounded-[16px] bg-[#1765F5] [@media(max-height:700px)]:h-[145px] md:h-full md:min-h-[430px] md:rounded-[18px]">
                   {imageFailed ? (
                     <div className="flex h-full flex-col items-center justify-center gap-2 text-white">
                       <ImageIcon size={36} aria-hidden="true" />
@@ -230,7 +230,7 @@ export default function EnquiryPopup({
                         src={mobileImage}
                         alt=""
                         onError={() => setImageFailed(true)}
-                        className="absolute inset-0 h-full w-full object-cover object-center"
+                        className="absolute inset-0 h-full w-full object-cover object-[center_46%] md:object-[52%_58%]"
                       />
                     </picture>
                   )}
@@ -239,15 +239,15 @@ export default function EnquiryPopup({
 
               {/* FORM */}
 
-              <div className="flex min-w-0 flex-1 flex-col px-4 pb-4 pt-3 md:px-5 md:py-4 2xl:px-6 2xl:py-5">
+              <div className="flex min-w-0 flex-1 flex-col px-3.5 pb-3.5 pt-2 md:px-4 md:py-3.5 2xl:px-5 2xl:py-4">
                 <div className="w-full">
                   <h2
                     id="enquiry-title"
-                    className="text-[21px] font-extrabold leading-tight tracking-[-0.02em] text-[#0C337B] md:pr-10 md:text-[24px] 2xl:text-[27px]"
+                    className="text-[19px] font-extrabold leading-tight tracking-[-0.02em] text-[#0C337B] md:pr-9 md:text-[22px] 2xl:text-[23px]"
                   >
                     Get Free Counselling
                   </h2>
-                  <p className="mt-1 text-[12.5px] text-slate-700 md:text-[13.5px]">
+                  <p className="mt-0.5 hidden text-[12px] text-slate-700 md:block md:text-[12.5px]">
                     Share your details and ask us your question.
                   </p>
 
@@ -265,8 +265,8 @@ export default function EnquiryPopup({
                       </button>
                     </div>
                   ) : (
-                    <form noValidate onSubmit={handleSubmit} className="mt-3 space-y-2.5 2xl:space-y-3">
-                      <div className="grid grid-cols-2 items-start gap-2.5 2xl:gap-3">
+                    <form noValidate onSubmit={handleSubmit} className="mt-1.5 space-y-1 md:mt-2 md:space-y-1.5">
+                      <div className="grid grid-cols-2 items-start gap-2 md:gap-2.5">
                         <Field id="enquiry-name" label="Full Name" error={errors.name}>
                           <input
                             {...inputProps("name")}
@@ -274,7 +274,7 @@ export default function EnquiryPopup({
                             autoComplete="name"
                             placeholder="Your name"
                             required
-                            className={`${fieldClass(errors.name)} h-11 rounded-full px-3.5 md:h-10 md:px-4 2xl:h-[46px] 2xl:px-[18px]`}
+                            className={`${fieldClass(errors.name)} h-10 rounded-full px-3 md:px-3.5`}
                           />
                         </Field>
 
@@ -287,7 +287,7 @@ export default function EnquiryPopup({
                             autoComplete="tel"
                             placeholder="Phone number"
                             required
-                            className={`${fieldClass(errors.phone)} h-11 rounded-full px-3.5 md:h-10 md:px-4 2xl:h-[46px] 2xl:px-[18px]`}
+                            className={`${fieldClass(errors.phone)} h-10 rounded-full px-3 md:px-3.5`}
                           />
                         </Field>
                       </div>
@@ -299,7 +299,7 @@ export default function EnquiryPopup({
                           autoComplete="email"
                           placeholder="Enter your email address"
                           required
-                          className={`${fieldClass(errors.email)} h-11 rounded-full px-[18px] md:h-10 2xl:h-[46px]`}
+                          className={`${fieldClass(errors.email)} h-10 rounded-full px-3.5`}
                         />
                       </Field>
 
@@ -307,7 +307,7 @@ export default function EnquiryPopup({
                         <select
                           {...inputProps("service")}
                           required
-                          className={`${fieldClass(errors.service)} h-11 rounded-full px-[18px] md:h-10 2xl:h-[46px]`}
+                          className={`${fieldClass(errors.service)} h-10 rounded-full px-3.5`}
                         >
                           <option value="">Select a service</option>
                           {GOOGLE_FORM_SERVICES.map((service) => <option key={service} value={service}>{service}</option>)}
@@ -319,7 +319,7 @@ export default function EnquiryPopup({
                           {...inputProps("message")}
                           placeholder="Write your question here"
                           maxLength={1000}
-                          className={`${fieldClass(false)} block h-[64px] resize-none rounded-[20px] px-[18px] py-2.5 2xl:h-[84px] 2xl:py-3`}
+                          className={`${fieldClass(false)} block h-[54px] resize-none rounded-[16px] px-3.5 py-2 md:h-[60px]`}
                         />
                       </Field>
 
@@ -332,7 +332,7 @@ export default function EnquiryPopup({
                       <button
                         type="submit"
                         disabled={status === "loading"}
-                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0C337B] text-[15px] font-extrabold text-white transition hover:bg-[#1047AC] focus-visible:ring-2 focus-visible:ring-[#1765F5] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 md:h-11 2xl:h-[50px]"
+                        className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#0C337B] px-4 text-[14px] font-extrabold text-white transition hover:bg-[#1047AC] focus-visible:ring-2 focus-visible:ring-[#1765F5] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 md:h-11 md:px-8"
                       >
                         {status === "loading" && (
                           <Loader2 size={18} className="animate-spin" aria-hidden="true" />

@@ -246,7 +246,7 @@ function GuideTab({
 
 function GuideVisual({ activeIndex, reduceMotion }) {
   return (
-    <div className="relative z-10 mx-auto mt-2 h-[115px] w-full max-w-[320px] shrink-0 sm:h-[130px] lg:h-[140px]">
+    <div className="relative z-10 mx-auto mt-2 h-[115px] w-full max-w-[320px] shrink-0 sm:h-[130px] lg:h-[155px]">
 
       {guides.map((item, index) => {
         const isActive = index === activeIndex;
@@ -276,7 +276,7 @@ function GuideVisual({ activeIndex, reduceMotion }) {
 
 function GuidePoints({ guide }) {
   return (
-    <div className="grid h-auto min-h-[140px] w-full shrink-0 grid-cols-3 gap-1.5 sm:h-[120px] sm:min-h-0 sm:gap-2 lg:h-[125px]">
+    <div className="grid h-auto min-h-[140px] w-full shrink-0 grid-cols-3 gap-1.5 sm:h-[120px] sm:min-h-0 sm:gap-2 lg:h-[145px]">
       {guide.points.map((point, index) => {
         const PointIcon = point.icon;
 
@@ -291,12 +291,12 @@ function GuidePoints({ guide }) {
             </span>
 
             {/* LABEL */}
-            <span className="block w-full text-[10px] font-bold leading-[1.35] text-[#0C337B] [overflow-wrap:anywhere]">
+            <span className="block w-full text-[10px] font-bold leading-[1.35] lg:text-[13px] text-[#0C337B] [overflow-wrap:anywhere]">
               {point.label}
             </span>
 
             {/* VALUE */}
-            <span className="block w-full text-[10px] leading-[1.4] text-[#526B8C] [overflow-wrap:anywhere] sm:text-[11px]">
+            <span className="block w-full text-[10px] leading-[1.4] text-[#526B8C] [overflow-wrap:anywhere] sm:text-[11px] lg:text-[13px]">
               {point.value}
             </span>
           </div>
@@ -336,7 +336,7 @@ function ActiveGuideCard({activeIndex,
 
       {/* TOP BADGE - FIXED */}
       <div className="relative z-10 flex shrink-0 items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#C9DCFA] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#1765F5]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#C9DCFA] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.06em] lg:text-[12px] text-[#1765F5]">
           <GraduationCap size={14} />
           Germany Study Guides
         </span>
@@ -369,7 +369,7 @@ function ActiveGuideCard({activeIndex,
         >
           {/* TAG */}
           <div className="text-center">
-            <span className="inline-flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#1765F5]">
+            <span className="inline-flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] lg:text-[12px] text-[#1765F5]">
               <TagIcon size={13} className="shrink-0" />
               {guide.tag}
             </span>
@@ -380,13 +380,13 @@ function ActiveGuideCard({activeIndex,
             </h3>
 
             {/* DESCRIPTION */}
-            <p className="mx-auto mt-2 max-w-[560px] text-[12px] leading-[1.65] text-[#526B8C]">
+            <p className="mx-auto mt-2 max-w-[560px] text-[12px] leading-[1.65] lg:text-[15px] text-[#526B8C]">
               {guide.description}
             </p>
 
             {/* OPTIONAL NOTE */}
             {guide.note && (
-              <p className="mt-2.5 rounded-lg border border-[#DAE7FA] bg-white/75 px-3 py-1.5 text-[11px] leading-[1.5] text-[#526B8C]">
+              <p className="mt-2.5 rounded-lg border border-[#DAE7FA] bg-white/75 px-3 py-1.5 text-[11px] leading-[1.5] lg:text-[13px] text-[#526B8C]">
                 {guide.note}
               </p>
             )}
@@ -402,7 +402,7 @@ function ActiveGuideCard({activeIndex,
           {/* READ MORE BUTTON */}
           <Link
             href={`/study-abroad/study-in-germany/${guide.slug}`}
-            className="group mt-3 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-[11px] bg-[#1765F5] px-5 py-2 text-[12px] font-bold text-white shadow-[0_6px_18px_rgba(23,101,245,0.2)] transition-all duration-300 hover:bg-[#0C337B] hover:shadow-[0_10px_25px_rgba(12,51,123,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765F5]"
+            className="group mt-3 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-[11px] bg-[#1765F5] px-5 py-2 text-[12px] font-bold text-white lg:text-[14px] shadow-[0_6px_18px_rgba(23,101,245,0.2)] transition-all duration-300 hover:bg-[#0C337B] hover:shadow-[0_10px_25px_rgba(12,51,123,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765F5]"
           >
             Read More
 
@@ -483,7 +483,7 @@ export default function OnlineDegreeSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto mb-4 max-w-[720px] text-center"
         >
-          <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1765F5] sm:text-[11px]">
+          <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1765F5] sm:text-[11px] lg:text-[13px]">
             WHAT STUDYING IN GERMANY MEANS
           </p>
 
@@ -538,11 +538,11 @@ paused={paused} onTogglePlayback={togglePlayback}             activeIndex={activ
 
             {/* CTA TEXT */}
             <div className="relative min-w-0">
-              <h3 className="text-[14px] font-bold">
+              <h3 className="text-[14px] font-bold lg:text-[16px]">
                 Your Germany Dream Starts Here!
               </h3>
 
-              <p className="mt-0.5 text-[11px] leading-[1.5] text-white/75">
+              <p className="mt-0.5 text-[11px] leading-[1.5] lg:text-[13px] text-white/75">
                 Get Expert Guidance.
               </p>
             </div>
@@ -550,7 +550,7 @@ paused={paused} onTogglePlayback={togglePlayback}             activeIndex={activ
             {/* CTA BUTTON */}
             <Link
               href="/career-counselling"
-              className="group relative inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-[#0C337B] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EDF5FF]"
+              className="group relative inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-[#0C337B] lg:text-[14px] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EDF5FF]"
             >
               Book Free Counselling
 

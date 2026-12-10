@@ -14,6 +14,11 @@ import {
   Wallet,
   ClipboardCheck,
   Plane,
+  GraduationCap,
+  Building2,
+  School,
+  FileText,
+  Sparkles,
 } from "lucide-react";
 
 /* ==========================================
@@ -114,6 +119,10 @@ const GROUP_ICONS = {
   admission: ClipboardCheck,
   visa: Plane,
 };
+
+const INDIA_ICONS = [GraduationCap, Building2, School];
+const SERVICE_ICONS = [BookOpen, ClipboardCheck, GraduationCap, FileText];
+const FUNDING_ICONS = [Wallet, Sparkles];
 
 /* ==========================================
    FLAG
@@ -296,6 +305,7 @@ function StudyAbroadMegaMenu({ countries }) {
 export default function NavbarClient({ active = "Home", countries = [] }) {
   const [open, setOpen] = useState(false);
   const featuredCountries = countries.slice(0, 8);
+  const mobileCountries = countries.slice(0, 9);
 
   return (
     <header className="fixed inset-x-0 top-2 z-50 px-3 min-[390px]:px-4 sm:top-4 sm:px-6">
@@ -318,7 +328,7 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
             width={1600}
             height={384}
             priority
-            className="h-[35px] w-auto max-w-[190px] object-contain min-[360px]:h-[35px] min-[390px]:h-[35px] sm:h-[45px] sm:max-w-none"
+            className="h-[25px] w-auto max-w-[110px] object-contain min-[360px]:h-[29px] min-[390px]:h-[30px] sm:h-[42px] sm:max-w-none xl:h-[45px]"
           />
         </Link>
 
@@ -397,16 +407,26 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
         {/* =====================================
             RIGHT ACTIONS
         ===================================== */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
 
           {/* GET FREE COUNSELLING */}
           <button
             type="button"
             aria-haspopup="dialog"
             onClick={() => window.dispatchEvent(new Event(OPEN_ENQUIRY_POPUP_EVENT))}
-            className="hidden h-11 items-center rounded-full bg-[#1765F5] px-6 text-sm font-bold text-white shadow-[0_4px_16px_rgba(23,101,245,0.25)] transition-all duration-300 hover:bg-[#1047AC] hover:shadow-[0_6px_20px_rgba(23,101,245,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765F5] sm:inline-flex"
+            className="hidden h-11 items-center rounded-full bg-[#1765F5] px-6 text-sm font-bold text-white shadow-[0_4px_16px_rgba(23,101,245,0.25)] transition-all duration-300 hover:bg-[#1047AC] hover:shadow-[0_6px_20px_rgba(23,101,245,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765F5] xl:inline-flex"
           >
             Get Free Counselling
+          </button>
+
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-label="Book a free study abroad counselling call"
+            onClick={() => window.dispatchEvent(new Event(OPEN_ENQUIRY_POPUP_EVENT))}
+            className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[#1765F5] px-3 text-[10px] font-extrabold text-white shadow-[0_4px_12px_rgba(23,101,245,0.22)] transition-colors hover:bg-[#1047AC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765F5] min-[390px]:h-10 min-[390px]:text-[11px] sm:h-11 sm:px-4 sm:text-[13px] xl:hidden"
+          >
+            Book Free Call
           </button>
 
           {/* MOBILE / TABLET MENU BUTTON */}
@@ -416,7 +436,7 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-9 shrink-0 place-items-center rounded-full text-[#0C337B] transition-colors hover:bg-[#EDF5FF] focus-visible:outline-2 focus-visible:outline-[#1765F5] min-[360px]:size-[38px] min-[390px]:size-10 sm:size-11 xl:hidden"
+            className="absolute left-1/2 grid size-9 shrink-0 -translate-x-1/2 place-items-center rounded-full text-[#0C337B] transition-colors hover:bg-[#EDF5FF] focus-visible:outline-2 focus-visible:outline-[#1765F5] min-[360px]:size-[38px] min-[390px]:size-10 sm:size-11 xl:hidden"
           >
             {open ? (
               <X className="size-5 sm:size-6" />
@@ -434,20 +454,23 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
       {open && (
         <div
           id="mobile-menu"
-          className="mx-auto mt-2 max-h-[calc(100dvh-80px)] w-full max-w-7xl overflow-y-auto overscroll-contain rounded-2xl bg-white p-3 shadow-[0_18px_45px_rgba(0,25,55,0.25)] sm:max-h-[calc(100dvh-100px)] sm:rounded-3xl xl:hidden"
+          className="mx-auto mt-2 max-h-[calc(100dvh-80px)] w-full max-w-7xl overflow-y-auto overscroll-contain rounded-2xl border border-[#D7E6FF] bg-[#F2F7FF] p-2.5 shadow-[0_18px_45px_rgba(0,25,55,0.25)] sm:max-h-[calc(100dvh-100px)] sm:rounded-3xl sm:p-3 xl:hidden"
         >
-          <ul className="flex flex-col">
+          <div className="px-2 pb-2 pt-1">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#1765F5]">Explore University Yatra</p>
+          </div>
+          <ul className="flex flex-col gap-1.5">
 
             {NAV_ITEMS.map((item) => (
               <li
                 key={item.label}
-                className="border-b border-slate-100 last:border-0"
+                className="rounded-xl border border-[#E2EBFA] bg-white shadow-[0_2px_8px_rgba(12,51,123,0.04)]"
               >
 
                 {item.children ? (
                   <details className="group">
 
-                    <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-3 font-medium text-slate-800 [&::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-3 font-semibold text-[#0C337B] transition-colors hover:bg-[#EDF5FF] group-open:bg-[#E8F0FE] group-open:text-[#1765F5] [&::-webkit-details-marker]:hidden">
                       {item.label}
 
                       <ChevronDown
@@ -456,39 +479,63 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
                       />
                     </summary>
 
-                    <ul className="mb-2 ml-3 border-l-2 border-[#A2C1FB] pl-3">
-
-                      {(item.label === "Study Abroad"
-                        ? [
-                            ...featuredCountries.map((country) => ({
-                              label: `Study in ${country.name}`,
-                              href: `/study-abroad/${country.slug}`,
-                            })),
-                            { label: "Other Countries", href: "/study-abroad" },
-                          ]
-                        : item.children).map((child) => (
-                        <li key={child.label}>
-                          <Link
-                            href={child.href}
-                            onClick={() => setOpen(false)}
-                            className={child.href === "/study-abroad"
-                              ? "mt-2 flex items-center justify-between rounded-lg border border-[#A2C1FB] bg-[#E8F0FE] px-3 py-2.5 text-sm font-bold text-[#1765F5] hover:bg-[#D7E7FF]"
-                              : "block rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-[#EDF5FF] hover:text-[#1765F5]"}
-                          >
-                            {child.label}
-                            {child.href === "/study-abroad" && <ArrowRight aria-hidden="true" className="size-4" />}
-                          </Link>
-                        </li>
-                      ))}
-
-                    </ul>
+                    {item.label === "Study Abroad" ? (
+                      <div className="mb-3 mt-1 rounded-[19px] bg-[#1765F5] p-3.5 text-white shadow-[0_8px_20px_rgba(23,101,245,0.18)]">
+                        <p className="mb-2.5 text-[10px] font-extrabold tracking-[0.13em] text-[#D7E7FF]">EXPLORE THE WORLD</p>
+                        {(() => {
+                          const featured = mobileCountries.find((country) => country.name === "Canada") ?? mobileCountries[0];
+                          return featured ? (
+                            <Link href={`/study-abroad/${featured.slug}`} onClick={() => setOpen(false)} className="mb-2 flex min-h-12 items-center gap-2.5 rounded-xl bg-[#0C337B] px-3 text-[13px] font-extrabold text-white transition-colors hover:bg-[#082655] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                              <Flag code={featured.code} name={featured.name} className="h-[20px] w-[28px] shrink-0" />
+                              <span>Study in {featured.name}</span>
+                              <ArrowRight aria-hidden="true" className="ml-auto size-4 shrink-0" />
+                            </Link>
+                          ) : null;
+                        })()}
+                        <ul className="grid grid-cols-2 gap-1.5">
+                          {mobileCountries.filter((country) => country.name !== "Canada").map((country) => (
+                            <li key={country.slug} className="min-w-0">
+                              <Link href={`/study-abroad/${country.slug}`} onClick={() => setOpen(false)} className="flex min-h-12 items-center gap-1.5 rounded-[10px] bg-[#0C337B] px-2 text-[11px] font-bold leading-tight text-white transition-colors hover:bg-[#082655] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                <Flag code={country.code} name={country.name} className="h-[16px] w-[23px] shrink-0" />
+                                <span>Study in {country.name}</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                        <Link href="/study-abroad" onClick={() => setOpen(false)} className="mt-2.5 flex min-h-11 items-center justify-between rounded-[10px] bg-[#0C337B] px-3 text-xs font-extrabold text-white transition-colors hover:bg-[#082655] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                          Explore all countries <ArrowRight aria-hidden="true" className="size-4" />
+                        </Link>
+                      </div>
+                    ) : item.label === "Study In India" ? (
+                      <ul className="mb-3 mt-1 grid gap-2 rounded-2xl bg-[#EDF4FF] p-2.5">
+                        {item.children.map((child, index) => {
+                          const Icon = INDIA_ICONS[index];
+                          return <li key={child.href}><Link href={child.href} onClick={() => setOpen(false)} className="flex min-h-[54px] items-center gap-3 rounded-xl bg-white px-3 text-[13px] font-bold text-[#0C337B] shadow-sm transition-colors hover:bg-[#DCEBFF] focus-visible:outline-2 focus-visible:outline-[#1765F5]"><span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-[#DBE9FF] text-[#1765F5]"><Icon aria-hidden="true" className="size-[18px]" /></span><span className="flex-1">{child.label}</span><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-[#1765F5]" /></Link></li>;
+                        })}
+                      </ul>
+                    ) : item.label === "Student Services" ? (
+                      <ul className="mb-3 mt-1 grid gap-2 rounded-2xl bg-[#F0F5FF] p-2.5">
+                        {item.children.map((child, index) => {
+                          const Icon = SERVICE_ICONS[index];
+                          const tones = ["bg-[#E1ECFF] text-[#1765F5]", "bg-[#E8E3FB] text-[#6951B8]", "bg-[#DFF3EF] text-[#187A72]", "bg-[#FFF0DF] text-[#A66D20]"];
+                          return <li key={child.href}><Link href={child.href} onClick={() => setOpen(false)} className="flex min-h-[58px] items-center gap-3 rounded-xl bg-white px-3 py-2.5 text-[12.5px] font-bold leading-snug text-[#0C337B] shadow-sm transition-colors hover:bg-[#E7F0FF] focus-visible:outline-2 focus-visible:outline-[#1765F5]"><span className={`grid size-9 shrink-0 place-items-center rounded-[10px] ${tones[index]}`}><Icon aria-hidden="true" className="size-[18px]" /></span><span className="flex-1">{child.label}</span><ArrowRight aria-hidden="true" className="size-4 shrink-0 text-[#1765F5]" /></Link></li>;
+                        })}
+                      </ul>
+                    ) : (
+                      <ul className="mb-3 mt-1 grid gap-2 rounded-2xl bg-[#F0F5FF] p-2.5">
+                        {item.children.map((child, index) => {
+                          const Icon = FUNDING_ICONS[index] ?? Wallet;
+                          return <li key={child.href}><Link href={child.href} onClick={() => setOpen(false)} className="flex min-h-[54px] items-center gap-3 rounded-xl bg-white px-3 text-[13px] font-bold text-[#0C337B] shadow-sm transition-colors hover:bg-[#E7F0FF] focus-visible:outline-2 focus-visible:outline-[#1765F5]"><span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-[#E5EDFF] text-[#1765F5]"><Icon aria-hidden="true" className="size-[18px]" /></span><span className="flex-1">{child.label}</span><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-[#1765F5]" /></Link></li>;
+                        })}
+                      </ul>
+                    )}
 
                   </details>
                 ) : (
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-3 py-3 font-medium text-slate-800 hover:text-[#1765F5]"
+                    className="block rounded-xl px-3 py-3 font-semibold text-[#0C337B] transition-colors hover:bg-[#EDF5FF] hover:text-[#1765F5]"
                   >
                     {item.label}
                   </Link>

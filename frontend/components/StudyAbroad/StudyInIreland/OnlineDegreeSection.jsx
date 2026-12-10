@@ -243,7 +243,7 @@ function ActiveGuideCard({activeIndex, onSelect, reduceMotion, paused, onToggleP
       <span aria-hidden="true" className="pointer-events-none absolute right-4 top-10 select-none text-[78px] font-black leading-none text-[#1765F5]/[0.06]">{guide.id}</span>
 
       <div className="relative z-10 shrink-0">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#C9DCFA] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#1765F5]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#C9DCFA] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.06em] lg:text-[12px] text-[#1765F5]">
           <GraduationCap size={14} /> Ireland Study Guides
         </span>
         {!reduceMotion && (
@@ -272,12 +272,12 @@ function ActiveGuideCard({activeIndex, onSelect, reduceMotion, paused, onToggleP
       {/* Scroll only the text region when needed; never resize the card. */}
       <div className="relative z-10 mt-2 min-h-0 flex-1 text-center">
         <motion.div key={guide.id} initial={reduceMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.2 }}>
-          <span className="inline-flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#1765F5]">
+          <span className="inline-flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] lg:text-[12px] text-[#1765F5]">
             <TagIcon size={13} />{guide.tag}
           </span>
           <h3 className="mt-1 text-[19px] font-extrabold leading-[1.2] tracking-[-0.03em] text-[#0C337B] sm:text-[22px]">{guide.title}</h3>
           <p className="mx-auto mt-2 max-w-[560px] text-[12px] leading-[1.6] text-[#526B8C]">{guide.description}</p>
-          {guide.note && <p className="mt-2 rounded-lg border border-[#DAE7FA] bg-white/75 px-3 py-1.5 text-[11px] leading-[1.5] text-[#526B8C]">{guide.note}</p>}
+          {guide.note && <p className="mt-2 rounded-lg border border-[#DAE7FA] bg-white/75 px-3 py-1.5 text-[11px] leading-[1.5] lg:text-[13px] text-[#526B8C]">{guide.note}</p>}
         </motion.div>
       </div>
 
@@ -334,7 +334,7 @@ export default function OnlineDegreeSection() {
     <section {...focusHandlers} aria-labelledby="ireland-guide-section-title" className="relative w-full overflow-hidden bg-white py-5 sm:py-7">
       <div className="mx-auto w-full max-w-[1320px] px-3 sm:px-5 lg:px-6">
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.45 }} className="mx-auto mb-4 max-w-[720px] text-center">
-          <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1765F5] sm:text-[11px]">WHAT STUDYING IN IRELAND MEANS</p>
+          <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1765F5] sm:text-[11px] lg:text-[13px]">WHAT STUDYING IN IRELAND MEANS</p>
           <h2 id="ireland-guide-section-title" className="text-balance text-[22px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0C337B] sm:text-[27px] lg:text-[31px]">Your Next Academic Chapter: <span className="text-[#1765F5]">Ireland</span></h2>
         </motion.div>
 
@@ -351,10 +351,10 @@ export default function OnlineDegreeSection() {
           <div className="relative order-3 flex min-w-0 flex-col items-start justify-between gap-2.5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#1765F5] to-[#5D93F8] p-3.5 text-white sm:flex-row sm:items-center lg:order-none lg:col-start-1 lg:row-start-2">
             <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
             <div className="relative min-w-0">
-              <h3 className="text-[14px] font-bold">Your Ireland Dream Starts Here!</h3>
-              <p className="mt-0.5 text-[11px] leading-[1.5] text-white/75">Get Expert Guidance.</p>
+              <h3 className="text-[14px] font-bold lg:text-[16px]">Your Ireland Dream Starts Here!</h3>
+              <p className="mt-0.5 text-[11px] leading-[1.5] lg:text-[13px] text-white/75">Get Expert Guidance.</p>
             </div>
-            <Link href="/career-counselling" className="group relative inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-[#0C337B] transition-colors duration-200 hover:bg-[#EDF5FF]">
+            <Link href="/career-counselling" className="group relative inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-[#0C337B] lg:text-[14px] transition-colors duration-200 hover:bg-[#EDF5FF]">
               Book Free Counselling <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
