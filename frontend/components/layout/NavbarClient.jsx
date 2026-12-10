@@ -39,6 +39,7 @@ const NAV_ITEMS = [
     // Desktop par mega menu dikhta hai, mobile par yehi children accordion mein dikhte hain.
     children: [
       { label: "Study in Canada", href: "/study-abroad/study-in-canada" },
+      { label: "Study in Finland", href: "/study-abroad/study-in-finland" },
       { label: "Study in the USA", href: "/study-abroad/study-in-usa" },
       { label: "Study in UK", href: "/study-abroad/study-in-uk" },
       { label: "Study in Ireland", href: "/study-abroad/study-in-ireland" },

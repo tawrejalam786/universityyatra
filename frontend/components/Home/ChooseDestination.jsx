@@ -33,6 +33,19 @@ import "swiper/css";
  */
 const COUNTRIES = [
   {
+    slug: "study-in-finland",
+    name: "Finland",
+    flag: "/images/flags/fi.svg",
+    image: "/images/hero/study-in-finland.png",
+    tagline: "Innovation. Nature. Opportunity.",
+    description: "English-taught degrees and practical learning in Finland.",
+    highlights: [
+      { icon: GraduationCap, label: "Top Universities" },
+      { icon: Users, label: "International Campuses" },
+      { icon: FileCheck2, label: "Post Study Work" },
+    ],
+  },
+  {
     slug: "study-in-canada",
     name: "Canada",
     flag: "/images/flags/ca.svg",

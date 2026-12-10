@@ -34,6 +34,15 @@ const countries = [
     cities: ["Toronto", "Vancouver", "Montreal", "Ottawa"],
     href: "/study-abroad/study-in-canada",
   },
+  {
+    name: "Finland",
+    fullName: "Finland",
+    image: "/images/hero/study-in-finland.png",
+    flag: "fi",
+    featuredCity: "Helsinki",
+    cities: ["Helsinki", "Espoo", "Tampere", "Turku"],
+    href: "/study-abroad/study-in-finland",
+  },
   // {
   //   name: "Europe",
   //   fullName: "Study in Europe",

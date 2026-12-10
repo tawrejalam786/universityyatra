@@ -496,6 +496,10 @@ export default function UniversityFooter({
           href: hrefFor("/study-abroad/study-in-canada/"),
         },
         {
+          label: "Finland",
+          href: hrefFor("/study-abroad/study-in-finland/"),
+        },
+        {
           label: "Germany",
           href: hrefFor("/study-abroad/study-in-germany/"),
         },

@@ -11,6 +11,7 @@ import "swiper/css/pagination";
 const countries = [
   { name: "USA", slug: "study-in-usa", image: "/images/countries/new-york-usas.webp" },
   { name: "Canada", slug: "study-in-canada", image: "/images/countries/toronto.webp" },
+  { name: "Finland", slug: "study-in-finland", image: "/images/hero/study-in-finland.png" },
   { name: "UK", slug: "study-in-uk", image: "/images/countries/london-uk.webp" },
   { name: "Germany", slug: "study-in-germany", image: "/images/countries/berlin-germany.webp" },
   { name: "Australia", slug: "study-in-australia", image: "/images/countries/sydney-australia.webp" },
