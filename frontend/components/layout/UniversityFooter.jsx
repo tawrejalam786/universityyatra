@@ -500,6 +500,10 @@ export default function UniversityFooter({
           href: hrefFor("/study-abroad/study-in-finland/"),
         },
         {
+          label: "Spain",
+          href: hrefFor("/study-abroad/study-in-spain/"),
+        },
+        {
           label: "Germany",
           href: hrefFor("/study-abroad/study-in-germany/"),
         },

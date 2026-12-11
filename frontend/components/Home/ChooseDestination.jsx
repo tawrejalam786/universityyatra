@@ -33,6 +33,19 @@ import "swiper/css";
  */
 const COUNTRIES = [
   {
+    slug: "study-in-spain",
+    name: "Spain",
+    flag: "/images/flags/es.svg",
+    image: "/images/hero/study-in-spain.png",
+    tagline: "Culture. Learning. Possibility.",
+    description: "Explore specialist programs and vibrant student cities in Spain.",
+    highlights: [
+      { icon: GraduationCap, label: "Diverse Programs" },
+      { icon: Users, label: "International Campuses" },
+      { icon: FileCheck2, label: "Post Study Options" },
+    ],
+  },
+  {
     slug: "study-in-finland",
     name: "Finland",
     flag: "/images/flags/fi.svg",
