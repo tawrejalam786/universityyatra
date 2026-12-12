@@ -19,8 +19,8 @@ import italyPrograms from "@/data/italy-programs.json";
 
 const tabs = [
   { id: "all", label: "All Programs" },
-  { id: "masters", label: "Master's (35)" },
-  { id: "bachelors", label: "Bachelor's (29)" },
+  { id: "masters", label: "Master's" },
+  { id: "bachelors", label: "Bachelor's" },
 ];
 
 /* =========================================
