@@ -52,6 +52,15 @@ const countries = [
     cities: ["Barcelona", "Madrid", "Valencia", "Palma"],
     href: "/study-abroad/study-in-spain",
   },
+  {
+    name: "Italy",
+    fullName: "Italy",
+    image: "/images/hero/study-in-italy.png",
+    flag: "it",
+    featuredCity: "Rome",
+    cities: ["Rome", "Milan", "Florence", "Padua"],
+    href: "/study-abroad/study-in-italy",
+  },
   // {
   //   name: "Europe",
   //   fullName: "Study in Europe",

@@ -46,6 +46,19 @@ const COUNTRIES = [
     ],
   },
   {
+    slug: "study-in-italy",
+    name: "Italy",
+    flag: "/images/flags/it.svg",
+    image: "/images/hero/study-in-italy.png",
+    tagline: "Culture. Design. Opportunity.",
+    description: "Explore public universities and specialist schools across Italy.",
+    highlights: [
+      { icon: GraduationCap, label: "64 Programs" },
+      { icon: Users, label: "13 Institutions" },
+      { icon: FileCheck2, label: "Study Guidance" },
+    ],
+  },
+  {
     slug: "study-in-finland",
     name: "Finland",
     flag: "/images/flags/fi.svg",

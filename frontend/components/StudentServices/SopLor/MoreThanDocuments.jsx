@@ -17,7 +17,7 @@ export default function MoreThanDocuments() {
       <div className="mx-auto w-full max-w-[1240px] min-w-0">
         <div className="mx-auto mb-6 max-w-[790px] text-center">
           <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[2px] text-[#1d62f2]">Your story matters</p>
-          <h2 id="more-than-documents-title" className="mb-3 text-[clamp(20px,4vw,48px)] leading-[1.03] font-extrabold tracking-[-1px] whitespace-nowrap">More Than Just <span className="text-[#1d62f2]">Documents.</span></h2>
+          <h2 id="more-than-documents-title" className="mb-3 text-[clamp(20px,4vw,48px)] leading-[1.08] font-extrabold tracking-[-1px] min-[360px]:whitespace-nowrap">More Than Just <span className="text-[#1d62f2]">Documents.</span></h2>
           <p className="text-[13px] leading-[1.4] text-[#315077] sm:text-[15px]">Your records show what you achieved. Your application shows who you are, why this programme fits, and where you want to go.</p>
         </div>
         <p className="mb-4 text-center text-sm leading-[1.3] font-bold text-[#0c337b]">Help universities see the person behind the application:</p>

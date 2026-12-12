@@ -20,7 +20,7 @@ export default function ProfileFirst() {
   const select = direction => setActive(current => (current + direction + commitments.length) % commitments.length);
   const current = commitments[active];
   return (
-    <section className="bg-[#eff4fc] px-4 py-14 text-[#102d55] sm:px-6 lg:py-18" aria-labelledby="profile-first-title">
+    <section className="overflow-hidden bg-[#eff4fc] px-4 py-14 text-[#102d55] sm:px-6 lg:py-18" aria-labelledby="profile-first-title">
       <div className="mx-auto w-full max-w-[1240px] min-w-0">
         <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[1.8px] text-[#1765f5]">Why Choose University Yatra?</p>
         <h2 id="profile-first-title" className="text-[clamp(27px,3vw,38px)] leading-[1.15] font-extrabold tracking-tight">Your Profile Comes First. Always.</h2>

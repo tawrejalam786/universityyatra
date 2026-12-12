@@ -46,6 +46,7 @@ const NAV_ITEMS = [
       { label: "Study in Canada", href: "/study-abroad/study-in-canada" },
       { label: "Study in Finland", href: "/study-abroad/study-in-finland" },
       { label: "Study in Spain", href: "/study-abroad/study-in-spain" },
+      { label: "Study in Italy", href: "/study-abroad/study-in-italy" },
       { label: "Study in the USA", href: "/study-abroad/study-in-usa" },
       { label: "Study in UK", href: "/study-abroad/study-in-uk" },
       { label: "Study in Ireland", href: "/study-abroad/study-in-ireland" },
@@ -314,7 +315,7 @@ export default function NavbarClient({ active = "Home", countries = [] }) {
       {/* FLOATING WHITE PILL NAVBAR (relative => mega menu navbar width tak khulta hai) */}
       <nav
         aria-label="Main"
-        className="relative mx-auto flex h-[52px] w-full max-w-7xl items-center justify-between gap-2 rounded-full bg-white pl-3 pr-1.5 shadow-[0_10px_35px_rgba(0,25,55,0.18)] min-[360px]:h-[54px] min-[390px]:h-[56px] min-[390px]:pl-4 sm:h-16 sm:pl-7 sm:pr-2.5"
+        className="relative mx-auto flex h-[52px] w-full max-w-7xl items-center justify-between gap-2 rounded-full bg-white pl-3 pr-1.5 shadow-[0_10px_35px_rgba(0,25,55,0.18)] min-[360px]:h-[54px] min-[390px]:h-[56px] min-[390px]:pl-4 sm:h-16 sm:pl-7 sm:pr-2.5 xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:pr-7"
       >
 
         {/* LOGO */}

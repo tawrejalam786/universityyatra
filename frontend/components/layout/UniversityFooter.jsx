@@ -504,6 +504,10 @@ export default function UniversityFooter({
           href: hrefFor("/study-abroad/study-in-spain/"),
         },
         {
+          label: "Italy",
+          href: hrefFor("/study-abroad/study-in-italy/"),
+        },
+        {
           label: "Germany",
           href: hrefFor("/study-abroad/study-in-germany/"),
         },

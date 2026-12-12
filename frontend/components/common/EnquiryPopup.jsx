@@ -332,7 +332,7 @@ export default function EnquiryPopup({
                       <button
                         type="submit"
                         disabled={status === "loading"}
-                        className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#0C337B] px-4 text-[14px] font-extrabold text-white transition hover:bg-[#1047AC] focus-visible:ring-2 focus-visible:ring-[#1765F5] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 md:h-11 md:px-8"
+                        className="!mt-3 mb-1 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#0C337B] px-4 text-[14px] font-extrabold text-white transition hover:bg-[#1047AC] focus-visible:ring-2 focus-visible:ring-[#1765F5] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 md:!mt-3.5 md:mb-1.5 md:h-11 md:px-8"
                       >
                         {status === "loading" && (
                           <Loader2 size={18} className="animate-spin" aria-hidden="true" />

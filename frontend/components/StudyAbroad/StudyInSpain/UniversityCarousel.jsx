@@ -58,7 +58,22 @@ const spainCarousel = {
       "image": "/images/universities/spain/bsbi.jpg",
       "subtitle": "Barcelona & Madrid, Spain",
       "pin": false
-    }
+    },
+    { "name": "Polytechnic University of Valencia", "image": "/images/universities/spain/polytechnic-valencia-campus.webp", "subtitle": "Valencia, Spain", "pin": false },
+    { "name": "Learnkey Training Institute", "image": "/images/universities/spain/learnkey-campus.webp", "subtitle": "Barcelona, Spain", "pin": false },
+    { "name": "DigiPen Institute of Technology Europe", "image": "/images/universities/spain/digipen-campus.webp", "subtitle": "Bilbao, Spain", "pin": false },
+    { "name": "Real Madrid Graduate School Universidad Europea", "image": "/images/universities/spain/real-madrid-graduate-school-campus.webp", "subtitle": "Madrid, Spain", "pin": false },
+    { "name": "Toulouse Business School", "image": "/images/universities/spain/toulouse-business-school-campus.webp", "subtitle": "Barcelona, Spain", "pin": false },
+    { "name": "Euncet Business School", "image": "/images/universities/spain/euncet-campus.webp", "subtitle": "Barcelona, Spain", "pin": false },
+    { "name": "Hablandis Language School", "image": "/images/universities/spain/hablandis-classroom.webp", "subtitle": "Málaga, Spain", "pin": false },
+    { "name": "ESSCA School of Management", "image": "/images/universities/spain/essca-campus.webp", "subtitle": "Málaga, Spain", "pin": false },
+    { "name": "EAE Business School", "image": "/images/universities/spain/eae-campus.webp", "subtitle": "Barcelona & Madrid, Spain", "pin": false },
+    { "name": "Swiss Business School", "image": "/images/universities/spain/swiss-business-school-campus.webp", "subtitle": "Barcelona Campus, Spain", "pin": false },
+    { "name": "C3S Business School", "image": "/images/universities/spain/c3s-campus.webp", "subtitle": "Barcelona, Spain", "pin": false },
+    { "name": "Ecotur School", "image": "/images/universities/spain/ecotur-campus.webp", "subtitle": "Valencia, Spain", "pin": false },
+    { "name": "ENAE Business School", "image": "/images/universities/spain/enae-campus.webp", "subtitle": "Murcia, Spain", "pin": false },
+    { "name": "Schiller International University", "image": "/images/universities/spain/schiller-campus.webp", "subtitle": "Madrid Campus, Spain", "pin": false },
+    { "name": "Les Roches", "image": "/images/universities/spain/les-roches-campus-better.webp", "subtitle": "Marbella, Spain", "pin": false }
   ]
 };
 

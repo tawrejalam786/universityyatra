@@ -4,6 +4,7 @@ import Hero from "@/components/Home/Hero";
 import NextChapter from "@/components/Home/NextChapter";
 import JourneyBento from "@/components/Home/JourneyBento";
 import UniversityCarousel from "@/components/Home/UniversityCarousel";
+import UniversityMarquee from "@/components/Home/UniversityMarquee";
 import TopUniversities from "@/components/Home/TopUniversities";
 import CommittedToExcellence from "@/components/Home/CommittedToExcellence";
 import ChooseDestination from "@/components/Home/ChooseDestination";
@@ -58,6 +59,7 @@ export default function Home() {
               
               <JourneyBento />
               <UniversityCarousel />
+              <UniversityMarquee />
               <CoursesSection />
 
               {/* <TopUniversities /> */}
