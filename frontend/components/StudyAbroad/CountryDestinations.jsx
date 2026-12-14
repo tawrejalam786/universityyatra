@@ -14,6 +14,8 @@ const countries = [
   { name: "Finland", slug: "study-in-finland", image: "/images/hero/study-in-finland.png" },
   { name: "Spain", slug: "study-in-spain", image: "/images/hero/study-in-spain.png" },
   { name: "Italy", slug: "study-in-italy", image: "/images/hero/study-in-italy.png" },
+  { name: "Hungary", slug: "study-in-hungary", image: "/images/hero/study-in-hungary.png" },
+  { name: "Denmark", slug: "study-in-denmark", image: "/images/hero/study-in-denmark.png" },
   { name: "UK", slug: "study-in-uk", image: "/images/countries/london-uk.webp" },
   { name: "Germany", slug: "study-in-germany", image: "/images/countries/berlin-germany.webp" },
   { name: "Australia", slug: "study-in-australia", image: "/images/countries/sydney-australia.webp" },

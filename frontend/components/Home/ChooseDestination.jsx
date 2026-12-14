@@ -59,6 +59,32 @@ const COUNTRIES = [
     ],
   },
   {
+    slug: "study-in-hungary",
+    name: "Hungary",
+    flag: "/images/flags/hu.svg",
+    image: "/images/hero/study-in-hungary.png",
+    tagline: "Heritage. Learning. Opportunity.",
+    description: "Explore 60 programs across six public universities in Hungary.",
+    highlights: [
+      { icon: GraduationCap, label: "60 Programs" },
+      { icon: Users, label: "6 Universities" },
+      { icon: FileCheck2, label: "Study Guidance" },
+    ],
+  },
+  {
+    slug: "study-in-denmark",
+    name: "Denmark",
+    flag: "/images/flags/dk.svg",
+    image: "/images/hero/study-in-denmark.png",
+    tagline: "Innovation. Design. Opportunity.",
+    description: "Explore 27 English-taught programs at SDU and VIA University College.",
+    highlights: [
+      { icon: GraduationCap, label: "27 Programs" },
+      { icon: Users, label: "2 Institutions" },
+      { icon: FileCheck2, label: "Study Guidance" },
+    ],
+  },
+  {
     slug: "study-in-finland",
     name: "Finland",
     flag: "/images/flags/fi.svg",

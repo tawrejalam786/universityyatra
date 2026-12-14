@@ -16,6 +16,8 @@ export default function sitemap() {
     "/study-in-india",
     "/study-abroad/study-in-canada",
     "/study-abroad/study-in-italy",
+    "/study-abroad/study-in-hungary",
+    "/study-abroad/study-in-denmark",
     "/study-abroad/study-in-australia",
     "/study-abroad/study-in-usa",
     "/study-abroad/study-in-uk",
