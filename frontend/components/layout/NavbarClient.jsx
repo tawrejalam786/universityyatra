@@ -49,6 +49,7 @@ const NAV_ITEMS = [
       { label: "Study in Italy", href: "/study-abroad/study-in-italy" },
       { label: "Study in Hungary", href: "/study-abroad/study-in-hungary" },
       { label: "Study in Denmark", href: "/study-abroad/study-in-denmark" },
+      { label: "Study in China", href: "/study-abroad/study-in-china" },
       { label: "Study in the USA", href: "/study-abroad/study-in-usa" },
       { label: "Study in UK", href: "/study-abroad/study-in-uk" },
       { label: "Study in Ireland", href: "/study-abroad/study-in-ireland" },

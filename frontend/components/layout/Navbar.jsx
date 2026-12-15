@@ -13,6 +13,7 @@ import { SPAIN_GUIDES } from "@/data/spain-guides";
 import { ITALY_GUIDES } from "@/data/italy-guides";
 import { HUNGARY_GUIDES } from "@/data/hungary-guides";
 import { DENMARK_GUIDES } from "@/data/denmark-guides";
+import { CHINA_GUIDES } from "@/data/china-guides";
 import { guides as NEW_ZEALAND_GUIDES } from "@/data/new-zealand-content";
 
 const newZealandSlugs = ["study-in-new-zealand", "cost-of-studying", "living-and-culture", "scholarships", "post-study-work-visa"];
@@ -33,6 +34,7 @@ const GUIDE_DATABASES = {
   "study-in-italy": ITALY_GUIDES,
   "study-in-hungary": HUNGARY_GUIDES,
   "study-in-denmark": DENMARK_GUIDES,
+  "study-in-china": CHINA_GUIDES,
   "study-in-new-zealand": Object.fromEntries(NEW_ZEALAND_GUIDES.map((guide, index) => [newZealandSlugs[index], { ...guide, shortTitle: guide.title, heroImage: "/images/countries/auckland-new-zealand.webp" }])),
 };
 
@@ -59,6 +61,7 @@ const COUNTRIES = [
   { folder: "study-in-italy", name: "Italy", code: "it" },
   { folder: "study-in-hungary", name: "Hungary", code: "hu" },
   { folder: "study-in-denmark", name: "Denmark", code: "dk" },
+  { folder: "study-in-china", name: "China", code: "cn" },
   { folder: "study-in-uk", name: "UK", code: "gb" },
   { folder: "study-in-germany", name: "Germany", code: "de" },
   { folder: "study-in-australia", name: "Australia", code: "au" },

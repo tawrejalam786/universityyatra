@@ -85,6 +85,19 @@ const COUNTRIES = [
     ],
   },
   {
+    slug: "study-in-china",
+    name: "China",
+    flag: "/images/flags/cn.svg",
+    image: "/images/hero/study-in-china.png",
+    tagline: "Innovation. Culture. Opportunity.",
+    description: "Explore 64 English-taught programs at three universities in China.",
+    highlights: [
+      { icon: GraduationCap, label: "64 Programs" },
+      { icon: Users, label: "3 Universities" },
+      { icon: FileCheck2, label: "Study Guidance" },
+    ],
+  },
+  {
     slug: "study-in-finland",
     name: "Finland",
     flag: "/images/flags/fi.svg",

@@ -55,10 +55,10 @@ export default function StudyInIndiaHero() {
             delay: 0.08,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="mx-auto max-w-[1100px] text-balance text-[22px] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0C337B] min-[390px]:text-[24px] sm:text-[26px] md:text-[30px] lg:text-[34px]"
+          className="mx-auto max-w-[1200px] text-[clamp(11px,3.5vw,22px)] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0C337B] sm:text-[26px] md:text-[30px] lg:text-[34px]"
         >
-          Choose the Right Indian University for 2027,{" "}
-          <span className="text-[#1765F5]">Then Apply With Confidence</span>
+          <span className="block whitespace-nowrap">Choose the Right Indian University for 2027,</span>
+          <span className="block whitespace-nowrap text-[#1765F5]">Then Apply With Confidence</span>
         </motion.h1>
 
 
