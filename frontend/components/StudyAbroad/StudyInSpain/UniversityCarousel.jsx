@@ -250,6 +250,7 @@ export default function UniversityCarousel({
   highlight = "Next !!",
   ariaLabel: ariaLabelProp,
   theme: themeProp,
+  onSelect,
 }) {
   const preset = PRESETS[country] || PRESETS.usa;
 
@@ -718,6 +719,8 @@ export default function UniversityCarousel({
     }
 
     const target = Math.round(targetRef.current);
+
+    if (wrapDelta(index, target, total) === 0) onSelect?.(items[index]);
 
     moveTo(target + wrapDelta(index, target, total));
   };

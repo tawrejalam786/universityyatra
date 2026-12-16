@@ -1,0 +1,2 @@
+- `ata-warsaw.jpg`: University of Technology and Arts in Applied Sciences in Warsaw, [Olszewska 12 campus building](https://uczelnia.akademiata.pl/uczelnia/o-uczelni/budynek-przy-ul-olszewskiej-12/), university website. Displayed with CSS crop.
+- `uitm-rzeszow.jpg`: Adam Janusz, [WSIiZ.jpg](https://commons.wikimedia.org/wiki/File:WSIiZ.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized by Wikimedia; displayed with CSS crop.
