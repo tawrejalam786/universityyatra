@@ -30,8 +30,6 @@ const tabs = [
 const courseCards = italyPrograms;
 
 
-
-
 /* =========================================
    COMPACT CATEGORY PILL
 ========================================= */
