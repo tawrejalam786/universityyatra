@@ -22,6 +22,10 @@ import { SWITZERLAND_GUIDES } from "@/data/switzerland-guides";
 import { CROATIA_GUIDES } from "@/data/croatia-guides";
 import { CYPRUS_GUIDES } from "@/data/cyprus-guides";
 import { GEORGIA_GUIDES } from "@/data/georgia-guides";
+import { INDONESIA_GUIDES } from "@/data/indonesia-guides";
+import { KAZAKHSTAN_GUIDES } from "@/data/kazakhstan-guides";
+import { MALTA_GUIDES } from "@/data/malta-guides";
+import { MAURITIUS_GUIDES } from "@/data/mauritius-guides";
 import { guides as NEW_ZEALAND_GUIDES } from "@/data/new-zealand-content";
 
 const newZealandSlugs = ["study-in-new-zealand", "cost-of-studying", "living-and-culture", "scholarships", "post-study-work-visa"];
@@ -51,6 +55,10 @@ const GUIDE_DATABASES = {
   "study-in-croatia": CROATIA_GUIDES,
   "study-in-cyprus": CYPRUS_GUIDES,
   "study-in-georgia": GEORGIA_GUIDES,
+  "study-in-indonesia": INDONESIA_GUIDES,
+  "study-in-kazakhstan": KAZAKHSTAN_GUIDES,
+  "study-in-malta": MALTA_GUIDES,
+  "study-in-mauritius": MAURITIUS_GUIDES,
   "study-in-new-zealand": Object.fromEntries(NEW_ZEALAND_GUIDES.map((guide, index) => [newZealandSlugs[index], { ...guide, shortTitle: guide.title, heroImage: "/images/countries/auckland-new-zealand.webp" }])),
 };
 
@@ -86,6 +94,10 @@ const COUNTRIES = [
   { folder: "study-in-croatia", name: "Croatia", code: "hr" },
   { folder: "study-in-cyprus", name: "Cyprus", code: "cy" },
   { folder: "study-in-georgia", name: "Georgia", code: "ge" },
+  { folder: "study-in-indonesia", name: "Indonesia", code: "id" },
+  { folder: "study-in-kazakhstan", name: "Kazakhstan", code: "kz" },
+  { folder: "study-in-malta", name: "Malta", code: "mt" },
+  { folder: "study-in-mauritius", name: "Mauritius", code: "mu" },
   { folder: "study-in-uk", name: "UK", code: "gb" },
   { folder: "study-in-germany", name: "Germany", code: "de" },
   { folder: "study-in-australia", name: "Australia", code: "au" },
