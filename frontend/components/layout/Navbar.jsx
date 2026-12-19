@@ -26,6 +26,14 @@ import { INDONESIA_GUIDES } from "@/data/indonesia-guides";
 import { KAZAKHSTAN_GUIDES } from "@/data/kazakhstan-guides";
 import { MALTA_GUIDES } from "@/data/malta-guides";
 import { MAURITIUS_GUIDES } from "@/data/mauritius-guides";
+import { LITHUANIA_GUIDES } from "@/data/lithuania-guides";
+import { MALAYSIA_GUIDES } from "@/data/malaysia-guides";
+import { MONACO_GUIDES } from "@/data/monaco-guides";
+import { SOUTH_KOREA_GUIDES } from "@/data/south-korea-guides";
+import { SAUDI_ARABIA_GUIDES } from "@/data/saudi-arabia-guides";
+import { SRI_LANKA_GUIDES } from "@/data/sri-lanka-guides";
+import { VIETNAM_GUIDES } from "@/data/vietnam-guides";
+import { BELGIUM_GUIDES } from "@/data/belgium-guides";
 import { guides as NEW_ZEALAND_GUIDES } from "@/data/new-zealand-content";
 
 const newZealandSlugs = ["study-in-new-zealand", "cost-of-studying", "living-and-culture", "scholarships", "post-study-work-visa"];
@@ -59,6 +67,14 @@ const GUIDE_DATABASES = {
   "study-in-kazakhstan": KAZAKHSTAN_GUIDES,
   "study-in-malta": MALTA_GUIDES,
   "study-in-mauritius": MAURITIUS_GUIDES,
+  "study-in-lithuania": LITHUANIA_GUIDES,
+  "study-in-malaysia": MALAYSIA_GUIDES,
+  "study-in-monaco": MONACO_GUIDES,
+  "study-in-south-korea": SOUTH_KOREA_GUIDES,
+  "study-in-saudi-arabia": SAUDI_ARABIA_GUIDES,
+  "study-in-sri-lanka": SRI_LANKA_GUIDES,
+  "study-in-vietnam": VIETNAM_GUIDES,
+  "study-in-belgium": BELGIUM_GUIDES,
   "study-in-new-zealand": Object.fromEntries(NEW_ZEALAND_GUIDES.map((guide, index) => [newZealandSlugs[index], { ...guide, shortTitle: guide.title, heroImage: "/images/countries/auckland-new-zealand.webp" }])),
 };
 
@@ -98,6 +114,14 @@ const COUNTRIES = [
   { folder: "study-in-kazakhstan", name: "Kazakhstan", code: "kz" },
   { folder: "study-in-malta", name: "Malta", code: "mt" },
   { folder: "study-in-mauritius", name: "Mauritius", code: "mu" },
+  { folder: "study-in-lithuania", name: "Lithuania", code: "lt" },
+  { folder: "study-in-malaysia", name: "Malaysia", code: "my" },
+  { folder: "study-in-monaco", name: "Monaco", code: "mc" },
+  { folder: "study-in-south-korea", name: "South Korea", code: "kr" },
+  { folder: "study-in-saudi-arabia", name: "Saudi Arabia", code: "sa" },
+  { folder: "study-in-sri-lanka", name: "Sri Lanka", code: "lk" },
+  { folder: "study-in-vietnam", name: "Vietnam", code: "vn" },
+  { folder: "study-in-belgium", name: "Belgium", code: "be" },
   { folder: "study-in-uk", name: "UK", code: "gb" },
   { folder: "study-in-germany", name: "Germany", code: "de" },
   { folder: "study-in-australia", name: "Australia", code: "au" },
