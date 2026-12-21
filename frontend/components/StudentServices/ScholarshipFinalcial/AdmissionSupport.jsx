@@ -42,7 +42,7 @@ const SERVICES = [
     title: "Scholarship Documentation & Application Support",
     description:
       "We assist with preparing application forms, academic records, financial documents and other supporting paperwork required for scholarship submissions.",
-    image: "/images/abroad-checklist/04-visa.webp",
+    image: "/images/abroad-checklist/02-requirements-f.jpg",
     alt: "Student organising scholarship application documents",
   },
   {

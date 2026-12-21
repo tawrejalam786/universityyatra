@@ -41,7 +41,7 @@ const SERVICES = [
     title: "Visa Application Processing",
     description:
       "Guidance with visa application forms, supporting documentation, financial evidence, appointment procedures and application requirements.",
-    image: "/images/abroad-checklist/04-visa.webp",
+    image: "/images/abroad-checklist/05-visa.jpg",
     alt: "Passport and visa application documents",
   },
   {

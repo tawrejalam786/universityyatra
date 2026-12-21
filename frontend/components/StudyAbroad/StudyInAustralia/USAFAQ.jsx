@@ -1,6 +1,8 @@
 
 "use client";
 
+import { OPEN_ENQUIRY_POPUP_EVENT } from "@/lib/enquiryPopupEvent";
+
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Plus, Minus, ArrowUpRight } from "lucide-react";
@@ -243,13 +245,12 @@ export default function AustraliaFAQ() {
               Still have questions about studying in Australia?
             </p>
 
-            <a
-              href="#contact"
+            <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_ENQUIRY_POPUP_EVENT))}
               className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#1765F5] transition-colors hover:text-[#0C337B] sm:text-[13px]"
             >
               Get Free Counselling
               <ArrowUpRight size={15} />
-            </a>
+            </button>
 
           </div>
 

@@ -18,7 +18,7 @@ export default function StudyInGermanyHero() {
       <div className="absolute inset-0 -z-30 overflow-hidden">
         <Image
           src="/images/hero/study-in-india.webp"
-          alt="Germany landmarks including Brandenburg Gate and historic architecture"
+          alt=""
           fill
           priority
           sizes="100vw"
@@ -57,7 +57,7 @@ export default function StudyInGermanyHero() {
           }}
           className="mx-auto max-w-[1100px] text-balance text-[22px] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0C337B] min-[390px]:text-[24px] sm:text-[26px] md:text-[30px] lg:text-[34px]"
         >
-           A Degree That {" "}
+           An Online Degree That {" "}
           <span className="text-[#1765F5]">
             Moves With You.
           </span>

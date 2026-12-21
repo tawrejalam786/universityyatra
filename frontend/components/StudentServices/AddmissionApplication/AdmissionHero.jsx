@@ -27,7 +27,7 @@ export default function AdmissionHero() {
             <li className="text-[#CBD5E1]">/</li>
 
             <li>
-              <Link href="/services" className="text-[#526B8C] transition hover:text-[#1765F5]">
+              <Link href="/student-services/career-counselling" className="text-[#526B8C] transition hover:text-[#1765F5]">
                 Student Services
               </Link>
             </li>
@@ -56,10 +56,9 @@ export default function AdmissionHero() {
             {/* Heading */}
             <h1 className="text-[28px] font-extrabold leading-[1.15] tracking-[-0.035em] text-[#0C337B] sm:text-[34px] lg:text-[40px]">
               University {" "}
-              <span className="text-[#1765F5] mr-2">
-                Admissions, Visa & Immigration 
+              <span className="text-[#1765F5]">
+                Admissions, Visa & Immigration Assistance
               </span>
-               Assistance
             </h1>
 
             {/* Description */}

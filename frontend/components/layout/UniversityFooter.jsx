@@ -474,7 +474,7 @@ export default function UniversityFooter({
         },
         {
           label: "Admission Support",
-          href: hrefFor("/admission-application-support/"),
+          href: hrefFor("/student-services/admission-application-support/"),
         },
         // {
         //   label: "MBBS Abroad",

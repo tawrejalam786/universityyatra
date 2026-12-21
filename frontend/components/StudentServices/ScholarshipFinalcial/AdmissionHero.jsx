@@ -43,7 +43,7 @@ export default function AdmissionHero() {
 
             <li>
               <Link
-                href="/services"
+                href="/student-services/career-counselling"
                 className="text-[#526B8C] transition hover:text-[#1765F5]"
               >
                 Student Services

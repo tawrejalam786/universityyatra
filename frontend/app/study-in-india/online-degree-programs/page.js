@@ -13,11 +13,11 @@ import GlobalEducationCTA from "@/components/common/GlobalEducationCTA";
 
 
 export const metadata = {
-  title: 'Study in India | Top Universities & Admission Guide - University Yatra',
-  description: 'Explore flexible online and on-campus degree programs from top NAAC A+ accredited Indian universities. Complete Bachelor\'s, Master\'s, and Diploma programs while you work.',
+  title: 'Online Degree Programs in India | Universities & Courses - University Yatra',
+  description: 'Explore online bachelor\'s, master\'s and diploma programs from Indian universities. Compare flexible study options and get admission guidance.',
   keywords: 'study in india, online degree india, indian universities, distance learning india, online MBA india, bachelor degree online india',
   openGraph: {
-    title: 'Study in India - Flexible Learning with Recognized Degrees',
+    title: 'Online Degree Programs in India - University Yatra',
     description: 'Pursue Bachelor\'s and Master\'s programs from recognized Indian universities. Compare multiple universities, WES-recognized options available.',
     type: 'website',
   },

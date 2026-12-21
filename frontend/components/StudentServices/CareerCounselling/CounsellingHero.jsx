@@ -332,7 +332,7 @@ export default function CounsellingHero() {
             </li>
             <li className="text-[#CBD5E1]">/</li>
             <li>
-              <Link href="/services" className="text-[#526B8C] transition hover:text-[#1765F5]">
+              <Link href="/student-services/career-counselling" className="text-[#526B8C] transition hover:text-[#1765F5]">
                 Student Services
               </Link>
             </li>

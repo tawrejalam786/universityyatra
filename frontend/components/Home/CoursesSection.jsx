@@ -1,7 +1,6 @@
 
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
 /* =========================================
@@ -11,115 +10,96 @@ import { motion, useReducedMotion } from "framer-motion";
 const courses = [
   {
     name: "Healthcare",
-    href: "#",
     color: "#16845B",
     hover: "#106B49",
   },
   {
     name: "Medical Sciences",
-    href: "#",
     color: "#287B83",
     hover: "#1E6269",
   },
   {
     name: "Computer Science",
-    href: "#",
     color: "#1765F5",
     hover: "#1047AC",
   },
   {
     name: "Information Technology",
-    href: "#",
     color: "#4268B2",
     hover: "#315393",
   },
   {
     name: "Engineering",
-    href: "#",
     color: "#6854B8",
     hover: "#51409B",
   },
   {
     name: "Technology",
-    href: "#",
     color: "#4569A0",
     hover: "#345482",
   },
   {
     name: "Business",
-    href: "#",
     color: "#087F8C",
     hover: "#086673",
   },
   {
     name: "Management",
-    href: "#",
     color: "#8B589F",
     hover: "#714383",
   },
   {
     name: "Commerce",
-    href: "#",
     color: "#397D65",
     hover: "#28664F",
   },
   {
     name: "Arts",
-    href: "#",
     color: "#B84F70",
     hover: "#963A59",
   },
   {
     name: "Humanities",
-    href: "#",
     color: "#79619E",
     hover: "#614C83",
   },
   {
     name: "Law",
-    href: "#",
     color: "#173B78",
     hover: "#0C2C60",
   },
   {
     name: "Social Sciences",
-    href: "#",
     color: "#A05B75",
     hover: "#83445E",
   },
   {
     name: "Creative Arts",
-    href: "#",
     color: "#B56639",
     hover: "#96502B",
   },
   {
     name: "Science",
-    href: "#",
     color: "#537D3C",
     hover: "#41642F",
   },
   {
     name: "Mathematics",
-    href: "#",
     color: "#5262A5",
     hover: "#3E4D88",
   },
   {
     name: "Research",
-    href: "#",
     color: "#88613E",
     hover: "#6D4C31",
   },
   {
     name: "Education",
-    href: "#",
     color: "#C05258",
     hover: "#9E3E45",
   },
   {
     name: "Teaching",
-    href: "#",
     color: "#577D91",
     hover: "#416477",
   },
@@ -222,16 +202,15 @@ export default function CoursesSection() {
                 className="max-w-full"
               >
 
-                <Link
-                  href={course.href}
+                <span
                   style={{
                     "--pill-color": course.color,
                     "--pill-hover": course.hover,
                   }}
-                  className="inline-flex min-h-[40px] max-w-full items-center justify-center rounded-full border border-[var(--pill-color)] bg-[var(--pill-color)] px-3.5 py-2.5 text-center text-[11px] font-semibold leading-[1.25] tracking-[-0.01em] text-white shadow-[0_3px_10px_rgba(12,51,123,0.07)] transition-[background-color,border-color,box-shadow] duration-300 hover:border-[var(--pill-hover)] hover:bg-[var(--pill-hover)] hover:shadow-[0_7px_18px_rgba(12,51,123,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765F5] sm:min-h-[42px] sm:px-4 sm:py-2.5 sm:text-[12px] md:px-5 md:text-[13px] lg:min-h-[44px] lg:text-[14px]"
+                  className="inline-flex min-h-[40px] max-w-full items-center justify-center rounded-full border border-[var(--pill-color)] bg-[var(--pill-color)] px-3.5 py-2.5 text-center text-[11px] font-semibold leading-[1.25] tracking-[-0.01em] text-white shadow-[0_3px_10px_rgba(12,51,123,0.07)] sm:min-h-[42px] sm:px-4 sm:py-2.5 sm:text-[12px] md:px-5 md:text-[13px] lg:min-h-[44px] lg:text-[14px]"
                 >
                   {course.name}
-                </Link>
+                </span>
 
               </motion.div>
             ))}

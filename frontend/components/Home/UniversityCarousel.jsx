@@ -297,7 +297,7 @@ function CountryCard({ country, index, focusable }) {
         {/* FLAG - LEFT */}
         <div className="absolute left-4 top-4 z-10 inline-flex h-9 w-[60px] items-center justify-center overflow-hidden rounded-lg">
           <Image
-            src={`/images/flags/${country.flag}.png`}
+            src={`/images/flags/${country.flag}.${["es", "it"].includes(country.flag) ? "svg" : "png"}`}
             alt={`${country.name} flag`}
             width={60}
             height={36}

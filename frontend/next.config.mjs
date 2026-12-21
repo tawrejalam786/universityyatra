@@ -4,10 +4,19 @@ const nextConfig = {
     const studyAbroadCountries = [
       'usa', 'canada', 'uk', 'germany', 'australia',
       'ireland', 'france', 'uae', 'russia', 'new-zealand',
-      'new-japan', 'new-singapore',
+      'japan', 'singapore',
     ];
     return [
       { source: '/contact', destination: '/contact-us', permanent: true },
+      { source: '/career-counselling', destination: '/student-services/career-counselling', permanent: true },
+      { source: '/admission-application-support', destination: '/student-services/admission-application-support', permanent: true },
+      { source: '/addmission-application', destination: '/student-services/admission-application-support', permanent: true },
+      { source: '/addmission-application-support', destination: '/student-services/admission-application-support', permanent: true },
+      { source: '/scholarship-finalcial', destination: '/scholarship-financial', permanent: true },
+      { source: '/study-abroad/study-in-new-japan', destination: '/study-abroad/study-in-japan', permanent: true },
+      { source: '/study-abroad/study-in-new-singapore', destination: '/study-abroad/study-in-singapore', permanent: true },
+      { source: '/study-in-new-japan', destination: '/study-abroad/study-in-japan', permanent: true },
+      { source: '/study-in-new-singapore', destination: '/study-abroad/study-in-singapore', permanent: true },
       ...studyAbroadCountries.map((country) => ({
         source: `/study-in-${country}`,
         destination: `/study-abroad/study-in-${country}`,

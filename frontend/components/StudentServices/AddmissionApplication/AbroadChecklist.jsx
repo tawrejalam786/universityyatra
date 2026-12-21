@@ -22,12 +22,12 @@ const QUESTIONS = [
   },
   {
     text: "Struggling With SOPs, LORs & Application Essays?",
-    image: "/images/abroad-checklist/03-sop.jpg",
+    image: "/images/abroad-checklist/02-sop-lor.webp",
     alt: "Student writing a statement of purpose at a desk",
   },
   {
     text: "Documentation Is Getting Complicated?",
-    image: "/images/abroad-checklist/04-documents.jpg",
+    image: "/images/abroad-checklist/03-documents.webp",
     alt: "Passport, transcripts and a documents checklist",
   },
   {
@@ -42,7 +42,7 @@ const QUESTIONS = [
   },
   {
     text: "Don't Know Where to Start With PR or Migration?",
-    image: "/images/abroad-checklist/07-pr.jpg",
+    image: "/images/abroad-checklist/06-migration.webp",
     alt: "Globe and passport representing migration pathways",
   },
 ];

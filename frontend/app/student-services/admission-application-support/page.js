@@ -10,20 +10,14 @@ import AssessmentForm from "@/components/StudentServices/AddmissionApplication/A
 
 
 export const metadata = {
-  title: "Test Preparation for IELTS, TOEFL, PTE & More | University Yatra",
+  title: "University Admissions, Visa & Immigration Assistance | University Yatra",
   description:
-    "Prepare for IELTS, TOEFL, PTE, GRE, GMAT and other entrance exams with University Yatra. Get personalised test preparation guidance, exam strategies and expert support to achieve your study abroad goals.",
+    "Get personalised support for university applications, admission documents, student visas and immigration planning with University Yatra.",
   keywords: [
-    "test preparation",
-    "IELTS preparation",
-    "TOEFL preparation",
-    "PTE preparation",
-    "GRE preparation",
-    "GMAT preparation",
-    "study abroad entrance exams",
-    "English proficiency tests",
-    "exam preparation guidance",
-    "test preparation counselling",
+    "university admission support",
+    "student visa assistance",
+    "application documentation",
+    "immigration guidance",
     "University Yatra",
   ],
 };

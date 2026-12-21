@@ -1,6 +1,8 @@
 
 "use client";
 
+import { OPEN_ENQUIRY_POPUP_EVENT } from "@/lib/enquiryPopupEvent";
+
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Plus, Minus, ArrowUpRight } from "lucide-react";
@@ -154,10 +156,10 @@ export default function USAFAQ() {
               Still have questions about studying in the UAE?
             </p>
 
-            <a href="#contact" className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#0C8F8B] transition-colors hover:text-[#063B72] sm:text-[13px]">
+            <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_ENQUIRY_POPUP_EVENT))}  className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#0C8F8B] transition-colors hover:text-[#063B72] sm:text-[13px]">
               Get Free Counselling
               <ArrowUpRight size={15} />
-            </a>
+            </button>
           </div>
 
         </motion.div>

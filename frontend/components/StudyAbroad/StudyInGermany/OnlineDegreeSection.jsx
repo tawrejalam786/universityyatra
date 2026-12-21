@@ -39,22 +39,22 @@ const guides = [
     icon: GraduationCap,
     image: "/images/study-usa/3d/study-usa.png",
     description:
-      "Germany offers research-focused universities, applied learning, and specialised degree pathways for international students.",
+      "Explore research universities and applied degree pathways in Germany.",
     points: [
       {
         icon: GraduationCap,
         label: "Bachelor’s",
-        value: "Class 12 may not allow direct entry.",
+        value: "Check direct-entry rules.",
       },
       {
         icon: BookOpen,
         label: "Master’s",
-        value: "Subject-specific entry requirements.",
+        value: "Check subject requirements.",
       },
       {
         icon: Globe2,
         label: "Language",
-        value: "English courses; German boosts career options.",
+        value: "English and German options.",
       },
     ],
   },
@@ -322,7 +322,7 @@ function ActiveGuideCard({activeIndex,
       id="germany-guide-panel"
       role="tabpanel"
       aria-labelledby={`germany-guide-tab-${activeIndex}`}
-      className="relative order-2 flex h-auto min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#CDDEFA] bg-gradient-to-br from-[#EDF5FF] via-white to-[#DDEAFF] p-3.5 shadow-[0_12px_35px_rgba(12,51,123,0.07)] sm:h-[540px] sm:p-4 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[520px] lg:p-5"
+      className="relative order-2 flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#CDDEFA] bg-gradient-to-br from-[#EDF5FF] via-white to-[#DDEAFF] p-3.5 shadow-[0_12px_35px_rgba(12,51,123,0.07)] sm:p-4 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-[570px] lg:p-5"
     >
       {/* BACKGROUND DECORATIONS */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-[250px] w-[250px] rounded-full border border-[#1765F5]/10" />
@@ -360,12 +360,12 @@ function ActiveGuideCard({activeIndex,
       />
 
       {/* CONTENT CONTAINER */}
-      <div className="relative z-10 mt-2 flex min-h-0 flex-none flex-col sm:flex-1">
+      <div className="relative z-10 mt-2 flex min-h-0 flex-1 flex-col">
 
         {/* SCROLLABLE DESCRIPTION AREA */}
         <div
           key={guide.id}
-          className="min-h-0 flex-none sm:min-h-25 sm:flex-1"
+          className="min-h-0 flex-1"
         >
           {/* TAG */}
           <div className="text-center">
@@ -380,7 +380,7 @@ function ActiveGuideCard({activeIndex,
             </h3>
 
             {/* DESCRIPTION */}
-            <p className="mx-auto mt-2 max-w-[560px] text-[12px] leading-[1.65] lg:text-[15px] text-[#526B8C]">
+            <p className="mx-auto mt-2 max-w-[560px] text-[12px] leading-[1.5] lg:text-[14px] text-[#526B8C]">
               {guide.description}
             </p>
 

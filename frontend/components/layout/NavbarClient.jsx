@@ -127,7 +127,7 @@ const NAV_ITEMS = [
       },
       {
         label: "Scholarship Guidance",
-        href: "/scholarship-finalcial",
+        href: "/scholarship-financial",
       },
     ],
   },

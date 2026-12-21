@@ -105,7 +105,7 @@ export default function CommittedToExcellence() {
               </Link>
 
               <Link
-                href="/services"
+                href="/student-services/career-counselling"
                 className="group inline-flex h-12 items-center justify-center gap-3 rounded-full text-base font-semibold text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-teal"
               >
                 Explore Our Services
